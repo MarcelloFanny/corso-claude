@@ -14,12 +14,12 @@ Il nome richiama Archimede: il sito è il "punto d'appoggio" che solleva il lavo
 | Nome | Hex | Uso |
 |---|---|---|
 | Blu Archimede | #1C2A6E | colore principale (logo) |
-| Rosso Lab | #D9352B | accenti e call to action (logo) |
-| Ocra Portico | #EBA937 | terzo colore, richiama i portici di Bologna |
-| Carta | #F4EFE4 | fondo caldo, carta millimetrata |
-| Inchiostro | #12173A | testi e sezione contatti |
+| Rosso Lab | #C8352D | accenti e call to action (logo) |
+| Ocra Portico | #D9A441 | terzo colore, richiama i portici di Bologna |
+| Carta | #F6F2EA | fondo caldo |
+| Inchiostro | #141831 | testi e sezione contatti |
 
-Font: Archivo (titoli in versione espansa) + IBM Plex Mono per le annotazioni tecniche. Nessun corsivo.
+Font: Newsreader (serif, titoli) + Archivo (testi e interfaccia). Tratti sottili da 1px, nessuna ombra, nessun corsivo.
 
 ## Da completare prima della pubblicazione
 - Sostituire il logo SVG segnaposto con il logo ufficiale

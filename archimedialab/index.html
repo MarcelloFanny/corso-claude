@@ -21,7 +21,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 
   <!-- Dati strutturati: attività locale -->
@@ -74,9 +74,9 @@
       <a href="#" class="logo" aria-label="Archimedia Lab, torna all'inizio">
         <!-- Segnaposto del logo: sostituire con il file ufficiale -->
         <svg viewBox="0 0 40 40" class="logo-mark" aria-hidden="true">
-          <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="3"/>
-          <path d="M8 28 L32 14" stroke="var(--rosso)" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M20 21 l-5 9 h10 z" fill="var(--rosso)"/>
+          <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M8 27 L32 15" stroke="var(--rosso)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M20 21.5 l-4 7.5 h8 z" fill="var(--rosso)"/>
         </svg>
         <span class="logo-word">archimedia<b>lab</b></span>
       </a>
@@ -118,53 +118,40 @@
 
         <!-- La leva: si inclina con lo scroll -->
         <figure class="lever" aria-hidden="true">
-          <svg viewBox="0 0 520 420">
-            <defs>
-              <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="var(--blu)" stroke-width="1.2" opacity=".35"/>
-              </pattern>
-            </defs>
-            <!-- quote tecniche -->
-            <g class="annot">
-              <line x1="40" y1="372" x2="480" y2="372" />
-              <line x1="40" y1="364" x2="40" y2="380" />
-              <line x1="300" y1="364" x2="300" y2="380" />
-              <line x1="480" y1="364" x2="480" y2="380" />
-              <text x="170" y="398">braccio b&#8321;</text>
-              <text x="360" y="398">b&#8322;</text>
+          <svg viewBox="0 0 520 440">
+            <!-- costruzione geometrica di sfondo -->
+            <g class="construct">
+              <circle cx="300" cy="250" r="190"/>
+              <circle cx="300" cy="250" r="120"/>
+              <line x1="300" y1="40" x2="300" y2="420"/>
+              <line x1="70" y1="250" x2="510" y2="250"/>
             </g>
             <!-- terreno -->
-            <rect x="20" y="330" width="480" height="18" fill="url(#hatch)"/>
-            <line x1="20" y1="330" x2="500" y2="330" stroke="var(--blu)" stroke-width="2"/>
+            <line x1="40" y1="330" x2="500" y2="330" class="ground"/>
             <!-- fulcro -->
-            <path d="M300 250 L340 330 L260 330 Z" fill="var(--rosso)"/>
+            <path d="M300 252 L330 330 L270 330 Z" class="fulcrum"/>
             <!-- leva ruotante -->
             <g class="lever-arm">
-              <rect x="30" y="242" width="460" height="14" rx="3" fill="var(--blu)"/>
-              <!-- il mondo / il tuo business -->
+              <line x1="40" y1="250" x2="490" y2="250" class="beam"/>
               <g class="globe">
-                <circle cx="90" cy="186" r="54" fill="var(--carta)" stroke="var(--blu)" stroke-width="3"/>
-                <ellipse cx="90" cy="186" rx="22" ry="54" fill="none" stroke="var(--blu)" stroke-width="2"/>
-                <line x1="36" y1="186" x2="144" y2="186" stroke="var(--blu)" stroke-width="2"/>
-                <path d="M44 160 Q90 172 136 160 M44 212 Q90 200 136 212" fill="none" stroke="var(--blu)" stroke-width="2"/>
+                <circle cx="96" cy="200" r="48"/>
+                <ellipse cx="96" cy="200" rx="19" ry="48"/>
+                <line x1="48" y1="200" x2="144" y2="200"/>
+                <path d="M54 176 Q96 186 138 176 M54 224 Q96 214 138 224"/>
               </g>
-              <!-- il sito -->
               <g class="site-block">
-                <rect x="410" y="196" width="66" height="46" rx="4" fill="var(--ocra)"/>
-                <rect x="418" y="204" width="50" height="6" rx="2" fill="var(--inchiostro)" opacity=".7"/>
-                <rect x="418" y="216" width="30" height="4" rx="2" fill="var(--inchiostro)" opacity=".45"/>
-                <rect x="418" y="226" width="40" height="4" rx="2" fill="var(--inchiostro)" opacity=".45"/>
+                <rect x="424" y="214" width="50" height="34" rx="2"/>
+                <line x1="432" y1="224" x2="464" y2="224"/>
+                <line x1="432" y1="232" x2="454" y2="232"/>
               </g>
             </g>
-            <g class="annot labels">
-              <text x="40" y="70">il tuo lavoro</text>
-              <path d="M70 78 L84 120" />
-              <text x="388" y="150">il tuo sito</text>
-              <path d="M430 158 L440 188" />
-              <text x="346" y="322">punto d'appoggio</text>
+            <g class="labels">
+              <text x="96" y="104" text-anchor="middle">il tuo lavoro</text>
+              <text x="449" y="192" text-anchor="middle">il tuo sito</text>
+              <text x="300" y="356" text-anchor="middle">punto d'appoggio</text>
+              <text x="300" y="404" text-anchor="middle" class="formula">F&#8321; &middot; b&#8321; = F&#8322; &middot; b&#8322;</text>
             </g>
           </svg>
-          <figcaption class="formula">F&#8321; &middot; b&#8321; = F&#8322; &middot; b&#8322;</figcaption>
         </figure>
       </div>
 
@@ -348,8 +335,8 @@
         <!-- Spirale di Archimede: decorativa -->
         <div class="spiral-card" aria-hidden="true">
           <svg viewBox="-110 -110 220 220" class="spiral">
-            <path id="spiral-path" fill="none" stroke="var(--blu)" stroke-width="2.2" stroke-linecap="round"/>
-            <circle r="4" fill="var(--rosso)"/>
+            <path id="spiral-path" fill="none" stroke="var(--blu)" stroke-width="1.1" stroke-linecap="round"/>
+            <circle r="3" fill="var(--rosso)"/>
           </svg>
           <p class="spiral-caption">r = a + b&theta; <span>Spirale di Archimede: ogni giro più ampio del precedente, come un progetto che cresce.</span></p>
         </div>
