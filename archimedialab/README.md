@@ -66,6 +66,10 @@ src/api.js         API del pannello (protette da login)
 src/auth.js        utenti, sessioni, limite tentativi, protezione CSRF
 src/media.js       caricamento e ottimizzazione immagini
 src/seed.js        contenuti iniziali
+src/target.js      modalità "node" o "aruba" (hosting PHP + FTP)
+src/ftp.js         caricamento incrementale su FTP e lettura dei messaggi dall'hosting
+src/contatto-php.js script PHP del modulo contatti per hosting PHP
+src/redirects.js   reindirizzamenti 301
 admin/             il pannello (HTML, CSS, JS senza framework)
 assets/            CSS, JS, font, logo e icone del sito
 logo/              file del marchio ArchimediaLAB in alta risoluzione
@@ -74,6 +78,11 @@ public/            sito generato (creato da "Pubblica", non va nel repository)
 ```
 
 ## Messa online
+
+**Su Aruba (hosting attuale)**: pannello sul proprio computer, sito pubblicato su Aruba via FTP con un clic,
+modulo contatti in PHP con invio email. Guida: **[deploy/ARUBA.md](deploy/ARUBA.md)**, configurazione: `deploy/.env.aruba.example`.
+
+**Su un server Node.js** (VPS, cloud): pannello online.
 
 Guida completa per www.archimedialab.it: **[deploy/MESSA-ONLINE.md](deploy/MESSA-ONLINE.md)**
 (salvataggio del sito attuale, installazione, prova, reindirizzamenti 301, cambio DNS/HTTPS, Search Console).

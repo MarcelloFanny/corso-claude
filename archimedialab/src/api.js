@@ -1,10 +1,12 @@
 // API del pannello di amministrazione (tutte protette da login).
 import express from "express";
 import multer from "multer";
-import { db, listPages, getPage, getBlocks, listMedia, getMedia, getSettings, saveSettings, getMeta, markChanged } from "./db.js";
+import { db, listPages, getPage, getBlocks, listMedia, getMedia, getSettings, saveSettings, getMeta, setMeta, markChanged } from "./db.js";
 import { BLOCKS, SETTINGS_FIELDS, PAGE_FIELDS } from "./blocks.js";
 import { saveUpload, deleteMedia, mediaUsage } from "./media.js";
 import { publish } from "./build.js";
+import { ftpConfig, SITE_MODE } from "./target.js";
+import { uploadSite, downloadMessages } from "./ftp.js";
 import { login, logout, currentUser, requireUser, userCount, upsertUser, verifyPassword } from "./auth.js";
 
 export const api = express.Router();
@@ -38,7 +40,8 @@ api.post("/password", (req, res) => {
 api.get("/schema", (req, res) => res.json({ blocks: BLOCKS, settings: SETTINGS_FIELDS, page: PAGE_FIELDS }));
 api.get("/stato", (req, res) => {
   const changed = Number(getMeta("changed_at") || 0), published = Number(getMeta("published_at") || 0);
-  res.json({ changed, published, pending: changed > published, unread: db.prepare("SELECT COUNT(*) n FROM messages WHERE read = 0").get().n });
+  res.json({ changed, published, pending: changed > published, unread: db.prepare("SELECT COUNT(*) n FROM messages WHERE read = 0").get().n,
+    mode: SITE_MODE, ftp: !!ftpConfig() });
 });
 
 // ---------- pagine ----------
@@ -207,7 +210,35 @@ api.delete("/messaggi/:id", (req, res) => { db.prepare("DELETE FROM messages WHE
 
 // ---------- pubblicazione ----------
 api.post("/pubblica", async (req, res) => {
-  try { res.json(await publish()); } catch (e) { bad(res, e.message, 500); }
+  let built;
+  try { built = await publish(); } catch (e) { return bad(res, e.message, 500); }
+  if (!ftpConfig()) return res.json(built);
+  try {
+    const up = await uploadSite();
+    setMeta("uploaded_at", Date.now());
+    res.json({ ...built, ...up, online: true });
+  } catch (e) {
+    console.error("Caricamento FTP:", e);
+    bad(res, `Sito generato, ma il caricamento sull'hosting non è riuscito: ${e.message}. Riprova con Pubblica.`, 502);
+  }
+});
+
+// messaggi arrivati dal modulo PHP sull'hosting
+api.post("/messaggi/importa", async (req, res) => {
+  if (!ftpConfig()) return bad(res, "FTP non configurato.");
+  try {
+    const rows = await downloadMessages();
+    let added = 0;
+    for (const m of rows) {
+      const ext = `ext:${String(m.id).slice(0, 40)}`;
+      if (db.prepare("SELECT 1 FROM messages WHERE ext_id = ?").get(ext)) continue;
+      db.prepare("INSERT INTO messages(name, email, services, body, page, created_at, ext_id) VALUES(?,?,?,?,?,COALESCE(?, datetime('now')),?)")
+        .run(String(m.name || "").slice(0, 200), String(m.email || "").slice(0, 200), String(m.services || "").slice(0, 500),
+          String(m.body || "").slice(0, 5000), String(m.page || "").slice(0, 200), String(m.created_at || "").slice(0, 19) || null, ext);
+      added++;
+    }
+    res.json({ added });
+  } catch (e) { bad(res, `Impossibile leggere i messaggi dall'hosting: ${e.message}`, 502); }
 });
 
 api.use((err, req, res, next) => {

@@ -50,6 +50,8 @@ CREATE TABLE IF NOT EXISTS messages (
   page TEXT, read INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 `);
+// colonna aggiunta in seguito: identificativo dei messaggi importati dall'hosting
+if (!db.prepare("PRAGMA table_info(messages)").all().some((c) => c.name === "ext_id")) db.exec("ALTER TABLE messages ADD COLUMN ext_id TEXT");
 
 // ---------- impostazioni (oggetto JSON unico) ----------
 export function getSettings() {

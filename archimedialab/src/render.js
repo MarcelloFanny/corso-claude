@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { ASSETS_DIR } from "./paths.js";
 import { getMedia } from "./db.js";
+import { CONTACT_ACTION } from "./target.js";
 
 // ---------- utilità di testo ----------
 export const esc = (s = "") => String(s ?? "")
@@ -170,7 +171,7 @@ ${m ? `<div class="contact-marquee" aria-hidden="true"><div class="marquee-track
 <div class="wrap contact-grid"><div class="contact-text">${kickerHtml(d.kicker, "")}${heading(ctx, d.title, { id, cls: "no-split" })}
 ${d.text ? `<p>${inline(d.text, { highlight: false })}</p>` : ""}
 <address><span>${esc(s.legalName || s.siteName || "")}</span>${s.street ? `<span>${esc(s.street)}, ${esc(s.postalCode || "")} ${esc(s.city || "")}${s.region ? ` (${esc(s.region)})` : ""}</span>` : ""}${s.phone ? `<a href="tel:${esc(s.phone.replace(/[^\d+]/g, ""))}">${esc(s.phone)}</a>` : ""}${s.email ? `<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>` : ""}</address></div>
-${d.showForm ? `<form class="contact-form" action="/api/contatto" method="post">
+${d.showForm ? `<form class="contact-form" action="${CONTACT_ACTION}" method="post">
 ${opts.length ? `<fieldset class="chips"><legend>Di cosa hai bisogno?</legend>${opts.map((o, i) => `<label><input type="checkbox" id="s-${b.id}-${i}" name="servizi" value="${esc(o)}"> ${esc(o)}</label>`).join("")}</fieldset>` : ""}
 <label class="field" for="f-nome-${b.id}"><span>Nome e azienda</span><input type="text" id="f-nome-${b.id}" name="nome" autocomplete="organization" required maxlength="200"></label>
 <label class="field" for="f-email-${b.id}"><span>Email</span><input type="email" id="f-email-${b.id}" name="email" autocomplete="email" required maxlength="200"></label>

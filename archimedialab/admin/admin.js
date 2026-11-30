@@ -109,7 +109,9 @@ const doPublish = guard(async (btn) => {
   btn.disabled = true; btn.textContent = "Pubblicazione…";
   try {
     const r = await api("/pubblica", { method: "POST" });
-    toast(`Sito pubblicato: ${r.pages} ${r.pages === 1 ? "pagina" : "pagine"}.`);
+    toast(r.online
+      ? `Sito pubblicato online: ${r.pages} ${r.pages === 1 ? "pagina" : "pagine"}, ${r.uploaded} file caricati.`
+      : `Sito pubblicato: ${r.pages} ${r.pages === 1 ? "pagina" : "pagine"}.`);
     await refreshStatus();
   } finally { btn.disabled = false; btn.textContent = "Pubblica"; }
 });
@@ -495,7 +497,15 @@ async function viewMessages() {
     el("p", {}, m.body || "(nessun testo)"),
     m.page ? el("p", { class: "small muted" }, `Inviato dalla pagina ${m.page}`) : null)))
     : el("div", { class: "empty" }, "Ancora nessun messaggio. Le richieste inviate dal modulo contatti del sito arrivano qui.");
-  shell("messaggi", "Messaggi", null, list);
+  const importBtn = state.status.ftp ? el("button", { class: "btn", onclick: guard(async (e) => {
+    e.currentTarget.disabled = true;
+    const r = await api("/messaggi/importa", { method: "POST" });
+    toast(r.added ? `${r.added} ${r.added === 1 ? "nuovo messaggio" : "nuovi messaggi"} dal sito.` : "Nessun nuovo messaggio.");
+    await refreshStatus(); viewMessages();
+  }) }, "Scarica messaggi dal sito") : null;
+  shell("messaggi", "Messaggi", importBtn, el("div", {},
+    state.status.mode === "aruba" ? el("p", { class: "small muted", style: "margin:0 0 14px" }, "Le richieste arrivano anche per email all'indirizzo indicato nelle Impostazioni. Con \"Scarica messaggi dal sito\" le vedi anche qui.") : null,
+    list));
 }
 
 // ---------------- impostazioni ----------------

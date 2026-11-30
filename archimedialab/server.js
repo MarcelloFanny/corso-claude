@@ -37,7 +37,8 @@ app.use("/api/admin", api);
 const contactHits = new Map();
 // torna solo a pagine di questo sito (mai a indirizzi esterni)
 const backTo = (p) => { const s = "/" + String(p || "").replace(/[^a-z0-9\-/]/gi, "").replace(/^\/+/, ""); return s; };
-app.post("/api/contatto", express.urlencoded({ extended: false, limit: "50kb" }), express.json({ limit: "50kb" }), (req, res) => {
+// in modalità "aruba" il sito online usa contatto.php; in locale lo stesso indirizzo arriva qui, così l'anteprima funziona
+app.post(["/api/contatto", "/contatto.php"], express.urlencoded({ extended: false, limit: "50kb" }), express.json({ limit: "50kb" }), (req, res) => {
   const wantsJson = (req.headers.accept || "").includes("application/json");
   const reply = (ok, msg) => wantsJson ? res.status(ok ? 200 : 400).json({ ok, message: msg })
     : res.redirect(303, `${backTo(req.body.pagina)}?${ok ? "inviato=1" : "errore=1"}#contatti`);
