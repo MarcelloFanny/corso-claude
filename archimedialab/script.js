@@ -1,4 +1,3 @@
-document.documentElement.classList.add("js");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- menu mobile ---------- */
@@ -16,7 +15,7 @@ menu.addEventListener("click", (e) => {
   }
 });
 
-/* ---------- ingressi allo scroll ---------- */
+/* ---------- ingressi allo scroll (la prima schermata si anima in CSS) ---------- */
 const revealIO = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
@@ -26,20 +25,26 @@ const revealIO = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
 document.querySelectorAll("[data-reveal], .split, .case").forEach((el) => {
-  if (el.closest(".hero")) return;
-  revealIO.observe(el);
-});
-// nella prima schermata gli elementi entrano subito, in sequenza
-document.querySelectorAll(".hero [data-reveal], .hero .split").forEach((el, i) => {
-  setTimeout(() => el.classList.add("is-in"), 150 + i * 140);
+  if (!el.closest(".hero")) revealIO.observe(el);
 });
 
+/* utilità: esegue fn solo mentre l'elemento è sullo schermo */
+const visible = new WeakMap();
+const visIO = new IntersectionObserver((entries) => {
+  entries.forEach((e) => visible.set(e.target, e.isIntersecting));
+});
+const watch = (el) => { visible.set(el, false); visIO.observe(el); };
+const onScreen = (el) => visible.get(el) && !document.hidden;
+
 /* ---------- parole che ruotano ---------- */
+const rotator = document.querySelector(".rotator");
 const list = document.querySelector(".rotator-list");
 if (list && !reduceMotion) {
+  watch(rotator);
   const items = list.children.length;
   let i = 0;
   setInterval(() => {
+    if (!onScreen(rotator)) return;
     i = (i + 1) % items;
     list.style.transform = `translateY(${-i * 1.3}em)`;
   }, 2600);
@@ -59,6 +64,7 @@ const layouts = [
     cta: [80, 12, 20, 9], side: [34, 38, 32, 30], card1: [68, 38, 32, 30], card2: [34, 70, 32, 30], card3: [68, 70, 32, 30] } },
 ];
 const builder = document.querySelector(".builder");
+const canvas = document.querySelector(".builder-canvas");
 const blocks = {};
 document.querySelectorAll(".blk").forEach((el, idx) => {
   const key = [...el.classList].find((c) => c.startsWith("b-")).slice(2);
@@ -74,82 +80,95 @@ let current = 0;
 function applyLayout(n) {
   const l = layouts[n];
   Object.entries(l.blocks).forEach(([key, [x, y, w, h]]) => {
-    const el = blocks[key];
-    el.style.left = x + "%"; el.style.top = y + "%";
-    el.style.width = w + "%"; el.style.height = h + "%";
+    const st = blocks[key].style;
+    st.left = x + "%"; st.top = y + "%"; st.width = w + "%"; st.height = h + "%";
   });
   layoutName.textContent = l.name;
-  metaLine.classList.remove("run"); void metaLine.offsetWidth; metaLine.classList.add("run");
+  if (!reduceMotion && metaLine.animate) {
+    metaLine.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: CYCLE, easing: "linear", fill: "forwards" });
+  }
 }
 applyLayout(0);
-builder.style.setProperty("--cycle", CYCLE + "ms");
-requestAnimationFrame(() => setTimeout(() => builder.classList.add("is-built"), 250));
+requestAnimationFrame(() => setTimeout(() => builder.classList.add("is-built"), 200));
 if (!reduceMotion) {
-  setInterval(() => { current = (current + 1) % layouts.length; applyLayout(current); }, CYCLE);
+  watch(builder);
+  setInterval(() => {
+    if (!onScreen(builder)) return;
+    current = (current + 1) % layouts.length;
+    applyLayout(current);
+  }, CYCLE);
 
   // i blocchi seguono il mouse, ognuno con la sua profondità
-  const canvas = document.querySelector(".builder-canvas");
+  let rect = null;
+  builder.addEventListener("mouseenter", () => { rect = canvas.getBoundingClientRect(); });
   builder.addEventListener("mousemove", (e) => {
-    const r = canvas.getBoundingClientRect();
-    const mx = ((e.clientX - r.left) / r.width - 0.5) * 18;
-    const my = ((e.clientY - r.top) / r.height - 0.5) * 18;
-    canvas.style.setProperty("--mx", mx.toFixed(2));
-    canvas.style.setProperty("--my", my.toFixed(2));
+    if (!rect) return;
+    canvas.style.setProperty("--mx", (((e.clientX - rect.left) / rect.width - 0.5) * 18).toFixed(2));
+    canvas.style.setProperty("--my", (((e.clientY - rect.top) / rect.height - 0.5) * 18).toFixed(2));
   });
   builder.addEventListener("mouseleave", () => {
-    canvas.style.setProperty("--mx", 0); canvas.style.setProperty("--my", 0);
+    rect = null; canvas.style.setProperty("--mx", 0); canvas.style.setProperty("--my", 0);
   });
 }
 
-/* ---------- nastri scorrevoli: la velocità segue lo scroll ---------- */
-const marquees = [...document.querySelectorAll(".marquee-track")].map((el, i) => ({ el, x: 0, dir: i % 2 ? 1 : -1 }));
-let lastY = window.scrollY, boost = 0;
-
-/* ---------- elementi legati allo scroll ---------- */
+/* ---------- elementi legati allo scroll: una sola lettura per fotogramma ---------- */
 const header = document.querySelector(".site-header");
 const progress = document.querySelector(".read-progress");
 const method = document.querySelector(".method");
 const steps = [...document.querySelectorAll(".step")];
 const stepNow = document.getElementById("step-now");
-const parallaxEls = [...document.querySelectorAll(".parallax")];
+const visuals = [...document.querySelectorAll(".case-visual")];
+const marquees = [...document.querySelectorAll(".marquee-track")].map((el, i) => ({ el, box: el.parentElement, x: 0, half: 0, dir: i % 2 ? 1 : -1 }));
+[method, ...visuals, ...marquees.map((m) => m.box)].forEach(watch);
 
-function onScroll() {
-  const y = window.scrollY;
-  const max = document.documentElement.scrollHeight - innerHeight;
-  progress.style.setProperty("--p", (y / max).toFixed(4));
+let docH = 0, viewH = innerHeight;
+const measure = () => {
+  docH = document.documentElement.scrollHeight - innerHeight;
+  viewH = innerHeight;
+  marquees.forEach((m) => { m.half = m.el.scrollWidth / 2; });
+};
+new ResizeObserver(measure).observe(document.body);
+measure();
 
-  // header che si nasconde scendendo e ricompare risalendo
+let lastY = scrollY, boost = 0, ticking = false;
+function update() {
+  ticking = false;
+  const y = scrollY;
+  progress.style.setProperty("--p", docH > 0 ? (y / docH).toFixed(4) : 0);
   header.classList.toggle("is-hidden", y > lastY && y > 400 && !menu.classList.contains("is-open"));
   boost = Math.min(Math.abs(y - lastY) * 0.6, 30);
   lastY = y;
 
-  // avanzamento del metodo
-  const r = method.getBoundingClientRect();
-  const mp = Math.min(Math.max((innerHeight * 0.55 - r.top) / (r.height - innerHeight * 0.4), 0), 1);
-  method.style.setProperty("--mp", mp.toFixed(3));
-  let active = 0;
-  steps.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.6) active = i; });
-  steps.forEach((s, i) => s.classList.toggle("is-active", i === active));
-  stepNow.textContent = active + 1;
-
-  // parallasse nelle anteprime dei lavori
-  parallaxEls.forEach((p) => {
-    const b = p.parentElement.getBoundingClientRect();
-    const off = Math.max(-40, Math.min(40, (b.top + b.height / 2 - innerHeight / 2) * -0.08));
-    p.style.setProperty("--py", off.toFixed(1) + "px");
+  if (visible.get(method)) {
+    const r = method.getBoundingClientRect();
+    const mp = Math.min(Math.max((viewH * 0.55 - r.top) / (r.height - viewH * 0.4), 0), 1);
+    method.style.setProperty("--mp", mp.toFixed(3));
+    let active = 0;
+    steps.forEach((s, i) => { if (s.getBoundingClientRect().top < viewH * 0.6) active = i; });
+    steps.forEach((s, i) => s.classList.toggle("is-active", i === active));
+    stepNow.textContent = active + 1;
+  }
+  visuals.forEach((v) => {
+    if (!visible.get(v)) return;
+    const b = v.getBoundingClientRect();
+    const off = Math.max(-40, Math.min(40, (b.top + b.height / 2 - viewH / 2) * -0.08));
+    v.firstElementChild.style.setProperty("--py", off.toFixed(1) + "px");
   });
 }
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
+addEventListener("scroll", () => {
+  if (!ticking) { ticking = true; requestAnimationFrame(update); }
+}, { passive: true });
+update();
 
+/* ---------- nastri scorrevoli: girano solo se visibili, accelerano con lo scroll ---------- */
 if (!reduceMotion) {
   (function tick() {
     marquees.forEach((m) => {
-      const half = m.el.scrollWidth / 2;
+      if (!onScreen(m.box) || !m.half) return;
       m.x += m.dir * (0.6 + boost * 0.25);
-      if (m.x <= -half) m.x += half;
-      if (m.x >= 0) m.x -= half;
-      m.el.style.transform = `translateX(${m.x}px)`;
+      if (m.x <= -m.half) m.x += m.half;
+      if (m.x >= 0) m.x -= m.half;
+      m.el.style.transform = `translate3d(${m.x.toFixed(1)}px,0,0)`;
     });
     boost *= 0.92;
     requestAnimationFrame(tick);

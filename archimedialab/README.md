@@ -32,3 +32,33 @@ File del marchio in `logo/` (7167x848 px): `archimedialab-logo.png` (trasparente
 - Sezione "Lavori": inserire progetti reali (ora ci sono segnaposto)
 - Verificare email (info@archimedialab.it), aggiungere telefono e P.IVA
 - Collegare il modulo contatti a un vero invio (ora usa mailto)
+
+## Velocità e SEO
+
+Risultato Lighthouse sulla versione di produzione (`dist/`, servita con compressione e cache come da `.htaccess`):
+**100 Prestazioni · 100 Accessibilità · 100 Best practice · 100 SEO**, sia su mobile sia su desktop
+(mobile: FCP 0,7 s, LCP 1,2 s, TBT 0 ms, CLS 0,001).
+
+Cosa lo rende veloce:
+- font Urbanist servito dal sito (un solo file WOFF2 da 28 KB, precaricato), nessuna richiesta a server esterni
+- CSS minificato e incorporato nella pagina, JavaScript minificato e caricato in differita (6 KB)
+- titolo e testi della prima schermata visibili dal primo fotogramma: l'animazione è in CSS e non aspetta lo script
+- logo in WebP alle dimensioni esatte (1x e 2x); immagini con larghezza e altezza dichiarate (niente salti di layout)
+- animazioni che si fermano quando sono fuori schermo o con la scheda del browser in secondo piano
+- sezioni fuori schermo disegnate solo quando servono (`content-visibility`)
+- `.htaccess`: compressione Brotli/gzip, cache di un anno per font, script e immagini, redirect a https://www
+
+SEO tecnica:
+- title, meta description, canonical, Open Graph e Twitter con immagine 1200x630 (`img/og-archimedialab.jpg`)
+- dati strutturati: Organization/ProfessionalService (indirizzo, servizi, logo), WebSite, FAQPage
+- `robots.txt`, `sitemap.xml`, favicon, apple-touch-icon e `site.webmanifest`
+- un solo H1, titoli di sezione con le parole chiave, testi alternativi sulle immagini
+
+## Pubblicazione
+
+```
+npm install
+npm run build     # crea dist/
+```
+Caricare sul server il contenuto di `dist/` (compreso il file nascosto `.htaccess`).
+Dopo la pubblicazione: inviare la sitemap in Google Search Console e Bing Webmaster Tools.

@@ -19,14 +19,24 @@
   <meta property="og:title" content="Realizzazione siti web a Bologna | ArchimediaLAB">
   <meta property="og:description" content="Siti web WordPress e su misura, SEO, app e hosting. Web agency a Bologna dal 1996.">
   <meta property="og:url" content="https://www.archimedialab.it/">
-  <!-- Da aggiungere: <meta property="og:image" content="https://www.archimedialab.it/og-image.jpg"> (1200x630) -->
+  <meta property="og:image" content="https://www.archimedialab.it/img/og-archimedialab.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ArchimediaLAB, realizzazione siti web a Bologna">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.archimedialab.it/img/og-archimedialab.jpg">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300..700&display=swap" rel="stylesheet">
+  <!-- ===== Prestazioni: font locale precaricato, CSS, script differito ===== -->
+  <link rel="preload" href="fonts/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add("js");</script>
+  <script src="script.js" defer></script>
+
+  <!-- ===== Icone ===== -->
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
 
   <!-- ===== Dati strutturati ===== -->
   <script type="application/ld+json">
@@ -42,6 +52,7 @@
         "description": "Web agency a Bologna specializzata nella realizzazione di siti web WordPress e su misura, ottimizzazione SEO, sviluppo app e hosting.",
         "url": "https://www.archimedialab.it/",
         "logo": "https://www.archimedialab.it/logo/archimedialab-logo-fondo-bianco.png",
+        "image": "https://www.archimedialab.it/img/og-archimedialab.jpg",
         "email": "info@archimedialab.it",
         "foundingDate": "1996",
         "address": {
@@ -111,7 +122,10 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="#" class="logo">
-        <img class="brand" src="img/archimedialab-logo-web.png" width="1230" height="120" alt="ArchimediaLAB, web agency a Bologna">
+        <picture>
+          <source type="image/webp" srcset="img/archimedialab-30.webp 1x, img/archimedialab-60.webp 2x">
+          <img class="brand" src="img/archimedialab-30.png" srcset="img/archimedialab-60.png 2x" width="307" height="30" alt="ArchimediaLAB, web agency a Bologna" fetchpriority="high">
+        </picture>
       </a>
 
       <nav class="main-nav" aria-label="Menu principale">
@@ -489,7 +503,10 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div>
-        <img class="brand footer-brand" src="img/archimedialab-logo-bianco-web.png" width="1230" height="120" alt="ArchimediaLAB" loading="lazy">
+        <picture>
+          <source type="image/webp" srcset="img/archimedialab-bianco-72.webp">
+          <img class="brand footer-brand" src="img/archimedialab-bianco-72.png" width="738" height="72" alt="ArchimediaLAB" loading="lazy" decoding="async">
+        </picture>
         <p><strong>ArchimediaLAB</strong> &middot; Web agency a Bologna dal 1996 &middot; un marchio di Archimedia srl</p>
         <p>Archimedia srl &middot; Via Turchese 12, 40138 Bologna &middot; <a href="mailto:info@archimedialab.it">info@archimedialab.it</a></p>
       </div>
@@ -505,6 +522,5 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
 </body>
 </html>
