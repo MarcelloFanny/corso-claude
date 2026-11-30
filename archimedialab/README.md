@@ -23,7 +23,9 @@ Linguaggio fatto solo di linee rette e rettangoli, nessuna stondatura. Il movime
 | Ocra | #E2A93B | terzo colore, i portici di Bologna |
 | Carta | #FAFAF7 | fondo |
 
-Font: Red Hat Display (titoli) + Red Hat Text (testi): geometrico come il logo, ma con curve morbide. Logo in img/ (versione nera, bianca e completa). Tratti sottili da 1px, nessuna ombra, nessun corsivo.
+Font: Urbanist per titoli e testi, geometrico e pulito come il logo.
+
+Marchio: "ArchimediaLAB" = logo ufficiale ARCHIMEDIA (img/) + "LAB" in Urbanist, blu come il punto destro del logo, alto quanto le maiuscole. Archimedia srl resta la ragione sociale. Logo in img/ (versione nera, bianca e completa). Tratti sottili da 1px, nessuna ombra, nessun corsivo.
 
 ## Da completare prima della pubblicazione
 - Sezione "Lavori": inserire progetti reali (ora ci sono segnaposto)
