@@ -113,17 +113,10 @@ strong, b { font-weight: 600; }
 .site-header.is-hidden { transform: translateY(-100%); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
 .logo { display: flex; align-items: center; text-decoration: none; }
-/* marchio ArchimediaLAB: logo ufficiale + LAB alto quanto le maiuscole del logo */
-.brand { --h: 28px; display: inline-flex; align-items: flex-end; gap: calc(var(--h) * .12); line-height: 1; }
-.brand img { display: block; height: var(--h); width: auto; }
-.brand b {
-  font-family: var(--display); font-weight: 600; font-size: calc(var(--h) * 1.4); line-height: .72;
-  letter-spacing: .01em; color: var(--blu); transform: translateY(1px);
-  transition: color .4s var(--ease);
-}
-.logo:hover .brand b { color: var(--rosso); }
-.brand-light b { color: #fff; }
-.footer-brand { --h: 34px; margin-bottom: 22px; }
+/* marchio ArchimediaLAB: logo ufficiale + LAB (file in logo/ e img/) */
+.brand { display: block; height: 30px; width: auto; max-width: 100%; transition: opacity .3s; }
+.logo:hover .brand { opacity: .8; }
+.footer-brand { height: 36px; margin-bottom: 22px; }
 .main-nav ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; align-items: center; }
 .main-nav a { position: relative; display: block; padding: 6px 0; font-size: .92rem; font-weight: 500; text-decoration: none; color: var(--inchiostro); }
 .main-nav a:not(.nav-cta)::after {
@@ -398,7 +391,7 @@ address a { color: var(--ocra); text-decoration: none; border-bottom: 1px solid 
   .main-nav .nav-cta { margin-top: 18px; text-align: center; font-family: var(--sans); font-size: .95rem; }
 }
 @media (max-width: 640px) {
-  .site-header .brand { --h: 21px; }
+  .site-header .brand { height: 23px; }
   .service { grid-template-columns: 1fr 30px; gap: 10px 16px; padding: 28px 0; }
   .s-num { grid-column: 1 / -1; }
   .service h3 { grid-column: 1; }

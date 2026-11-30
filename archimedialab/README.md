@@ -25,7 +25,8 @@ Linguaggio fatto solo di linee rette e rettangoli, nessuna stondatura. Il movime
 
 Font: Urbanist per titoli e testi, geometrico e pulito come il logo.
 
-Marchio: "ArchimediaLAB" = logo ufficiale ARCHIMEDIA (img/) + "LAB" in Urbanist, blu come il punto destro del logo, alto quanto le maiuscole. Archimedia srl resta la ragione sociale. Logo in img/ (versione nera, bianca e completa). Tratti sottili da 1px, nessuna ombra, nessun corsivo.
+Marchio: "ArchimediaLAB" = logo ufficiale ARCHIMEDIA + "LAB" in Urbanist, blu come il punto destro del logo, alto l'80% delle maiuscole. Archimedia srl resta la ragione sociale.
+File del marchio in `logo/` (7167x848 px): `archimedialab-logo.png` (trasparente), `archimedialab-logo-bianco.png` (per fondi scuri), `archimedialab-logo-fondo-bianco.png`. Logo in img/ (versione nera, bianca e completa). Tratti sottili da 1px, nessuna ombra, nessun corsivo.
 
 ## Da completare prima della pubblicazione
 - Sezione "Lavori": inserire progetti reali (ora ci sono segnaposto)
