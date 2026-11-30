@@ -9,14 +9,16 @@
     "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning server.js",
     "crea-utente": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/crea-utente.js",
     "pubblica": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/pubblica.js",
-    "backup": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/backup.js"
+    "backup": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/backup.js",
+    "configura": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/configura.js"
   },
   "dependencies": {
-    "basic-ftp": "^5.0.5",
+    "basic-ftp": "5.0.5",
     "compression": "1.8.0",
     "esbuild": "0.25.5",
     "express": "4.21.2",
     "multer": "2.0.1",
     "sharp": "0.34.2"
-  }
+  },
+  "version": "1.0.0"
 }

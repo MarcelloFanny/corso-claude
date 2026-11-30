@@ -4,7 +4,14 @@ Sito di ArchimediaLAB con un pannello di gestione su misura. Dal pannello si mod
 nascondono ed eliminano pagine, blocchi di contenuto e immagini. Ogni volta che si preme **Pubblica**
 il sito viene rigenerato come pagine HTML statiche: resta velocissimo (Lighthouse 100/100/100/100).
 
-## Avvio
+## Installazione
+
+**Guida completa passo passo: [INSTALLAZIONE.md](INSTALLAZIONE.md)** (anche in PDF).
+In breve: installare Node.js LTS, doppio clic su `Avvia ArchimediaLAB.bat` (Windows) o `Avvia ArchimediaLAB.command` (Mac):
+installa i componenti, avvia la configurazione guidata (`npm run configura`: dati FTP di Aruba con prova di connessione,
+utente del pannello) e apre il pannello nel browser.
+
+## Avvio manuale
 
 Serve Node.js 22.13 o successivo (il database SQLite è incluso in Node, non va installato nulla).
 
