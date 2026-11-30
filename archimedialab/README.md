@@ -13,19 +13,19 @@ Linguaggio fatto solo di linee rette e rettangoli, nessuna stondatura. Il movime
 - Header che si nasconde scendendo, barra di lettura in alto
 - Tutte le animazioni si disattivano se l'utente ha scelto "riduci movimento"
 
-## Palette
+## Palette (dal logo)
 | Nome | Hex | Uso |
 |---|---|---|
-| Blu Archimede | #1C2A6E | colore principale (logo) |
-| Rosso Lab | #C8352D | accenti e call to action (logo) |
-| Ocra Portico | #D9A441 | terzo colore, richiama i portici di Bologna |
-| Carta | #F6F2EA | fondo caldo |
-| Inchiostro | #141831 | testi e sezione contatti |
+| Nero | #111111 | scritta del logo, testi, pulsanti |
+| Rosso | #E30613 | punto rosso del logo, accenti |
+| Blu | #0071BB | punto blu del logo, accenti |
+| Blu profondo | #004A7C | sezione Metodo |
+| Ocra | #E2A93B | terzo colore, i portici di Bologna |
+| Carta | #FAFAF7 | fondo |
 
-Font: Bodoni Moda (titoli; Bodoni lavorò a Parma, in Emilia-Romagna) + Hanken Grotesk (testi e interfaccia). Tratti sottili da 1px, nessuna ombra, nessun corsivo.
+Font: Jost (titoli, geometrico come il logo) + Hanken Grotesk (testi). Logo in img/ (versione nera, bianca e completa). Tratti sottili da 1px, nessuna ombra, nessun corsivo.
 
 ## Da completare prima della pubblicazione
-- Sostituire il logo SVG segnaposto con il logo ufficiale
 - Sezione "Lavori": inserire progetti reali (ora ci sono segnaposto)
 - Verificare email (info@archimedialab.it), aggiungere telefono e P.IVA
 - Collegare il modulo contatti a un vero invio (ora usa mailto)
