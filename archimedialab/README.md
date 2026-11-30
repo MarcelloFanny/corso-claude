@@ -1,64 +1,101 @@
-# Archimedia Lab: proposta di redesign
+# ArchimediaLAB: sito e CMS
 
-Apri `index.html` nel browser (nessuna build necessaria).
+Sito di ArchimediaLAB con un pannello di gestione su misura. Dal pannello si modificano, aggiungono, spostano,
+nascondono ed eliminano pagine, blocchi di contenuto e immagini. Ogni volta che si preme **Pubblica**
+il sito viene rigenerato come pagine HTML statiche: resta velocissimo (Lighthouse 100/100/100/100).
 
-## Concept
-Linguaggio fatto solo di linee rette e rettangoli, nessuna stondatura. Il movimento racconta il mestiere: costruire siti.
-- Hero: un sito che si assembla da blocchi e ogni 4 secondi si ricompone in un layout diverso (Vetrina, Editoriale, Catalogo); i blocchi seguono il mouse con profondità diverse
-- Titoli che entrano con effetto maschera, parole che ruotano ("Siti che si trovano su Google…")
-- Nastri scorrevoli che accelerano con lo scroll
-- Servizi in righe: al passaggio del mouse la riga si riempie di blu
-- Metodo come teorema (Ipotesi, Costruzione, Dimostrazione, C.V.D.) con barra di avanzamento legata allo scroll
-- Lavori con apertura a tendina e parallasse; contatore 0 → 30 anni
-- Header che si nasconde scendendo, barra di lettura in alto
-- Tutte le animazioni si disattivano se l'utente ha scelto "riduci movimento"
+## Avvio
 
-## Palette (dal logo)
-| Nome | Hex | Uso |
-|---|---|---|
-| Nero | #111111 | scritta del logo, testi, pulsanti |
-| Rosso | #E30613 | punto rosso del logo, accenti |
-| Blu | #0071BB | punto blu del logo, accenti |
-| Blu profondo | #004A7C | sezione Metodo |
-| Ocra | #E2A93B | terzo colore, i portici di Bologna |
-| Carta | #FAFAF7 | fondo |
-
-Font: Urbanist per titoli e testi, geometrico e pulito come il logo.
-
-Marchio: "ArchimediaLAB" = logo ufficiale ARCHIMEDIA + "LAB" in Urbanist, blu come il punto destro del logo, alto l'80% delle maiuscole. Archimedia srl resta la ragione sociale.
-File del marchio in `logo/` (7167x848 px): `archimedialab-logo.png` (trasparente), `archimedialab-logo-bianco.png` (per fondi scuri), `archimedialab-logo-fondo-bianco.png`. Logo in img/ (versione nera, bianca e completa). Tratti sottili da 1px, nessuna ombra, nessun corsivo.
-
-## Da completare prima della pubblicazione
-- Sezione "Lavori": inserire progetti reali (ora ci sono segnaposto)
-- Verificare email (info@archimedialab.it), aggiungere telefono e P.IVA
-- Collegare il modulo contatti a un vero invio (ora usa mailto)
-
-## Velocità e SEO
-
-Risultato Lighthouse sulla versione di produzione (`dist/`, servita con compressione e cache come da `.htaccess`):
-**100 Prestazioni · 100 Accessibilità · 100 Best practice · 100 SEO**, sia su mobile sia su desktop
-(mobile: FCP 0,7 s, LCP 1,2 s, TBT 0 ms, CLS 0,001).
-
-Cosa lo rende veloce:
-- font Urbanist servito dal sito (un solo file WOFF2 da 28 KB, precaricato), nessuna richiesta a server esterni
-- CSS minificato e incorporato nella pagina, JavaScript minificato e caricato in differita (6 KB)
-- titolo e testi della prima schermata visibili dal primo fotogramma: l'animazione è in CSS e non aspetta lo script
-- logo in WebP alle dimensioni esatte (1x e 2x); immagini con larghezza e altezza dichiarate (niente salti di layout)
-- animazioni che si fermano quando sono fuori schermo o con la scheda del browser in secondo piano
-- sezioni fuori schermo disegnate solo quando servono (`content-visibility`)
-- `.htaccess`: compressione Brotli/gzip, cache di un anno per font, script e immagini, redirect a https://www
-
-SEO tecnica:
-- title, meta description, canonical, Open Graph e Twitter con immagine 1200x630 (`img/og-archimedialab.jpg`)
-- dati strutturati: Organization/ProfessionalService (indirizzo, servizi, logo), WebSite, FAQPage
-- `robots.txt`, `sitemap.xml`, favicon, apple-touch-icon e `site.webmanifest`
-- un solo H1, titoli di sezione con le parole chiave, testi alternativi sulle immagini
-
-## Pubblicazione
+Serve Node.js 22.13 o successivo (il database SQLite è incluso in Node, non va installato nulla).
 
 ```
 npm install
-npm run build     # crea dist/
+ADMIN_EMAIL=nome@archimedialab.it ADMIN_PASSWORD='una-password-lunga' npm start
 ```
-Caricare sul server il contenuto di `dist/` (compreso il file nascosto `.htaccess`).
-Dopo la pubblicazione: inviare la sitemap in Google Search Console e Bing Webmaster Tools.
+
+- Sito: http://localhost:3000
+- Pannello: http://localhost:3000/admin
+
+`ADMIN_EMAIL` e `ADMIN_PASSWORD` servono solo al primo avvio per creare l'utente. In alternativa,
+o per aggiungere altri utenti e cambiare password:
+
+```
+npm run crea-utente -- nome@archimedialab.it
+```
+
+Al primo avvio il database viene riempito con la home page attuale, già divisa in blocchi.
+
+## Cosa si fa dal pannello
+
+| Sezione | Cosa permette |
+|---|---|
+| **Pagine** | creare, duplicare, riordinare ed eliminare pagine; indirizzo, titolo e descrizione per Google, immagine social, bozza/pubblicata, esclusione dai motori di ricerca |
+| **Editor di pagina** | aggiungere blocchi in qualunque punto, modificarli (salvataggio automatico), trascinarli o spostarli con le frecce, nasconderli, duplicarli, eliminarli; anteprima dal vivo su computer e telefono; anteprima del risultato su Google con conteggio caratteri |
+| **Immagini** | caricamento multiplo con trascinamento; ogni foto diventa WebP in più larghezze (480–2400 px); testo alternativo; avviso se l'immagine è usata prima di eliminarla |
+| **Messaggi** | le richieste inviate dal modulo contatti del sito |
+| **Impostazioni** | nome, ragione sociale, indirizzo, telefono, email, P.IVA, social, menu principale, link del piè di pagina, immagine social predefinita |
+| **Account** | cambio password |
+
+Le modifiche restano in bozza finché non si preme **Pubblica** (in alto a destra compare "Modifiche da pubblicare").
+
+### Blocchi disponibili
+
+Apertura (hero) · Intestazione pagina · Nastro scorrevole · Elenco servizi · Metodo/passaggi · Lavori/portfolio
+· Chi siamo con numero grande · Domande frequenti · Contatti e modulo · Testo · Testo e immagine · Immagine
+· Galleria · Invito all'azione.
+
+Nei titoli, le parole `*tra asterischi*` diventano rosse. Nei testi: riga vuota tra i paragrafi, `**grassetto**`,
+`[testo](link)`, righe che iniziano con `- ` per gli elenchi e `## ` per i sottotitoli.
+
+## SEO automatica a ogni pubblicazione
+
+- title, description, canonical, Open Graph e Twitter per ogni pagina
+- dati strutturati: Organization/ProfessionalService su tutte le pagine, WebSite sulla home,
+  BreadcrumbList sulle pagine interne, FAQPage dove c'è un blocco Domande frequenti
+- un solo H1 per pagina (il primo titolo), `sitemap.xml`, `robots.txt`, pagina 404
+- immagini WebP con `srcset`, dimensioni dichiarate e caricamento differito
+
+## Struttura
+
+```
+server.js          server: sito pubblicato, pannello, API, modulo contatti
+src/blocks.js      catalogo dei blocchi e dei campi (da qui il pannello genera i moduli)
+src/render.js      trasforma blocchi e pagine in HTML
+src/build.js       "Pubblica": genera public/ (CSS incorporato, JS minificato, sitemap, .htaccess)
+src/api.js         API del pannello (protette da login)
+src/auth.js        utenti, sessioni, limite tentativi, protezione CSRF
+src/media.js       caricamento e ottimizzazione immagini
+src/seed.js        contenuti iniziali
+admin/             il pannello (HTML, CSS, JS senza framework)
+assets/            CSS, JS, font, logo e icone del sito
+logo/              file del marchio ArchimediaLAB in alta risoluzione
+data/              database e immagini caricate (creata al primo avvio, non va nel repository)
+public/            sito generato (creato da "Pubblica", non va nel repository)
+```
+
+## Messa online
+
+**Consigliata**: un server o servizio che esegue Node.js (VPS, Render, Railway, Fly.io…), dietro HTTPS.
+
+- avviare con `npm start` (variabile `PORT` per la porta)
+- impostare `TRUST_PROXY=1` se davanti c'è un proxy o un bilanciatore (serve per il limite dei tentativi e i cookie sicuri)
+- `DATA_DIR` può puntare a un disco persistente (database e immagini)
+- **backup**: basta copiare la cartella `data/`
+
+**Alternativa**: pannello sul proprio computer o su un server interno, e solo il sito su un hosting Apache.
+Dopo "Pubblica" si carica il contenuto di `public/` (con il file `.htaccess` già pronto).
+In questo caso il modulo contatti va collegato a un servizio di invio esterno, perché l'hosting statico non riceve i messaggi.
+
+## Sicurezza
+
+- password cifrate con scrypt, sessioni in cookie HttpOnly e SameSite=Strict
+- massimo 8 tentativi di accesso sbagliati ogni 15 minuti per indirizzo
+- le richieste che modificano dati devono arrivare dal pannello (intestazione dedicata e controllo dell'origine)
+- tutto il testo inserito viene "escapato": nel sito non finisce HTML o JavaScript arbitrario; link `javascript:` scartati
+- i file caricati vengono aperti come immagini e riconvertiti: un file che non è un'immagine viene rifiutato
+- modulo contatti con campo trappola per i bot e limite di 5 invii all'ora per indirizzo
+
+## Da completare
+
+- notifiche email dei nuovi messaggi (serve un account SMTP: ora i messaggi si leggono nel pannello)
+- progetti veri nella sezione Lavori, telefono e P.IVA nelle Impostazioni

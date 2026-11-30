@@ -1,2 +1,5 @@
 node_modules/
-dist/
+data/
+public/
+public.tmp/
+public.old/

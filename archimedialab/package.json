@@ -1,11 +1,18 @@
 {
-  "name": "archimedialab-sito",
+  "name": "archimedialab-cms",
   "private": true,
   "type": "module",
+  "engines": { "node": ">=22.13" },
   "scripts": {
-    "build": "node build.mjs"
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "crea-utente": "node --disable-warning=ExperimentalWarning scripts/crea-utente.js",
+    "pubblica": "node --disable-warning=ExperimentalWarning scripts/pubblica.js"
   },
-  "devDependencies": {
-    "esbuild": "0.25.5"
+  "dependencies": {
+    "compression": "1.8.0",
+    "esbuild": "0.25.5",
+    "express": "4.21.2",
+    "multer": "2.0.1",
+    "sharp": "0.34.2"
   }
 }
