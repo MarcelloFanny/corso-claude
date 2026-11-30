@@ -6,32 +6,31 @@
 
   <!-- SEO -->
   <title>Realizzazione siti web a Bologna | Archimedia Lab, web agency dal 1996</title>
-  <meta name="description" content="Archimedia Lab è una web agency di Bologna specializzata nella realizzazione di siti web su misura: WordPress, sviluppo personalizzato, SEO, app mobile e hosting. Dal 1996.">
+  <meta name="description" content="Archimedia Lab è una web agency di Bologna specializzata nella realizzazione di siti web: WordPress, sviluppo da zero, SEO, app mobile e hosting. Dal 1996.">
   <link rel="canonical" href="https://www.archimedialab.it/">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1C2A6E">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="Archimedia Lab">
   <meta property="og:title" content="Realizzazione siti web a Bologna | Archimedia Lab">
-  <meta property="og:description" content="Siti web su misura, WordPress, SEO, app e hosting. Web agency a Bologna dal 1996.">
+  <meta property="og:description" content="Siti WordPress, sviluppo da zero, SEO, app e hosting. Web agency a Bologna dal 1996.">
   <meta property="og:url" content="https://www.archimedialab.it/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
 
-  <!-- Dati strutturati: attività locale -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "Archimedia Lab",
     "legalName": "Archimedia srl",
-    "description": "Web agency a Bologna specializzata nella realizzazione di siti web su misura, WordPress, SEO, app mobile e hosting.",
+    "description": "Web agency a Bologna specializzata nella realizzazione di siti web, WordPress, SEO, app mobile e hosting.",
     "url": "https://www.archimedialab.it/",
     "email": "info@archimedialab.it",
     "foundingDate": "1996",
@@ -55,29 +54,29 @@
       {"@type": "Question", "name": "Quanto costa realizzare un sito web?",
        "acceptedAnswer": {"@type": "Answer", "text": "Dipende da numero di pagine, funzioni e contenuti. Dopo un primo incontro gratuito prepariamo un preventivo dettagliato voce per voce, senza costi nascosti."}},
       {"@type": "Question", "name": "Quanto tempo serve per avere il sito online?",
-       "acceptedAnswer": {"@type": "Answer", "text": "Un sito vetrina in WordPress richiede in genere qualche settimana; progetti su misura o con integrazioni richiedono più tempo. Il calendario viene fissato insieme all'avvio del progetto."}},
+       "acceptedAnswer": {"@type": "Answer", "text": "Un sito vetrina in WordPress richiede in genere qualche settimana; progetti sviluppati da zero o con integrazioni richiedono più tempo. Il calendario viene fissato insieme all'avvio del progetto."}},
       {"@type": "Question", "name": "Potrò aggiornare il sito da solo?",
-       "acceptedAnswer": {"@type": "Answer", "text": "Sì. Con WordPress modifichi testi, immagini e pagine da un pannello di gestione semplice, e ti spieghiamo come usarlo."}},
+       "acceptedAnswer": {"@type": "Answer", "text": "Sì. Con WordPress modifichi testi, immagini e pagine da un pannello di gestione semplice, e ti mostriamo come usarlo."}},
       {"@type": "Question", "name": "Vi occupate anche di hosting e assistenza?",
-       "acceptedAnswer": {"@type": "Answer", "text": "Sì. Offriamo hosting dimensionato su ogni sito, con backup, certificato SSL, aggiornamenti e assistenza diretta dal nostro laboratorio di Bologna."}}
+       "acceptedAnswer": {"@type": "Answer", "text": "Sì. Offriamo hosting dimensionato su ogni sito, con backup, certificato SSL, aggiornamenti e assistenza diretta dal nostro laboratorio di Bologna."}},
+      {"@type": "Question", "name": "Lavorate solo con aziende di Bologna?",
+       "acceptedAnswer": {"@type": "Answer", "text": "No. Siamo a Bologna e seguiamo volentieri chi passa in studio, ma lavoriamo con clienti in tutta Italia anche a distanza."}}
     ]
   }
   </script>
 </head>
 <body>
-
   <a class="skip" href="#contenuto">Vai al contenuto</a>
+
+  <!-- barra di avanzamento della lettura -->
+  <div class="read-progress" aria-hidden="true"></div>
 
   <!-- ============ HEADER ============ -->
   <header class="site-header">
     <div class="wrap header-inner">
+      <!-- Segnaposto del logo: sostituire con il file ufficiale -->
       <a href="#" class="logo" aria-label="Archimedia Lab, torna all'inizio">
-        <!-- Segnaposto del logo: sostituire con il file ufficiale -->
-        <svg viewBox="0 0 40 40" class="logo-mark" aria-hidden="true">
-          <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M8 27 L32 15" stroke="var(--rosso)" stroke-width="2" stroke-linecap="round"/>
-          <path d="M20 21.5 l-4 7.5 h8 z" fill="var(--rosso)"/>
-        </svg>
+        <span class="logo-mark" aria-hidden="true"><i></i><i></i></span>
         <span class="logo-word">archimedia<b>lab</b></span>
       </a>
 
@@ -103,156 +102,168 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-text">
-          <p class="tag"><span class="dot"></span> Web agency a Bologna &middot; dal 1996</p>
-          <h1>Realizzazione <span class="hl">siti web</span> a Bologna, costruiti per sollevare il tuo lavoro.</h1>
-          <p class="lead">
+          <p class="tag" data-reveal><span class="dot"></span> Web agency a Bologna &middot; dal 1996</p>
+          <h1 class="split">
+            <span class="line"><span>Realizzazione</span></span>
+            <span class="line"><span><span class="hl">siti web</span> a Bologna</span></span>
+          </h1>
+
+          <p class="rotator" aria-live="off">
+            <span class="rotator-fixed">Siti che</span>
+            <span class="rotator-window">
+              <span class="rotator-list">
+                <span>si trovano su Google.</span>
+                <span>si aggiornano da soli.</span>
+                <span>caricano in un attimo.</span>
+                <span>crescono con te.</span>
+              </span>
+            </span>
+          </p>
+
+          <p class="lead" data-reveal>
             &laquo;Datemi un punto d'appoggio e solleverò il mondo&raquo;, diceva Archimede.
             Per un'azienda oggi quel punto d'appoggio è il sito web: lo progettiamo, lo sviluppiamo in
-            WordPress o scrivendo il codice da zero, lo ospitiamo sui nostri server e lo rendiamo facile da trovare su Google.
+            WordPress o scrivendo il codice da zero, lo ospitiamo sui nostri server e lo rendiamo facile da trovare.
           </p>
-          <div class="hero-actions">
-            <a href="#contatti" class="btn btn-primary">Richiedi un preventivo</a>
-            <a href="#metodo" class="btn btn-ghost">Come lavoriamo &rarr;</a>
+          <div class="hero-actions" data-reveal>
+            <a href="#contatti" class="btn btn-primary"><span>Richiedi un preventivo</span></a>
+            <a href="#metodo" class="link-arrow">Come lavoriamo <i aria-hidden="true"></i></a>
           </div>
         </div>
 
-        <!-- La leva: si inclina con lo scroll -->
-        <figure class="lever" aria-hidden="true">
-          <svg viewBox="0 0 520 440">
-            <!-- costruzione geometrica di sfondo -->
-            <g class="construct">
-              <circle cx="300" cy="250" r="190"/>
-              <circle cx="300" cy="250" r="120"/>
-              <line x1="300" y1="40" x2="300" y2="420"/>
-              <line x1="70" y1="250" x2="510" y2="250"/>
-            </g>
-            <!-- terreno -->
-            <line x1="40" y1="330" x2="500" y2="330" class="ground"/>
-            <!-- fulcro -->
-            <path d="M300 252 L330 330 L270 330 Z" class="fulcrum"/>
-            <!-- leva ruotante -->
-            <g class="lever-arm">
-              <line x1="40" y1="250" x2="490" y2="250" class="beam"/>
-              <g class="globe">
-                <circle cx="96" cy="200" r="48"/>
-                <ellipse cx="96" cy="200" rx="19" ry="48"/>
-                <line x1="48" y1="200" x2="144" y2="200"/>
-                <path d="M54 176 Q96 186 138 176 M54 224 Q96 214 138 224"/>
-              </g>
-              <g class="site-block">
-                <rect x="424" y="214" width="50" height="34" rx="2"/>
-                <line x1="432" y1="224" x2="464" y2="224"/>
-                <line x1="432" y1="232" x2="454" y2="232"/>
-              </g>
-            </g>
-            <g class="labels">
-              <text x="96" y="104" text-anchor="middle">il tuo lavoro</text>
-              <text x="449" y="192" text-anchor="middle">il tuo sito</text>
-              <text x="300" y="356" text-anchor="middle">punto d'appoggio</text>
-              <text x="300" y="404" text-anchor="middle" class="formula">F&#8321; &middot; b&#8321; = F&#8322; &middot; b&#8322;</text>
-            </g>
-          </svg>
-        </figure>
+        <!-- Il sito che si costruisce: blocchi che si assemblano e si ricompongono -->
+        <div class="builder" aria-hidden="true">
+          <div class="builder-frame">
+            <div class="builder-bar"><i></i><i></i><i></i><span>archimedialab.it</span></div>
+            <div class="builder-canvas">
+              <div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="blk b-nav"  data-depth="0.2"></div>
+              <div class="blk b-hero" data-depth="0.6"></div>
+              <div class="blk b-title" data-depth="1"></div>
+              <div class="blk b-text1" data-depth="0.8"></div>
+              <div class="blk b-text2" data-depth="0.8"></div>
+              <div class="blk b-cta"  data-depth="1.2"></div>
+              <div class="blk b-side" data-depth="0.4"></div>
+              <div class="blk b-card1" data-depth="0.9"></div>
+              <div class="blk b-card2" data-depth="0.9"></div>
+              <div class="blk b-card3" data-depth="0.9"></div>
+            </div>
+          </div>
+          <div class="builder-meta">
+            <span class="meta-label">Layout</span>
+            <span class="meta-value" id="layout-name">01 / Vetrina</span>
+            <span class="meta-line"><i></i></span>
+          </div>
+        </div>
       </div>
 
-      <!-- Righello 1996 → 2026 -->
-      <div class="ruler" aria-label="Trent'anni di attività, dal 1996 al 2026">
-        <div class="ruler-track">
-          <span class="ruler-year">1996</span>
-          <span class="ruler-ticks" aria-hidden="true"></span>
-          <span class="ruler-mid"><strong>30</strong> anni di siti web, app e progetti digitali</span>
-          <span class="ruler-ticks" aria-hidden="true"></span>
-          <span class="ruler-year">2026</span>
+      <!-- nastro scorrevole -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Siti WordPress</span><span>Sviluppo da zero</span><span>SEO</span><span>App mobile</span><span>Hosting</span><span>Assistenza</span><span>Dal 1996 a Bologna</span>
+          <span>Siti WordPress</span><span>Sviluppo da zero</span><span>SEO</span><span>App mobile</span><span>Hosting</span><span>Assistenza</span><span>Dal 1996 a Bologna</span>
         </div>
       </div>
     </section>
 
-    <!-- ============ SERVIZI: IL PORTICO ============ -->
+    <!-- ============ SERVIZI ============ -->
     <section class="services" id="servizi">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker">01 &mdash; Cosa costruiamo</p>
-          <h2>Siti web per aziende e professionisti, dal progetto all'hosting.</h2>
-          <p class="section-intro">
-            Siamo una web agency di Bologna e i siti web sono il nostro mestiere principale.
-            Come i portici della città, ogni progetto poggia su colonne solide: struttura, design,
-            velocità, visibilità e assistenza nel tempo.
+          <p class="kicker" data-reveal>01 &mdash; Cosa costruiamo</p>
+          <h2 class="split">
+            <span class="line"><span>Siti web per aziende</span></span>
+            <span class="line"><span>e professionisti,</span></span>
+            <span class="line"><span>dal progetto all'hosting.</span></span>
+          </h2>
+          <p class="section-intro" data-reveal>
+            Siamo una web agency di Bologna e i siti web sono il nostro mestiere principale:
+            progettazione, sviluppo, posizionamento sui motori di ricerca e assistenza nel tempo,
+            tutto seguito dallo stesso gruppo di lavoro.
           </p>
         </header>
 
-        <ol class="portico">
-          <li class="arch">
-            <span class="arch-num">I</span>
+        <ol class="service-list">
+          <li class="service" data-reveal>
+            <span class="s-num">01</span>
             <h3>Siti web in WordPress</h3>
             <p>Il CMS open source più diffuso al mondo. Aggiorni testi, immagini e pagine in autonomia da un pannello semplice; noi disegniamo un tema esclusivo, non un modello uguale a mille altri.</p>
+            <span class="s-arrow" aria-hidden="true"></span>
           </li>
-          <li class="arch">
-            <span class="arch-num">II</span>
+          <li class="service" data-reveal>
+            <span class="s-num">02</span>
             <h3>Siti sviluppati da zero</h3>
-            <p>Quando servono funzioni specifiche, come aree riservate, configuratori o integrazioni con il gestionale, programmiamo il sito da zero, senza compromessi.</p>
+            <p>Quando servono funzioni specifiche, come aree riservate, configuratori o integrazioni con il gestionale, programmiamo il sito riga per riga.</p>
+            <span class="s-arrow" aria-hidden="true"></span>
           </li>
-          <li class="arch">
-            <span class="arch-num">III</span>
+          <li class="service" data-reveal>
+            <span class="s-num">03</span>
             <h3>Responsive e SEO</h3>
             <p>Siti statici o dinamici, veloci su smartphone e tablet, costruiti per posizionarsi su Google: struttura delle pagine, testi, dati strutturati e prestazioni.</p>
+            <span class="s-arrow" aria-hidden="true"></span>
           </li>
-          <li class="arch">
-            <span class="arch-num">IV</span>
+          <li class="service" data-reveal>
+            <span class="s-num">04</span>
             <h3>App mobile</h3>
-            <p>Sviluppiamo app per iOS e Android che dialogano con il tuo sito e i tuoi dati, per portare il servizio direttamente in tasca ai clienti.</p>
+            <p>App per iOS e Android che dialogano con il tuo sito e i tuoi dati, per portare il servizio direttamente in tasca ai clienti.</p>
+            <span class="s-arrow" aria-hidden="true"></span>
           </li>
-          <li class="arch">
-            <span class="arch-num">V</span>
+          <li class="service" data-reveal>
+            <span class="s-num">05</span>
             <h3>Hosting dedicato</h3>
             <p>Server dimensionati su ogni sito, con backup, certificato SSL, aggiornamenti e un'assistenza fatta da persone che conoscono il tuo progetto.</p>
+            <span class="s-arrow" aria-hidden="true"></span>
           </li>
         </ol>
 
-        <!-- Servizi secondari, volutamente in tono minore -->
-        <aside class="also">
+        <aside class="also" data-reveal>
           <p class="also-title">E quando il sito ha bisogno di immagini</p>
           <ul class="also-list">
-            <li>Fotografia di prodotto e still life</li>
+            <li>Fotografia di prodotto</li>
             <li>Video aziendali</li>
             <li>Grafica e immagine coordinata</li>
-            <li>Sala posa a noleggio, con o senza attrezzatura</li>
+            <li>Sala posa a noleggio</li>
           </ul>
         </aside>
       </div>
     </section>
 
-    <!-- ============ METODO: IL TEOREMA ============ -->
+    <!-- ============ METODO ============ -->
     <section class="method" id="metodo">
-      <div class="wrap">
-        <header class="section-head on-dark">
+      <div class="wrap method-grid">
+        <header class="method-head">
           <p class="kicker">02 &mdash; Il metodo</p>
           <h2>Ogni sito è un teorema: si parte da un'ipotesi e si arriva a una dimostrazione.</h2>
+          <div class="method-meter" aria-hidden="true">
+            <span class="meter-fill"></span>
+            <span class="meter-count"><b id="step-now">1</b> / 4</span>
+          </div>
         </header>
 
-        <div class="theorem">
-          <article class="step">
+        <div class="steps">
+          <article class="step" data-step="1">
             <p class="step-label">Ipotesi</p>
             <h3>Ascoltiamo e analizziamo</h3>
-            <p>Obiettivi, pubblico, concorrenti e parole chiave che i tuoi clienti cercano davvero su Google. Da qui nasce il progetto e un preventivo chiaro.</p>
-            <p class="step-need"><span>Ti serve:</span> un'ora per il primo incontro, in studio o online</p>
+            <p>Obiettivi, pubblico, concorrenti e parole chiave che i tuoi clienti cercano davvero su Google. Da qui nascono il progetto e un preventivo chiaro.</p>
+            <p class="step-need"><span>Ti serve</span> un'ora per il primo incontro, in studio o online</p>
           </article>
-          <article class="step">
+          <article class="step" data-step="2">
             <p class="step-label">Costruzione</p>
             <h3>Progettiamo e sviluppiamo</h3>
             <p>Architettura delle pagine, design dell'interfaccia e sviluppo in WordPress o con codice dedicato. Vedi il sito crescere passo dopo passo.</p>
-            <p class="step-need"><span>Ti serve:</span> testi, logo e foto (se non li hai, le scattiamo noi)</p>
+            <p class="step-need"><span>Ti serve</span> testi, logo e foto; se non le hai, le scattiamo noi</p>
           </article>
-          <article class="step">
+          <article class="step" data-step="3">
             <p class="step-label">Dimostrazione</p>
             <h3>Testiamo e pubblichiamo</h3>
             <p>Controlli su browser e dispositivi, ottimizzazione SEO e velocità di caricamento, poi la messa online sul nostro hosting.</p>
-            <p class="step-need"><span>Ti serve:</span> l'ultima revisione e il tuo via libera</p>
+            <p class="step-need"><span>Ti serve</span> l'ultima revisione e il tuo via libera</p>
           </article>
-          <article class="step step-qed">
+          <article class="step" data-step="4">
             <p class="step-label">C.V.D.</p>
             <h3>Come volevasi dimostrare</h3>
             <p>Il sito è online, ma non ti lasciamo solo: assistenza, aggiornamenti e nuove funzioni quando il tuo lavoro cresce.</p>
-            <p class="step-need"><span>Ti serve:</span> solo un'email o una telefonata</p>
+            <p class="step-need"><span>Ti serve</span> solo un'email o una telefonata</p>
           </article>
         </div>
       </div>
@@ -264,11 +275,14 @@
       <div class="wrap">
         <header class="section-head work-head">
           <div>
-            <p class="kicker">03 &mdash; Lavori</p>
-            <h2>Progetti con i crediti in chiaro.</h2>
-            <p class="section-intro">Per ogni lavoro indichiamo cosa abbiamo fatto noi: il sito, le foto, il video, l'hosting. Spesso tutto, sotto lo stesso tetto.</p>
+            <p class="kicker" data-reveal>03 &mdash; Lavori</p>
+            <h2 class="split">
+              <span class="line"><span>Progetti con i crediti</span></span>
+              <span class="line"><span>in chiaro.</span></span>
+            </h2>
+            <p class="section-intro" data-reveal>Per ogni lavoro indichiamo cosa abbiamo fatto noi: il sito, le foto, il video, l'hosting. Spesso tutto, sotto lo stesso tetto.</p>
           </div>
-          <div class="filters" role="group" aria-label="Filtra i lavori">
+          <div class="filters" role="group" aria-label="Filtra i lavori" data-reveal>
             <button class="filter is-on" data-filter="all">Tutti</button>
             <button class="filter" data-filter="wp">WordPress</button>
             <button class="filter" data-filter="code">Da zero</button>
@@ -279,7 +293,7 @@
 
         <div class="work-grid">
           <article class="case" data-tags="wp foto">
-            <div class="case-visual v1"><span>Anteprima del sito</span></div>
+            <div class="case-visual v1"><div class="parallax"><i></i><i></i><i></i></div><span>Anteprima del sito</span></div>
             <div class="case-body">
               <h3>Nome cliente</h3>
               <p>Studio professionale &middot; Bologna</p>
@@ -287,7 +301,7 @@
             </div>
           </article>
           <article class="case" data-tags="code">
-            <div class="case-visual v2"><span>Anteprima del sito</span></div>
+            <div class="case-visual v2"><div class="parallax"><i></i><i></i><i></i></div><span>Anteprima del sito</span></div>
             <div class="case-body">
               <h3>Nome cliente</h3>
               <p>Azienda manifatturiera &middot; Emilia-Romagna</p>
@@ -295,7 +309,7 @@
             </div>
           </article>
           <article class="case" data-tags="app">
-            <div class="case-visual v3"><span>Anteprima dell'app</span></div>
+            <div class="case-visual v3"><div class="parallax"><i></i><i></i><i></i></div><span>Anteprima dell'app</span></div>
             <div class="case-body">
               <h3>Nome cliente</h3>
               <p>Servizi &middot; Italia</p>
@@ -303,7 +317,7 @@
             </div>
           </article>
           <article class="case" data-tags="wp foto">
-            <div class="case-visual v4"><span>Anteprima del sito</span></div>
+            <div class="case-visual v4"><div class="parallax"><i></i><i></i><i></i></div><span>Anteprima del sito</span></div>
             <div class="case-body">
               <h3>Nome cliente</h3>
               <p>Ristorazione &middot; Bologna</p>
@@ -317,35 +331,31 @@
     <!-- ============ STUDIO ============ -->
     <section class="studio" id="studio">
       <div class="wrap studio-grid">
+        <div class="big-number" aria-label="30 anni">
+          <span class="count" data-count="30">0</span>
+          <span class="big-caption">anni di siti web<br>a Bologna</span>
+        </div>
         <div class="studio-text">
-          <p class="kicker">04 &mdash; Lo studio</p>
-          <h2>Un laboratorio multimediale a Bologna, dal 1996.</h2>
-          <p>
+          <p class="kicker" data-reveal>04 &mdash; Lo studio</p>
+          <h2 class="split">
+            <span class="line"><span>Un laboratorio multimediale</span></span>
+            <span class="line"><span>a Bologna, dal 1996.</span></span>
+          </h2>
+          <p data-reveal>
             Archimedia Lab nasce a Bologna nel 1996, quando il web in Italia muoveva i primi passi.
             Da allora abbiamo realizzato siti per professionisti, aziende e realtà del territorio,
             seguendo ogni evoluzione: dalle prime pagine statiche ai CMS, dal responsive alle app.
           </p>
-          <p>
+          <p data-reveal>
             Lavoriamo in un gruppo piccolo, e questo per te significa un interlocutore unico,
-            tempi chiari e la possibilità di passare in studio, in Via Turchese, per parlare del progetto
-            di persona.
+            tempi chiari e la possibilità di passare in studio, in Via Turchese, per parlare del progetto di persona.
           </p>
         </div>
-
-        <!-- Spirale di Archimede: decorativa -->
-        <div class="spiral-card" aria-hidden="true">
-          <svg viewBox="-110 -110 220 220" class="spiral">
-            <path id="spiral-path" fill="none" stroke="var(--blu)" stroke-width="1.1" stroke-linecap="round"/>
-            <circle r="3" fill="var(--rosso)"/>
-          </svg>
-          <p class="spiral-caption">r = a + b&theta; <span>Spirale di Archimede: ogni giro più ampio del precedente, come un progetto che cresce.</span></p>
-        </div>
-
         <ul class="facts">
-          <li><strong>1996</strong><span>anno di fondazione</span></li>
-          <li><strong>WP + codice</strong><span>WordPress o sviluppo da zero</span></li>
-          <li><strong>1 referente</strong><span>dal preventivo all'assistenza</span></li>
-          <li><strong>Bologna</strong><span>studio in Via Turchese 12</span></li>
+          <li data-reveal><strong>1996</strong><span>anno di fondazione</span></li>
+          <li data-reveal><strong>WP + codice</strong><span>WordPress o sviluppo da zero</span></li>
+          <li data-reveal><strong>1 referente</strong><span>dal preventivo all'assistenza</span></li>
+          <li data-reveal><strong>Bologna</strong><span>studio in Via Turchese 12</span></li>
         </ul>
       </div>
     </section>
@@ -354,29 +364,32 @@
     <section class="faq" id="faq">
       <div class="wrap faq-grid">
         <header class="section-head">
-          <p class="kicker">05 &mdash; Domande frequenti</p>
-          <h2>Prima di iniziare un sito web.</h2>
+          <p class="kicker" data-reveal>05 &mdash; Domande frequenti</p>
+          <h2 class="split">
+            <span class="line"><span>Prima di iniziare</span></span>
+            <span class="line"><span>un sito web.</span></span>
+          </h2>
         </header>
         <div class="faq-list">
-          <details>
+          <details data-reveal>
             <summary>Quanto costa realizzare un sito web?</summary>
-            <p>Dipende da numero di pagine, funzioni e contenuti. Dopo un primo incontro gratuito prepariamo un preventivo dettagliato voce per voce, senza costi nascosti.</p>
+            <div class="answer"><p>Dipende da numero di pagine, funzioni e contenuti. Dopo un primo incontro gratuito prepariamo un preventivo dettagliato voce per voce, senza costi nascosti.</p></div>
           </details>
-          <details>
+          <details data-reveal>
             <summary>Quanto tempo serve per avere il sito online?</summary>
-            <p>Un sito vetrina in WordPress richiede in genere qualche settimana; progetti su misura o con integrazioni richiedono più tempo. Il calendario lo fissiamo insieme all'avvio.</p>
+            <div class="answer"><p>Un sito vetrina in WordPress richiede in genere qualche settimana; progetti sviluppati da zero o con integrazioni richiedono più tempo. Il calendario lo fissiamo insieme all'avvio.</p></div>
           </details>
-          <details>
+          <details data-reveal>
             <summary>Potrò aggiornare il sito da solo?</summary>
-            <p>Sì. Con WordPress modifichi testi, immagini e pagine da un pannello di gestione semplice, e ti mostriamo come usarlo.</p>
+            <div class="answer"><p>Sì. Con WordPress modifichi testi, immagini e pagine da un pannello di gestione semplice, e ti mostriamo come usarlo.</p></div>
           </details>
-          <details>
+          <details data-reveal>
             <summary>Vi occupate anche di hosting e assistenza?</summary>
-            <p>Sì. Offriamo hosting dimensionato su ogni sito, con backup, certificato SSL, aggiornamenti e assistenza diretta dal nostro laboratorio di Bologna.</p>
+            <div class="answer"><p>Sì. Offriamo hosting dimensionato su ogni sito, con backup, certificato SSL, aggiornamenti e assistenza diretta dal nostro laboratorio di Bologna.</p></div>
           </details>
-          <details>
+          <details data-reveal>
             <summary>Lavorate solo con aziende di Bologna?</summary>
-            <p>No. Siamo a Bologna e seguiamo volentieri chi passa in studio, ma lavoriamo con clienti in tutta Italia anche a distanza.</p>
+            <div class="answer"><p>No. Siamo a Bologna e seguiamo volentieri chi passa in studio, ma lavoriamo con clienti in tutta Italia anche a distanza.</p></div>
           </details>
         </div>
       </div>
@@ -384,6 +397,9 @@
 
     <!-- ============ CONTATTI ============ -->
     <section class="contact" id="contatti">
+      <div class="contact-marquee" aria-hidden="true">
+        <div class="marquee-track"><span>Preventivo per il tuo sito web</span><span>Preventivo per il tuo sito web</span><span>Preventivo per il tuo sito web</span><span>Preventivo per il tuo sito web</span></div>
+      </div>
       <div class="wrap contact-grid">
         <div class="contact-text">
           <p class="kicker">06 &mdash; Contatti</p>
@@ -418,7 +434,7 @@
             <span>Il progetto in poche righe</span>
             <textarea name="messaggio" rows="4"></textarea>
           </label>
-          <button type="submit" class="btn btn-primary">Invia la richiesta</button>
+          <button type="submit" class="btn btn-light"><span>Invia la richiesta</span></button>
         </form>
       </div>
     </section>

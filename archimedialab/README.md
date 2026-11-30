@@ -3,12 +3,15 @@
 Apri `index.html` nel browser (nessuna build necessaria).
 
 ## Concept
-Il nome richiama Archimede: il sito è il "punto d'appoggio" che solleva il lavoro del cliente.
-- Hero con leva disegnata in stile tavola tecnica, che si inclina scorrendo la pagina
-- Servizi come un portico bolognese: ogni arco è un servizio
-- Metodo raccontato come un teorema: Ipotesi, Costruzione, Dimostrazione, C.V.D.
-- Spirale di Archimede che si disegna nella sezione Studio
-- Foto e video presenti, ma in tono minore: il cuore è la realizzazione di siti web
+Linguaggio fatto solo di linee rette e rettangoli, nessuna stondatura. Il movimento racconta il mestiere: costruire siti.
+- Hero: un sito che si assembla da blocchi e ogni 4 secondi si ricompone in un layout diverso (Vetrina, Editoriale, Catalogo); i blocchi seguono il mouse con profondità diverse
+- Titoli che entrano con effetto maschera, parole che ruotano ("Siti che si trovano su Google…")
+- Nastri scorrevoli che accelerano con lo scroll
+- Servizi in righe: al passaggio del mouse la riga si riempie di blu
+- Metodo come teorema (Ipotesi, Costruzione, Dimostrazione, C.V.D.) con barra di avanzamento legata allo scroll
+- Lavori con apertura a tendina e parallasse; contatore 0 → 30 anni
+- Header che si nasconde scendendo, barra di lettura in alto
+- Tutte le animazioni si disattivano se l'utente ha scelto "riduci movimento"
 
 ## Palette
 | Nome | Hex | Uso |
