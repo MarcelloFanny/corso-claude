@@ -7,9 +7,9 @@ import path from "node:path";
 import { listPages, getBlocks, getSettings, setMeta } from "./db.js";
 import { renderPage, pagePath, siteCss } from "./render.js";
 import { ASSETS_DIR, PUBLIC_DIR, UPLOADS_DIR } from "./paths.js";
-import { redirectList } from "./redirects.js";
+import { redirectList, htaccessRules } from "./redirects.js";
 import { isStatic } from "./target.js";
-import { contactPhp } from "./contatto-php.js";
+import { contactPhp, notFoundPhp } from "./contatto-php.js";
 
 let building = false;
 
@@ -59,6 +59,7 @@ ${indexable.map((p) => `  <url><loc>${siteUrl}${pagePath(p)}</loc><lastmod>${(p.
     writeFileSync(path.join(tmp, ".htaccess"), htaccess(siteUrl, redirectList()));
     if (isStatic) {
       writeFileSync(path.join(tmp, "contatto.php"), contactPhp(settings));
+      writeFileSync(path.join(tmp, "404.php"), notFoundPhp());
       mkdirSync(path.join(tmp, "_dati"), { recursive: true });
       writeFileSync(path.join(tmp, "_dati", ".htaccess"), "Require all denied\nDeny from all\n");
     }
@@ -85,10 +86,13 @@ RewriteEngine On
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} !^${host.replace(/\./g, "\\.")}$ [NC]
 RewriteRule ^ ${siteUrl}%{REQUEST_URI} [L,R=301]
-ErrorDocument 404 /404.html
+ErrorDocument 404 ${isStatic ? "/404.php" : "/404.html"}
 DirectoryIndex index.html index.php
 Options -Indexes
-${redirects.map((r) => `RewriteRule ^${r.from.slice(1).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/?$ ${r.to} [R=301,L,NC]`).join("\n")}
+# vecchi indirizzi di WordPress con parametri (?p=123, ?page_id=45, ?cat=…)
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id|cat|tag|author|attachment_id)=[^&]+ [NC]
+RewriteRule ^$ /? [R=301,L]
+${htaccessRules(redirects)}
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/manifest+json text/plain application/xml
 </IfModule>

@@ -50,6 +50,11 @@ CREATE TABLE IF NOT EXISTS messages (
   page TEXT, read INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 `);
+// indirizzi richiesti ma non trovati (404): servono a scoprire i vecchi link da reindirizzare
+db.exec(`CREATE TABLE IF NOT EXISTS not_found (
+  path TEXT PRIMARY KEY, count INTEGER NOT NULL DEFAULT 0, first_seen TEXT NOT NULL DEFAULT (datetime('now')),
+  last_seen TEXT NOT NULL DEFAULT (datetime('now')), referrer TEXT DEFAULT '', bot INTEGER NOT NULL DEFAULT 0, ignored INTEGER NOT NULL DEFAULT 0
+)`);
 // colonna aggiunta in seguito: identificativo dei messaggi importati dall'hosting
 if (!db.prepare("PRAGMA table_info(messages)").all().some((c) => c.name === "ext_id")) db.exec("ALTER TABLE messages ADD COLUMN ext_id TEXT");
 

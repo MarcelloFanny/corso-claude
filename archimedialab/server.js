@@ -9,10 +9,12 @@ import { renderPage } from "./src/render.js";
 import { currentUser, userCount, upsertUser } from "./src/auth.js";
 import { PUBLIC_DIR, ASSETS_DIR, ADMIN_DIR, UPLOADS_DIR } from "./src/paths.js";
 import { seedIfEmpty } from "./src/seed.js";
+import { migrateLegacy } from "./src/legacy.js";
 import { publish } from "./src/build.js";
 import { findRedirect } from "./src/redirects.js";
 
 seedIfEmpty();
+migrateLegacy();
 // primo avvio: utente creato dalle variabili d'ambiente (in alternativa: npm run crea-utente)
 if (userCount() === 0 && process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
   upsertUser(process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD);
@@ -87,7 +89,17 @@ app.use(express.static(PUBLIC_DIR, {
     res.setHeader("Cache-Control", file.endsWith(".html") ? "no-cache" : "public, max-age=31536000, immutable");
   },
 }));
+// indirizzi non trovati: registrati per il pannello (escluse le scansioni automatiche)
+const NOISE = /\.(env|git|sql|bak|ini|log|aspx?|jsp|cgi)$|\/(wp-login|xmlrpc)\.php$|^\/(\.|cgi-bin|phpmyadmin|api\/|admin\/|anteprima\/)/i;
+function logNotFound(req) {
+  const p = req.path.slice(0, 300);
+  if (req.method !== "GET" || NOISE.test(p)) return;
+  db.prepare(`INSERT INTO not_found(path, count, referrer, bot) VALUES(?, 1, ?, ?)
+    ON CONFLICT(path) DO UPDATE SET count = count + 1, last_seen = datetime('now'), referrer = excluded.referrer, bot = excluded.bot`)
+    .run(p, String(req.headers.referer || "").slice(0, 300), /bot|crawl|spider|slurp/i.test(req.headers["user-agent"] || "") ? 1 : 0);
+}
 app.use((req, res) => {
+  logNotFound(req);
   const nf = path.join(PUBLIC_DIR, "404.html");
   existsSync(nf) ? res.status(404).sendFile(nf) : res.status(404).send("Pagina non trovata");
 });

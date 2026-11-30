@@ -6,7 +6,9 @@ import { BLOCKS, SETTINGS_FIELDS, PAGE_FIELDS } from "./blocks.js";
 import { saveUpload, deleteMedia, mediaUsage } from "./media.js";
 import { publish } from "./build.js";
 import { ftpConfig, SITE_MODE } from "./target.js";
-import { uploadSite, downloadMessages } from "./ftp.js";
+import { uploadSite, downloadMessages, downloadNotFound } from "./ftp.js";
+import { normPath, findRedirect, redirectList } from "./redirects.js";
+import { pagePath } from "./render.js";
 import { login, logout, currentUser, requireUser, userCount, upsertUser, verifyPassword } from "./auth.js";
 
 export const api = express.Router();
@@ -207,6 +209,54 @@ api.put("/impostazioni", (req, res) => {
 api.get("/messaggi", (req, res) => res.json(db.prepare("SELECT * FROM messages ORDER BY id DESC LIMIT 500").all()));
 api.put("/messaggi/:id", (req, res) => { db.prepare("UPDATE messages SET read = ? WHERE id = ?").run(req.body.read ? 1 : 0, +req.params.id); res.json({ ok: true }); });
 api.delete("/messaggi/:id", (req, res) => { db.prepare("DELETE FROM messages WHERE id = ?").run(+req.params.id); res.json({ ok: true }); });
+
+// ---------- reindirizzamenti e indirizzi non trovati ----------
+function resolvePath(raw) {
+  const p = normPath(raw);
+  const page = listPages().find((x) => x.status === "published" && normPath(pagePath(x)) === p);
+  if (page) return { kind: "page", to: pagePath(page), title: page.title };
+  const to = findRedirect(p);
+  if (to) return { kind: "redirect", to };
+  if (p.startsWith("/assets/") || p.startsWith("/media/") || ["/sitemap.xml", "/robots.txt"].includes(p)) return { kind: "file" };
+  return { kind: "404" };
+}
+api.get("/reindirizzamenti", (req, res) => res.json(getSettings().redirects || []));
+api.put("/reindirizzamenti", (req, res) => {
+  const list = (Array.isArray(req.body) ? req.body : []).slice(0, 2000).map((r) => ({
+    from: String(r.from || "").trim().slice(0, 300), to: String(r.to || "").trim().slice(0, 300),
+  })).filter((r) => r.from && r.to);
+  for (const r of list) {
+    if (!r.from.startsWith("/")) return bad(res, `"${r.from}": il vecchio indirizzo deve iniziare con /`);
+    if (/\*./.test(r.from)) return bad(res, `"${r.from}": l'asterisco va solo alla fine (es. /category/*)`);
+  }
+  saveSettings({ ...getSettings(), redirects: list });
+  markChanged();
+  res.json(list);
+});
+api.get("/verifica", (req, res) => res.json(resolvePath(req.query.path)));
+api.get("/non-trovati", (req, res) => {
+  const rows = db.prepare("SELECT * FROM not_found WHERE ignored = 0 ORDER BY count DESC, last_seen DESC LIMIT 500").all();
+  res.json(rows.map((r) => ({ ...r, now: resolvePath(r.path) })));
+});
+api.post("/non-trovati/aggiorna", async (req, res) => {
+  if (!ftpConfig()) return bad(res, "FTP non configurato.");
+  try {
+    const data = await downloadNotFound();
+    const up = db.prepare(`INSERT INTO not_found(path, count, first_seen, last_seen, referrer, bot) VALUES(?,?,?,?,?,?)
+      ON CONFLICT(path) DO UPDATE SET count = excluded.count, last_seen = excluded.last_seen, referrer = excluded.referrer, bot = excluded.bot`);
+    let n = 0;
+    for (const [p, v] of Object.entries(data)) {
+      up.run(String(p).slice(0, 300), Number(v.count) || 1, String(v.first || "").slice(0, 19) || new Date().toISOString().slice(0, 19).replace("T", " "),
+        String(v.last || "").slice(0, 19) || new Date().toISOString().slice(0, 19).replace("T", " "), String(v.ref || "").slice(0, 300), v.bot ? 1 : 0);
+      n++;
+    }
+    res.json({ count: n });
+  } catch (e) { bad(res, `Impossibile leggere il registro dall'hosting: ${e.message}`, 502); }
+});
+api.put("/non-trovati", (req, res) => {
+  db.prepare("UPDATE not_found SET ignored = 1 WHERE path = ?").run(String(req.body.path || ""));
+  res.json({ ok: true });
+});
 
 // ---------- pubblicazione ----------
 api.post("/pubblica", async (req, res) => {

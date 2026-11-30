@@ -33,6 +33,7 @@ Al primo avvio il database viene riempito con la home page attuale, già divisa 
 | **Editor di pagina** | aggiungere blocchi in qualunque punto, modificarli (salvataggio automatico), trascinarli o spostarli con le frecce, nasconderli, duplicarli, eliminarli; anteprima dal vivo su computer e telefono; anteprima del risultato su Google con conteggio caratteri |
 | **Immagini** | caricamento multiplo con trascinamento; ogni foto diventa WebP in più larghezze (480–2400 px); testo alternativo; avviso se l'immagine è usata prima di eliminarla |
 | **Messaggi** | le richieste inviate dal modulo contatti del sito |
+| **Reindirizzamenti** | vecchi indirizzi → nuovi (301), anche per intere sezioni con `*`; elenco degli indirizzi non trovati (404) con reindirizzamento in un clic; prova di un indirizzo |
 | **Impostazioni** | nome, ragione sociale, indirizzo, telefono, email, P.IVA, social, menu principale, link del piè di pagina, immagine social predefinita |
 | **Account** | cambio password |
 
@@ -69,7 +70,8 @@ src/seed.js        contenuti iniziali
 src/target.js      modalità "node" o "aruba" (hosting PHP + FTP)
 src/ftp.js         caricamento incrementale su FTP e lettura dei messaggi dall'hosting
 src/contatto-php.js script PHP del modulo contatti per hosting PHP
-src/redirects.js   reindirizzamenti 301
+src/redirects.js   reindirizzamenti 301 (anche con *)
+src/legacy.js      migrazione dal vecchio sito WordPress: pagine portfolio e servizi ricreate, reindirizzamenti
 admin/             il pannello (HTML, CSS, JS senza framework)
 assets/            CSS, JS, font, logo e icone del sito
 logo/              file del marchio ArchimediaLAB in alta risoluzione
@@ -106,3 +108,11 @@ File pronti in `deploy/`: configurazione nginx e Apache con HTTPS, PM2, Docker/d
 
 - notifiche email dei nuovi messaggi (serve un account SMTP: ora i messaggi si leggono nel pannello)
 - progetti veri nella sezione Lavori, telefono e P.IVA nelle Impostazioni
+
+## Migrazione dal vecchio sito
+
+Al primo avvio (`src/legacy.js`) vengono create le pagine che sul vecchio sito avevano valore per Google:
+`/portfolio/`, `/portfolio/acqua-degli-dei/`, `/portfolio/collegio-san-luigi/`, `/portfolio/terra-demilia/`,
+`/portfolio/lookbook-sharu/`, `/comunicazione-multimediale/`, e 30 reindirizzamenti 301 per gli altri vecchi indirizzi.
+Gli indirizzi non previsti vengono registrati (pannello → Reindirizzamenti) per essere sistemati in un clic.
+I testi delle pagine dei progetti sono brevi: vanno completati con dettagli e immagini dal pannello.

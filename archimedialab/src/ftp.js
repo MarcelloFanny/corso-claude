@@ -73,3 +73,18 @@ export async function downloadMessages() {
   } finally { client.close(); }
   return readFileSync(tmp, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
 }
+
+// Scarica il registro degli indirizzi non trovati scritto da 404.php sull'hosting
+export async function downloadNotFound() {
+  const cfg = ftpConfig();
+  if (!cfg) throw new Error("FTP non configurato.");
+  const tmp = path.join(DATA_DIR, "404-hosting.json");
+  const client = await connect(cfg);
+  try {
+    await client.downloadTo(tmp, `${cfg.dir === "/" ? "" : cfg.dir}/_dati/404.json`);
+  } catch (e) {
+    if (String(e.message).includes("550")) return {};
+    throw e;
+  } finally { client.close(); }
+  try { return JSON.parse(readFileSync(tmp, "utf8")) || {}; } catch { return {}; }
+}

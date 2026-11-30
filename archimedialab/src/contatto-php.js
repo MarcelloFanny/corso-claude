@@ -78,3 +78,33 @@ if (DESTINATARIO !== '') {
 rispondi(true, 'Grazie! Abbiamo ricevuto la richiesta e ti risponderemo a breve.', $pagina);
 `;
 }
+
+// Pagina 404 per hosting PHP: registra l'indirizzo non trovato (per il pannello) e mostra la pagina 404 del sito.
+export function notFoundPhp() {
+  return `<?php
+// Generato da ArchimediaLAB CMS.
+http_response_code(404);
+$dati = __DIR__ . '/_dati';
+$uri = substr(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', 0, 300);
+$ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
+// le scansioni automatiche (bot di attacco, file di sistema) non interessano
+$rumore = preg_match('~\\.(env|git|sql|bak|ini|log|aspx?|jsp|cgi)$|/(wp-login|xmlrpc)\\.php$|^/(\\.|cgi-bin|phpmyadmin)~i', $uri);
+if (!$rumore && is_dir($dati)) {
+  $file = $dati . '/404.json';
+  $fh = @fopen($file, 'c+');
+  if ($fh && flock($fh, LOCK_EX)) {
+    $tutti = json_decode(stream_get_contents($fh) ?: '{}', true) ?: [];
+    $voce = $tutti[$uri] ?? ['count' => 0, 'first' => gmdate('Y-m-d H:i:s')];
+    $voce['count']++;
+    $voce['last'] = gmdate('Y-m-d H:i:s');
+    $voce['ref'] = substr((string)($_SERVER['HTTP_REFERER'] ?? ($voce['ref'] ?? '')), 0, 300);
+    $voce['bot'] = (bool)preg_match('~bot|crawl|spider|slurp~i', $ua);
+    $tutti[$uri] = $voce;
+    if (count($tutti) > 2000) { uasort($tutti, fn($a, $b) => strcmp($b['last'], $a['last'])); $tutti = array_slice($tutti, 0, 2000, true); }
+    ftruncate($fh, 0); rewind($fh); fwrite($fh, json_encode($tutti, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)); fflush($fh); flock($fh, LOCK_UN);
+  }
+  if ($fh) fclose($fh);
+}
+readfile(__DIR__ . '/404.html');
+`;
+}

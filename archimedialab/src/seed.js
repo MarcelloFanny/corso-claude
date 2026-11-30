@@ -16,7 +16,7 @@ export function seedIfEmpty() {
     privacyUrl: "https://www.iubenda.com/privacy-policy/723833",
     social: [{ label: "Facebook", url: "https://www.facebook.com/archimedialabsrl/" }],
     nav: [
-      { label: "Servizi", link: "/#servizi" }, { label: "Metodo", link: "/#metodo" }, { label: "Lavori", link: "/#lavori" },
+      { label: "Servizi", link: "/#servizi" }, { label: "Metodo", link: "/#metodo" }, { label: "Lavori", link: "/portfolio/" },
       { label: "Chi siamo", link: "/#studio" }, { label: "Domande", link: "/#faq" }, { label: "Preventivo", link: "/#contatti", cta: true },
     ],
     footerLinks: [
@@ -24,8 +24,6 @@ export function seedIfEmpty() {
       { label: "SEO", link: "/#servizi" }, { label: "Hosting", link: "/#servizi" },
     ],
     ogImage: null,
-    // indirizzi del sito precedente: da completare con l'elenco di Google Search Console
-    redirects: [{ from: "/web-agency/", to: "/" }],
   });
 
   const page = db.prepare(`INSERT INTO pages(title, slug, meta_title, meta_description, status, position) VALUES(?, '', ?, ?, 'published', 0)`)

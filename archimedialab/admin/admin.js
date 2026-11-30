@@ -117,7 +117,7 @@ const doPublish = guard(async (btn) => {
 });
 
 function shell(active, title, actions, content) {
-  const nav = [["pagine", "Pagine"], ["immagini", "Immagini"], ["messaggi", "Messaggi"], ["impostazioni", "Impostazioni"], ["account", "Account"]];
+  const nav = [["pagine", "Pagine"], ["immagini", "Immagini"], ["messaggi", "Messaggi"], ["reindirizzamenti", "Reindirizzamenti"], ["impostazioni", "Impostazioni"], ["account", "Account"]];
   const side = el("aside", { class: "side" },
     el("div", { class: "brand" }, el("img", { src: "/assets/img/archimedialab-bianco-72.png", alt: "ArchimediaLAB" }), el("span", {}, "Pannello del sito")),
     el("nav", { "aria-label": "Sezioni del pannello" }, nav.map(([k, label]) => el("a", { href: `#/${k}`, class: active === k ? "on" : "" }, label,
@@ -134,7 +134,7 @@ function shell(active, title, actions, content) {
 function route() {
   closeModal();
   const [, section = "pagine", id] = (location.hash || "#/pagine").split("/");
-  ({ pagine: () => (id ? viewEditor(+id) : viewPages()), immagini: viewMedia, messaggi: viewMessages, impostazioni: viewSettings, account: viewAccount }[section] || viewPages)();
+  ({ pagine: () => (id ? viewEditor(+id) : viewPages()), immagini: viewMedia, messaggi: viewMessages, reindirizzamenti: viewRedirects, impostazioni: viewSettings, account: viewAccount }[section] || viewPages)();
 }
 
 // ---------------- campi dei moduli ----------------
@@ -506,6 +506,88 @@ async function viewMessages() {
   shell("messaggi", "Messaggi", importBtn, el("div", {},
     state.status.mode === "aruba" ? el("p", { class: "small muted", style: "margin:0 0 14px" }, "Le richieste arrivano anche per email all'indirizzo indicato nelle Impostazioni. Con \"Scarica messaggi dal sito\" le vedi anche qui.") : null,
     list));
+}
+
+// ---------------- reindirizzamenti e indirizzi non trovati ----------------
+async function viewRedirects() {
+  const [list, missing] = await Promise.all([api("/reindirizzamenti"), api("/non-trovati")]);
+  state.pages = await api("/pagine");
+  const rows = el("tbody");
+  const paintRows = () => rows.replaceChildren(...list.map((r, i) => el("tr", {},
+    el("td", {}, el("input", { type: "text", value: r.from, "aria-label": "Vecchio indirizzo", placeholder: "/vecchia-pagina/", oninput: (e) => (r.from = e.target.value) })),
+    el("td", { class: "muted", style: "text-align:center" }, "→"),
+    el("td", {}, el("input", { type: "text", value: r.to, list: "link-options", "aria-label": "Nuovo indirizzo", placeholder: "/nuova-pagina/", oninput: (e) => (r.to = e.target.value) })),
+    el("td", { style: "text-align:right" }, el("button", { class: "icon-btn danger", title: "Elimina", onclick: () => { list.splice(i, 1); paintRows(); } }, "✕")))));
+  paintRows();
+  const save = guard(async () => {
+    const saved = await api("/reindirizzamenti", { method: "PUT", body: list });
+    list.splice(0, list.length, ...saved); paintRows();
+    toast("Reindirizzamenti salvati. Pubblica per attivarli sul sito."); await refreshStatus(); viewRedirects();
+  });
+
+  // prova di un indirizzo
+  const testIn = el("input", { type: "text", id: "prova-url", placeholder: "/portfolio_page/qualcosa/" });
+  const testOut = el("span", { class: "small" });
+  const test = guard(async () => {
+    if (!testIn.value.trim()) return;
+    const r = await api(`/verifica?path=${encodeURIComponent(testIn.value.trim())}`);
+    testOut.textContent = { page: `Pagina esistente: ${r.title}`, redirect: `Reindirizza (301) a ${r.to}`, file: "File del sito", "404": "Non trovato: aggiungi un reindirizzamento" }[r.kind];
+    testOut.style.color = r.kind === "404" ? "var(--rosso)" : "var(--ok)";
+  });
+  testIn.addEventListener("keydown", (e) => { if (e.key === "Enter") test(); });
+
+  // indirizzi non trovati
+  const missingBox = el("div");
+  function paintMissing(data) {
+    const open = data.filter((m) => m.now.kind === "404");
+    if (!open.length) { missingBox.replaceChildren(el("div", { class: "empty" }, data.length ? "Tutti gli indirizzi non trovati sono stati sistemati." : "Nessun indirizzo non trovato registrato finora.")); return; }
+    missingBox.replaceChildren(el("div", { class: "table-wrap" }, el("table", { class: "list" },
+      el("thead", {}, el("tr", {}, el("th", {}, "Indirizzo richiesto"), el("th", {}, "Volte"), el("th", { class: "hide-sm" }, "Ultima volta"), el("th", {}))),
+      el("tbody", {}, open.map((m) => el("tr", {},
+        el("td", {}, el("strong", {}, m.path), m.referrer ? el("div", { class: "small muted" }, `da ${m.referrer}`) : null, m.bot ? el("div", { class: "small muted" }, "visto da un motore di ricerca") : null),
+        el("td", {}, String(m.count)),
+        el("td", { class: "hide-sm small muted" }, new Date(m.last_seen.replace(" ", "T") + "Z").toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" })),
+        el("td", { style: "text-align:right" }, el("div", { class: "row", style: "justify-content:flex-end" },
+          el("button", { class: "btn btn-sm btn-primary", onclick: () => {
+            const to = el("input", { id: "redir-to", type: "text", list: "link-options", placeholder: "/ oppure /portfolio/ …" });
+            openModal(`Reindirizza ${m.path}`, el("div", {}, linkOptions(),
+              el("div", { class: "field" }, el("label", { for: "redir-to" }, "Porta i visitatori a"), to,
+                el("span", { class: "help" }, "Scegli la pagina nuova più simile al contenuto vecchio: Google trasferisce lì il posizionamento."))),
+            [el("button", { class: "btn", onclick: closeModal }, "Annulla"),
+              el("button", { class: "btn btn-primary", onclick: guard(async () => {
+                if (!to.value.trim()) return toast("Indica dove portare i visitatori.", true);
+                list.push({ from: m.path, to: to.value.trim() }); closeModal(); await save();
+              }) }, "Crea reindirizzamento")], { narrow: true });
+            to.focus();
+          } }, "Reindirizza"),
+          el("button", { class: "btn btn-sm", onclick: guard(async () => { await api("/non-trovati", { method: "PUT", body: { path: m.path } }); paintMissing(await api("/non-trovati")); }) }, "Ignora")))))))));
+  }
+  paintMissing(missing);
+
+  const syncBtn = state.status.ftp ? el("button", { class: "btn", onclick: guard(async (e) => {
+    e.currentTarget.disabled = true;
+    const r = await api("/non-trovati/aggiorna", { method: "POST" });
+    toast(`Registro aggiornato dal sito (${r.count} indirizzi).`); paintMissing(await api("/non-trovati")); e.currentTarget.disabled = false;
+  }) }, "Aggiorna dal sito") : null;
+
+  shell("reindirizzamenti", "Reindirizzamenti", null, el("div", { style: "display:grid; gap:28px; max-width:1000px" },
+    linkOptions(),
+    el("section", {},
+      el("h2", { class: "sec" }, "Indirizzi non trovati"),
+      el("div", { class: "row", style: "margin-bottom:12px" }, el("p", { class: "small muted", style: "margin:0; flex:1" },
+        "Ogni volta che qualcuno (o Google) apre un indirizzo che non esiste, viene registrato qui. Reindirizzalo alla pagina più simile e non darà più errore."), syncBtn),
+      missingBox),
+    el("section", {},
+      el("h2", { class: "sec" }, "Prova un indirizzo"),
+      el("div", { class: "row" }, el("div", { style: "flex:1; min-width:220px" }, testIn), el("button", { class: "btn", onclick: test }, "Prova")), el("p", {}, testOut)),
+    el("section", {},
+      el("h2", { class: "sec" }, `Reindirizzamenti 301 (${list.length})`),
+      el("p", { class: "small muted", style: "margin-top:0" }, "Vecchio indirizzo → nuovo. Con * alla fine copri un'intera sezione: /category/* porta tutte le pagine di /category/. Gli indirizzi precisi hanno la precedenza sulle sezioni."),
+      el("div", { class: "table-wrap" }, el("table", { class: "list redirects" },
+        el("thead", {}, el("tr", {}, el("th", {}, "Vecchio indirizzo"), el("th", {}), el("th", {}, "Nuovo indirizzo"), el("th", {}))), rows)),
+      el("div", { class: "row", style: "margin-top:12px" },
+        el("button", { class: "btn", onclick: () => { list.push({ from: "", to: "" }); paintRows(); rows.lastChild?.querySelector("input")?.focus(); } }, "+ Aggiungi"),
+        el("button", { class: "btn btn-primary", onclick: save }, "Salva reindirizzamenti")))));
 }
 
 // ---------------- impostazioni ----------------

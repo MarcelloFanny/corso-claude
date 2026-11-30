@@ -129,6 +129,7 @@ ${extra.length ? `<aside class="also" data-reveal><p class="also-title">${esc(d.
     const id = `t-${b.id}`;
     const items = d.items || [];
     const cats = [...new Set(items.map((i) => (i.category || "").trim()).filter(Boolean))];
+    const itemTag = d.title ? "h3" : "h2"; // senza titolo di sezione, i progetti sono il livello successivo all'H1
     return `<section class="work"${anchorAttr(d)} aria-labelledby="${id}"><div class="wrap">
 <header class="section-head work-head"><div>${kickerHtml(d.kicker)}${heading(ctx, d.title, { id })}${d.intro ? `<p class="section-intro" data-reveal>${inline(d.intro, { highlight: false })}</p>` : ""}</div>
 ${cats.length > 1 ? `<div class="filters" role="group" aria-label="Filtra i lavori" data-reveal><button class="filter is-on" data-filter="all">Tutti</button>${cats.map((c) => `<button class="filter" data-filter="${esc(slugId(c))}">${esc(c)}</button>`).join("")}</div>` : ""}</header>
@@ -137,7 +138,7 @@ ${cats.length > 1 ? `<div class="filters" role="group" aria-label="Filtra i lavo
         ? `<div class="case-visual has-image">${picture(it.image, { sizes: "(max-width: 860px) 100vw, 640px", alt: it.name })}</div>`
         : `<div class="case-visual v${(i % 4) + 1}"><div class="parallax"><i></i><i></i><i></i></div><span>Anteprima</span></div>`;
       const href = safeUrl(it.link);
-      return `<article class="case" data-tags="${esc(slugId(it.category))}">${href ? `<a href="${esc(href)}" class="case-link" rel="noopener">` : ""}${visual}<div class="case-body"><h3>${esc(it.name)}</h3><p>${esc(it.subtitle || "")}</p><ul class="credits">${lines(it.credits).map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>${href ? "</a>" : ""}</article>`;
+      return `<article class="case" data-tags="${esc(slugId(it.category))}">${href ? `<a href="${esc(href)}" class="case-link" rel="noopener">` : ""}${visual}<div class="case-body"><${itemTag}>${esc(it.name)}</${itemTag}><p>${esc(it.subtitle || "")}</p><ul class="credits">${lines(it.credits).map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>${href ? "</a>" : ""}</article>`;
     }).join("")}</div></div></section>`;
   },
 

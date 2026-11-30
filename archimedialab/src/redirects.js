@@ -1,4 +1,5 @@
-// Reindirizzamenti 301 dai vecchi indirizzi del sito (impostati nel pannello).
+// Reindirizzamenti 301 dai vecchi indirizzi del sito (gestiti dal pannello, sezione Reindirizzamenti).
+// "Da" può essere un indirizzo preciso (/web-agency/) oppure un'intera sezione con * finale (/category/*).
 import { getSettings } from "./db.js";
 import { safeUrl } from "./render.js";
 
@@ -12,12 +13,33 @@ export const normPath = (p) => {
 };
 
 export function redirectList() {
-  return (getSettings().redirects || [])
-    .map((r) => ({ from: normPath(r.from), to: safeUrl(r.to) }))
-    .filter((r) => r.from !== "/" && r.to && normPath(r.to) !== r.from);
+  const list = (getSettings().redirects || []).map((r) => {
+    const raw = String(r.from || "").trim();
+    const wildcard = /\*$/.test(raw);
+    return { from: normPath(raw.replace(/\*+$/, "")), wildcard, to: safeUrl(r.to) };
+  }).filter((r) => r.to && (r.wildcard || (r.from !== "/" && normPath(r.to) !== r.from)));
+  // prima gli indirizzi precisi, poi le sezioni (dalla più specifica alla più generica)
+  return list.sort((a, b) => (a.wildcard - b.wildcard) || (b.from.length - a.from.length));
 }
 
-export function findRedirect(reqPath) {
+export function findRedirect(reqPath, list = redirectList()) {
   const p = normPath(reqPath);
-  return redirectList().find((r) => r.from === p)?.to || null;
+  for (const r of list) {
+    if (!r.wildcard && r.from === p) return r.to;
+    if (r.wildcard && (r.from === "/" || p === r.from || p.startsWith(r.from + "/"))) {
+      if (normPath(r.to) === p) continue; // mai un reindirizzamento verso sé stesso
+      return r.to;
+    }
+  }
+  return null;
+}
+
+// righe per il .htaccess di Apache (hosting Aruba)
+export function htaccessRules(list = redirectList()) {
+  const rx = (s) => s.slice(1).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return list.map((r) => {
+    if (!r.wildcard) return `RewriteRule ^${rx(r.from)}/?$ ${r.to} [R=301,L,NC,NE]`;
+    const base = r.from === "/" ? "" : rx(r.from);
+    return `RewriteRule ^${base}(/.*)?$ ${r.to} [R=301,L,NC,NE]`;
+  }).join("\n");
 }

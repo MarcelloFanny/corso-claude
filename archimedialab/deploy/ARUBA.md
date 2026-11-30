@@ -44,14 +44,18 @@ Per lavorare in più persone, il pannello può stare su un computer dell'ufficio
 3. **Spostare i file del vecchio sito** in una sottocartella (es. `/www.archimedialab.it/_vecchio-sito/`)
    oppure eliminarli dopo il backup. Il pannello non cancella mai file che non ha caricato lui:
    se restano, possono restare raggiungibili.
-4. Nel pannello completare **Impostazioni** (telefono, P.IVA, email) e **Reindirizzamenti 301**
-   (`/web-agency/` → `/` è già inserito; aggiungere gli altri vecchi indirizzi).
+4. Nel pannello completare **Impostazioni** (P.IVA, email) e controllare **Reindirizzamenti**: sono già inseriti
+   tutti i vecchi indirizzi trovati su Google (`/web-agency/`, `/portfolio_page/…`, `/comunicazione-multimediale/` è
+   diventata una pagina vera) e le sezioni tipiche di WordPress (`/category/*`, `/tag/*`, `/wp-content/*`, `?p=123`…).
+   Confrontarli con l'elenco esportato da Search Console e aggiungere quelli mancanti.
 5. Premere **Pubblica**: compare "Sito pubblicato online: … file caricati".
 6. Verificare:
    - https://www.archimedialab.it si apre e `http://archimedialab.it` porta a `https://www.archimedialab.it`
    - inviare una richiesta di prova dal modulo contatti e controllare che l'email arrivi
    - un vecchio indirizzo (es. /web-agency/) porta alla nuova pagina
 7. **Google Search Console**: inviare `https://www.archimedialab.it/sitemap.xml`.
+8. **Nelle settimane successive**: pannello → Reindirizzamenti → **Aggiorna dal sito**. Compaiono gli indirizzi
+   che qualcuno (o Google) ha cercato senza trovarli: con **Reindirizza** li porti alla pagina giusta e premi Pubblica.
 
 ### Note su Aruba
 - **HTTPS**: il certificato SSL va attivato dal pannello Aruba (il `.htaccess` generato forza già https e www).
