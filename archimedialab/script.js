@@ -185,3 +185,14 @@ filters.forEach((btn) => {
     });
   });
 });
+
+/* ---------- modulo: nell'anteprima non invia nulla ---------- */
+const form = document.getElementById("form-preventivo");
+if (form && !form.getAttribute("action")) {
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const note = document.getElementById("form-note");
+    note.textContent = "Anteprima: il modulo verrà collegato all'invio reale delle email.";
+    note.hidden = false;
+  });
+}

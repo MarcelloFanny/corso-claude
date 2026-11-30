@@ -22,7 +22,7 @@ Linguaggio fatto solo di linee rette e rettangoli, nessuna stondatura. Il movime
 | Carta | #F6F2EA | fondo caldo |
 | Inchiostro | #141831 | testi e sezione contatti |
 
-Font: Newsreader (serif, titoli) + Archivo (testi e interfaccia). Tratti sottili da 1px, nessuna ombra, nessun corsivo.
+Font: Bodoni Moda (titoli; Bodoni lavorò a Parma, in Emilia-Romagna) + Hanken Grotesk (testi e interfaccia). Tratti sottili da 1px, nessuna ombra, nessun corsivo.
 
 ## Da completare prima della pubblicazione
 - Sostituire il logo SVG segnaposto con il logo ufficiale

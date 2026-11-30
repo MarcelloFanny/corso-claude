@@ -4,78 +4,112 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- SEO -->
-  <title>Realizzazione siti web a Bologna | Archimedia Lab, web agency dal 1996</title>
-  <meta name="description" content="Archimedia Lab è una web agency di Bologna specializzata nella realizzazione di siti web: WordPress, sviluppo da zero, SEO, app mobile e hosting. Dal 1996.">
+  <!-- ===== SEO ===== -->
+  <title>Realizzazione Siti Web Bologna | Archimedia Lab Web Agency</title>
+  <meta name="description" content="Web agency a Bologna dal 1996: realizzazione siti web professionali in WordPress o su misura, SEO, app e hosting. Richiedi un preventivo senza impegno.">
   <link rel="canonical" href="https://www.archimedialab.it/">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#1C2A6E">
+  <meta name="geo.region" content="IT-BO">
+  <meta name="geo.placename" content="Bologna">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="Archimedia Lab">
   <meta property="og:title" content="Realizzazione siti web a Bologna | Archimedia Lab">
-  <meta property="og:description" content="Siti WordPress, sviluppo da zero, SEO, app e hosting. Web agency a Bologna dal 1996.">
+  <meta property="og:description" content="Siti web WordPress e su misura, SEO, app e hosting. Web agency a Bologna dal 1996.">
   <meta property="og:url" content="https://www.archimedialab.it/">
+  <!-- Da aggiungere: <meta property="og:image" content="https://www.archimedialab.it/og-image.jpg"> (1200x630) -->
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add("js");</script>
 
+  <!-- ===== Dati strutturati ===== -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Archimedia Lab",
-    "legalName": "Archimedia srl",
-    "description": "Web agency a Bologna specializzata nella realizzazione di siti web, WordPress, SEO, app mobile e hosting.",
-    "url": "https://www.archimedialab.it/",
-    "email": "info@archimedialab.it",
-    "foundingDate": "1996",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Via Turchese 12",
-      "postalCode": "40138",
-      "addressLocality": "Bologna",
-      "addressRegion": "BO",
-      "addressCountry": "IT"
-    },
-    "areaServed": ["Bologna", "Emilia-Romagna", "Italia"],
-    "knowsAbout": ["Realizzazione siti web", "WordPress", "SEO", "Sviluppo app mobile", "Hosting", "Fotografia", "Video aziendali"]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {"@type": "Question", "name": "Quanto costa realizzare un sito web?",
-       "acceptedAnswer": {"@type": "Answer", "text": "Dipende da numero di pagine, funzioni e contenuti. Dopo un primo incontro gratuito prepariamo un preventivo dettagliato voce per voce, senza costi nascosti."}},
-      {"@type": "Question", "name": "Quanto tempo serve per avere il sito online?",
-       "acceptedAnswer": {"@type": "Answer", "text": "Un sito vetrina in WordPress richiede in genere qualche settimana; progetti sviluppati da zero o con integrazioni richiedono più tempo. Il calendario viene fissato insieme all'avvio del progetto."}},
-      {"@type": "Question", "name": "Potrò aggiornare il sito da solo?",
-       "acceptedAnswer": {"@type": "Answer", "text": "Sì. Con WordPress modifichi testi, immagini e pagine da un pannello di gestione semplice, e ti mostriamo come usarlo."}},
-      {"@type": "Question", "name": "Vi occupate anche di hosting e assistenza?",
-       "acceptedAnswer": {"@type": "Answer", "text": "Sì. Offriamo hosting dimensionato su ogni sito, con backup, certificato SSL, aggiornamenti e assistenza diretta dal nostro laboratorio di Bologna."}},
-      {"@type": "Question", "name": "Lavorate solo con aziende di Bologna?",
-       "acceptedAnswer": {"@type": "Answer", "text": "No. Siamo a Bologna e seguiamo volentieri chi passa in studio, ma lavoriamo con clienti in tutta Italia anche a distanza."}}
+    "@graph": [
+      {
+        "@type": ["Organization", "ProfessionalService"],
+        "@id": "https://www.archimedialab.it/#azienda",
+        "name": "Archimedia Lab",
+        "legalName": "Archimedia srl",
+        "description": "Web agency a Bologna specializzata nella realizzazione di siti web WordPress e su misura, ottimizzazione SEO, sviluppo app e hosting.",
+        "url": "https://www.archimedialab.it/",
+        "email": "info@archimedialab.it",
+        "foundingDate": "1996",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Via Turchese 12",
+          "postalCode": "40138",
+          "addressLocality": "Bologna",
+          "addressRegion": "BO",
+          "addressCountry": "IT"
+        },
+        "areaServed": [
+          {"@type": "City", "name": "Bologna"},
+          {"@type": "AdministrativeArea", "name": "Emilia-Romagna"},
+          {"@type": "Country", "name": "Italia"}
+        ],
+        "sameAs": ["https://www.facebook.com/archimedialabsrl/"],
+        "knowsAbout": ["Realizzazione siti web", "WordPress", "SEO", "Web design", "Sviluppo app mobile", "Hosting"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servizi web",
+          "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Creazione siti WordPress"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sviluppo siti web su misura"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Posizionamento SEO"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sviluppo app iOS e Android"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Hosting e manutenzione siti web"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Fotografia e video aziendali"}}
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.archimedialab.it/#sito",
+        "url": "https://www.archimedialab.it/",
+        "name": "Archimedia Lab",
+        "inLanguage": "it-IT",
+        "publisher": {"@id": "https://www.archimedialab.it/#azienda"}
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "Quanto costa realizzare un sito web a Bologna?",
+           "acceptedAnswer": {"@type": "Answer", "text": "Il prezzo di un sito web dipende dal numero di pagine, dalle funzioni richieste e dai contenuti da preparare. Dopo un primo incontro prepariamo un preventivo dettagliato voce per voce, senza costi nascosti."}},
+          {"@type": "Question", "name": "Quanto tempo serve per realizzare un sito web?",
+           "acceptedAnswer": {"@type": "Answer", "text": "Un sito vetrina in WordPress richiede in genere alcune settimane. Un sito sviluppato su misura o collegato a un gestionale richiede più tempo. Il calendario si fissa insieme all'avvio del progetto."}},
+          {"@type": "Question", "name": "Meglio un sito WordPress o un sito sviluppato su misura?",
+           "acceptedAnswer": {"@type": "Answer", "text": "WordPress è ideale per siti vetrina, siti aziendali e blog che vuoi aggiornare in autonomia. Lo sviluppo su misura serve quando hai bisogno di funzioni specifiche, come aree riservate, configuratori o integrazioni. Ti consigliamo la soluzione più adatta dopo l'analisi iniziale."}},
+          {"@type": "Question", "name": "Il sito sarà ottimizzato per Google e per gli smartphone?",
+           "acceptedAnswer": {"@type": "Answer", "text": "Sì. Ogni sito è responsive, cioè si adatta a smartphone e tablet, ed è costruito secondo le buone pratiche SEO: struttura delle pagine, testi, dati strutturati, velocità di caricamento e Core Web Vitals."}},
+          {"@type": "Question", "name": "Potrò aggiornare il sito in autonomia?",
+           "acceptedAnswer": {"@type": "Answer", "text": "Sì. Con WordPress modifichi testi, immagini e pagine da un pannello di gestione semplice, e ti mostriamo come usarlo."}},
+          {"@type": "Question", "name": "Vi occupate anche di hosting e manutenzione del sito?",
+           "acceptedAnswer": {"@type": "Answer", "text": "Sì. Offriamo hosting dimensionato su ogni sito, con backup, certificato SSL, aggiornamenti di sicurezza e assistenza diretta dal nostro studio di Bologna."}},
+          {"@type": "Question", "name": "Lavorate solo con aziende di Bologna?",
+           "acceptedAnswer": {"@type": "Answer", "text": "No. Il nostro studio è a Bologna e seguiamo volentieri chi passa a trovarci, ma realizziamo siti web per clienti in tutta l'Emilia-Romagna e in Italia, anche a distanza."}}
+        ]
+      }
     ]
   }
   </script>
 </head>
 <body>
   <a class="skip" href="#contenuto">Vai al contenuto</a>
-
-  <!-- barra di avanzamento della lettura -->
   <div class="read-progress" aria-hidden="true"></div>
 
   <!-- ============ HEADER ============ -->
   <header class="site-header">
     <div class="wrap header-inner">
       <!-- Segnaposto del logo: sostituire con il file ufficiale -->
-      <a href="#" class="logo" aria-label="Archimedia Lab, torna all'inizio">
+      <a href="#" class="logo" aria-label="Archimedia Lab, web agency a Bologna">
         <span class="logo-mark" aria-hidden="true"><i></i><i></i></span>
         <span class="logo-word">archimedia<b>lab</b></span>
       </a>
@@ -85,10 +119,10 @@
           <span class="sr-only">Apri il menu</span><span></span><span></span>
         </button>
         <ul id="menu">
-          <li><a href="#servizi">Siti web</a></li>
+          <li><a href="#servizi">Servizi</a></li>
           <li><a href="#metodo">Metodo</a></li>
           <li><a href="#lavori">Lavori</a></li>
-          <li><a href="#studio">Studio</a></li>
+          <li><a href="#studio">Chi siamo</a></li>
           <li><a href="#faq">Domande</a></li>
           <li><a href="#contatti" class="nav-cta">Preventivo</a></li>
         </ul>
@@ -108,9 +142,9 @@
             <span class="line"><span><span class="hl">siti web</span> a Bologna</span></span>
           </h1>
 
-          <p class="rotator" aria-live="off">
+          <p class="rotator">
             <span class="rotator-fixed">Siti che</span>
-            <span class="rotator-window">
+            <span class="rotator-window" aria-hidden="true">
               <span class="rotator-list">
                 <span>si trovano su Google.</span>
                 <span>si aggiornano da soli.</span>
@@ -118,16 +152,17 @@
                 <span>crescono con te.</span>
               </span>
             </span>
+            <span class="sr-only">si trovano su Google, si aggiornano facilmente, caricano in fretta e crescono con la tua azienda.</span>
           </p>
 
           <p class="lead" data-reveal>
-            &laquo;Datemi un punto d'appoggio e solleverò il mondo&raquo;, diceva Archimede.
-            Per un'azienda oggi quel punto d'appoggio è il sito web: lo progettiamo, lo sviluppiamo in
-            WordPress o scrivendo il codice da zero, lo ospitiamo sui nostri server e lo rendiamo facile da trovare.
+            Archimedia Lab è la web agency di Bologna che dal 1996 progetta e realizza siti web per aziende e professionisti:
+            siti WordPress facili da aggiornare, siti sviluppati su misura, ottimizzazione SEO per farsi trovare su Google,
+            app e hosting. Un solo studio, dal progetto alla messa online.
           </p>
           <div class="hero-actions" data-reveal>
             <a href="#contatti" class="btn btn-primary"><span>Richiedi un preventivo</span></a>
-            <a href="#metodo" class="link-arrow">Come lavoriamo <i aria-hidden="true"></i></a>
+            <a href="#servizi" class="link-arrow">Scopri i servizi <i aria-hidden="true"></i></a>
           </div>
         </div>
 
@@ -157,67 +192,66 @@
         </div>
       </div>
 
-      <!-- nastro scorrevole -->
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track">
-          <span>Siti WordPress</span><span>Sviluppo da zero</span><span>SEO</span><span>App mobile</span><span>Hosting</span><span>Assistenza</span><span>Dal 1996 a Bologna</span>
-          <span>Siti WordPress</span><span>Sviluppo da zero</span><span>SEO</span><span>App mobile</span><span>Hosting</span><span>Assistenza</span><span>Dal 1996 a Bologna</span>
+          <span>Siti WordPress</span><span>Siti su misura</span><span>SEO</span><span>App mobile</span><span>Hosting</span><span>Assistenza</span><span>Dal 1996 a Bologna</span>
+          <span>Siti WordPress</span><span>Siti su misura</span><span>SEO</span><span>App mobile</span><span>Hosting</span><span>Assistenza</span><span>Dal 1996 a Bologna</span>
         </div>
       </div>
     </section>
 
     <!-- ============ SERVIZI ============ -->
-    <section class="services" id="servizi">
+    <section class="services" id="servizi" aria-labelledby="titolo-servizi">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker" data-reveal>01 &mdash; Cosa costruiamo</p>
-          <h2 class="split">
-            <span class="line"><span>Siti web per aziende</span></span>
-            <span class="line"><span>e professionisti,</span></span>
-            <span class="line"><span>dal progetto all'hosting.</span></span>
+          <p class="kicker" data-reveal>Servizi</p>
+          <h2 class="split" id="titolo-servizi">
+            <span class="line"><span>Web design e sviluppo</span></span>
+            <span class="line"><span>siti web per aziende</span></span>
+            <span class="line"><span>e professionisti.</span></span>
           </h2>
           <p class="section-intro" data-reveal>
-            Siamo una web agency di Bologna e i siti web sono il nostro mestiere principale:
-            progettazione, sviluppo, posizionamento sui motori di ricerca e assistenza nel tempo,
-            tutto seguito dallo stesso gruppo di lavoro.
+            La realizzazione di siti web è il nostro mestiere principale. Che ti serva un sito vetrina,
+            un sito aziendale con molte pagine o un portale con funzioni dedicate, seguiamo tutto internamente:
+            progettazione, sviluppo, posizionamento sui motori di ricerca, hosting e assistenza.
           </p>
         </header>
 
         <ol class="service-list">
           <li class="service" data-reveal>
             <span class="s-num">01</span>
-            <h3>Siti web in WordPress</h3>
-            <p>Il CMS open source più diffuso al mondo. Aggiorni testi, immagini e pagine in autonomia da un pannello semplice; noi disegniamo un tema esclusivo, non un modello uguale a mille altri.</p>
+            <h3>Creazione siti WordPress</h3>
+            <p>WordPress è il CMS open source più usato al mondo. Disegniamo un tema esclusivo per la tua azienda e ti consegniamo un pannello semplice per aggiornare testi, immagini e pagine in autonomia.</p>
             <span class="s-arrow" aria-hidden="true"></span>
           </li>
           <li class="service" data-reveal>
             <span class="s-num">02</span>
-            <h3>Siti sviluppati da zero</h3>
-            <p>Quando servono funzioni specifiche, come aree riservate, configuratori o integrazioni con il gestionale, programmiamo il sito riga per riga.</p>
+            <h3>Sviluppo siti web su misura</h3>
+            <p>Quando servono funzioni specifiche, come aree riservate, configuratori di prodotto o integrazioni con il gestionale, scriviamo il codice da zero, senza i limiti di un modello già pronto.</p>
             <span class="s-arrow" aria-hidden="true"></span>
           </li>
           <li class="service" data-reveal>
             <span class="s-num">03</span>
-            <h3>Responsive e SEO</h3>
-            <p>Siti statici o dinamici, veloci su smartphone e tablet, costruiti per posizionarsi su Google: struttura delle pagine, testi, dati strutturati e prestazioni.</p>
+            <h3>Siti responsive e posizionamento SEO</h3>
+            <p>Siti veloci su smartphone, tablet e computer, costruiti per comparire su Google e sugli altri motori di ricerca: architettura delle pagine, testi ottimizzati, dati strutturati e Core Web Vitals.</p>
             <span class="s-arrow" aria-hidden="true"></span>
           </li>
           <li class="service" data-reveal>
             <span class="s-num">04</span>
-            <h3>App mobile</h3>
-            <p>App per iOS e Android che dialogano con il tuo sito e i tuoi dati, per portare il servizio direttamente in tasca ai clienti.</p>
+            <h3>Sviluppo app iOS e Android</h3>
+            <p>App mobile collegate al tuo sito e ai tuoi dati, per offrire ai clienti prenotazioni, cataloghi o servizi direttamente dallo smartphone.</p>
             <span class="s-arrow" aria-hidden="true"></span>
           </li>
           <li class="service" data-reveal>
             <span class="s-num">05</span>
-            <h3>Hosting dedicato</h3>
-            <p>Server dimensionati su ogni sito, con backup, certificato SSL, aggiornamenti e un'assistenza fatta da persone che conoscono il tuo progetto.</p>
+            <h3>Hosting e manutenzione siti</h3>
+            <p>Hosting dimensionato su ogni sito, con backup, certificato SSL, aggiornamenti di sicurezza e un'assistenza fatta da persone che conoscono il tuo progetto.</p>
             <span class="s-arrow" aria-hidden="true"></span>
           </li>
         </ol>
 
-        <aside class="also" data-reveal>
-          <p class="also-title">E quando il sito ha bisogno di immagini</p>
+        <aside class="also" data-reveal aria-label="Servizi fotografici e video">
+          <p class="also-title">Foto e video per il tuo sito</p>
           <ul class="also-list">
             <li>Fotografia di prodotto</li>
             <li>Video aziendali</li>
@@ -229,63 +263,64 @@
     </section>
 
     <!-- ============ METODO ============ -->
-    <section class="method" id="metodo">
+    <section class="method" id="metodo" aria-labelledby="titolo-metodo">
       <div class="wrap method-grid">
         <header class="method-head">
-          <p class="kicker">02 &mdash; Il metodo</p>
-          <h2>Ogni sito è un teorema: si parte da un'ipotesi e si arriva a una dimostrazione.</h2>
+          <p class="kicker">Il metodo</p>
+          <h2 id="titolo-metodo">Come realizziamo il tuo sito web, in quattro passaggi.</h2>
+          <p class="method-lead">Ogni sito è un teorema: si parte da un'ipotesi e si arriva a una dimostrazione.</p>
           <div class="method-meter" aria-hidden="true">
             <span class="meter-fill"></span>
             <span class="meter-count"><b id="step-now">1</b> / 4</span>
           </div>
         </header>
 
-        <div class="steps">
-          <article class="step" data-step="1">
+        <ol class="steps">
+          <li class="step" data-step="1">
             <p class="step-label">Ipotesi</p>
-            <h3>Ascoltiamo e analizziamo</h3>
-            <p>Obiettivi, pubblico, concorrenti e parole chiave che i tuoi clienti cercano davvero su Google. Da qui nascono il progetto e un preventivo chiaro.</p>
+            <h3>Analisi e preventivo</h3>
+            <p>Studiamo obiettivi, pubblico, concorrenti e le parole chiave che i tuoi clienti cercano su Google. Da qui nascono il progetto del sito e un preventivo chiaro.</p>
             <p class="step-need"><span>Ti serve</span> un'ora per il primo incontro, in studio o online</p>
-          </article>
-          <article class="step" data-step="2">
+          </li>
+          <li class="step" data-step="2">
             <p class="step-label">Costruzione</p>
-            <h3>Progettiamo e sviluppiamo</h3>
-            <p>Architettura delle pagine, design dell'interfaccia e sviluppo in WordPress o con codice dedicato. Vedi il sito crescere passo dopo passo.</p>
+            <h3>Web design e sviluppo</h3>
+            <p>Disegniamo la struttura delle pagine e l'interfaccia, poi sviluppiamo il sito in WordPress o con codice dedicato. Vedi il sito crescere passo dopo passo.</p>
             <p class="step-need"><span>Ti serve</span> testi, logo e foto; se non le hai, le scattiamo noi</p>
-          </article>
-          <article class="step" data-step="3">
+          </li>
+          <li class="step" data-step="3">
             <p class="step-label">Dimostrazione</p>
-            <h3>Testiamo e pubblichiamo</h3>
-            <p>Controlli su browser e dispositivi, ottimizzazione SEO e velocità di caricamento, poi la messa online sul nostro hosting.</p>
+            <h3>Test, SEO e messa online</h3>
+            <p>Controlliamo il sito su browser e dispositivi diversi, ottimizziamo SEO e velocità di caricamento, poi lo pubblichiamo sul nostro hosting.</p>
             <p class="step-need"><span>Ti serve</span> l'ultima revisione e il tuo via libera</p>
-          </article>
-          <article class="step" data-step="4">
+          </li>
+          <li class="step" data-step="4">
             <p class="step-label">C.V.D.</p>
-            <h3>Come volevasi dimostrare</h3>
-            <p>Il sito è online, ma non ti lasciamo solo: assistenza, aggiornamenti e nuove funzioni quando il tuo lavoro cresce.</p>
+            <h3>Assistenza nel tempo</h3>
+            <p>Come volevasi dimostrare: il sito è online e lavora per te. Restiamo al tuo fianco con assistenza, aggiornamenti e nuove funzioni quando la tua attività cresce.</p>
             <p class="step-need"><span>Ti serve</span> solo un'email o una telefonata</p>
-          </article>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- ============ LAVORI ============ -->
-    <!-- SEGNAPOSTO: sostituire nomi, descrizioni e immagini con i progetti reali -->
-    <section class="work" id="lavori">
+    <!-- SEGNAPOSTO: sostituire nomi, descrizioni e immagini con i progetti reali (con alt descrittivi) -->
+    <section class="work" id="lavori" aria-labelledby="titolo-lavori">
       <div class="wrap">
         <header class="section-head work-head">
           <div>
-            <p class="kicker" data-reveal>03 &mdash; Lavori</p>
-            <h2 class="split">
-              <span class="line"><span>Progetti con i crediti</span></span>
-              <span class="line"><span>in chiaro.</span></span>
+            <p class="kicker" data-reveal>Lavori</p>
+            <h2 class="split" id="titolo-lavori">
+              <span class="line"><span>Siti web realizzati,</span></span>
+              <span class="line"><span>con i crediti in chiaro.</span></span>
             </h2>
-            <p class="section-intro" data-reveal>Per ogni lavoro indichiamo cosa abbiamo fatto noi: il sito, le foto, il video, l'hosting. Spesso tutto, sotto lo stesso tetto.</p>
+            <p class="section-intro" data-reveal>Per ogni progetto indichiamo cosa abbiamo fatto noi: il sito, le foto, il video, l'hosting. Spesso tutto, sotto lo stesso tetto.</p>
           </div>
           <div class="filters" role="group" aria-label="Filtra i lavori" data-reveal>
             <button class="filter is-on" data-filter="all">Tutti</button>
             <button class="filter" data-filter="wp">WordPress</button>
-            <button class="filter" data-filter="code">Da zero</button>
+            <button class="filter" data-filter="code">Su misura</button>
             <button class="filter" data-filter="app">App</button>
             <button class="filter" data-filter="foto">Con shooting</button>
           </div>
@@ -296,7 +331,7 @@
             <div class="case-visual v1"><div class="parallax"><i></i><i></i><i></i></div><span>Anteprima del sito</span></div>
             <div class="case-body">
               <h3>Nome cliente</h3>
-              <p>Studio professionale &middot; Bologna</p>
+              <p>Sito per studio professionale &middot; Bologna</p>
               <ul class="credits"><li>Sito WordPress</li><li>Foto</li><li>Hosting</li></ul>
             </div>
           </article>
@@ -304,15 +339,15 @@
             <div class="case-visual v2"><div class="parallax"><i></i><i></i><i></i></div><span>Anteprima del sito</span></div>
             <div class="case-body">
               <h3>Nome cliente</h3>
-              <p>Azienda manifatturiera &middot; Emilia-Romagna</p>
-              <ul class="credits"><li>Sviluppo da zero</li><li>SEO</li><li>Hosting</li></ul>
+              <p>Sito aziendale &middot; Emilia-Romagna</p>
+              <ul class="credits"><li>Sviluppo su misura</li><li>SEO</li><li>Hosting</li></ul>
             </div>
           </article>
           <article class="case" data-tags="app">
             <div class="case-visual v3"><div class="parallax"><i></i><i></i><i></i></div><span>Anteprima dell'app</span></div>
             <div class="case-body">
               <h3>Nome cliente</h3>
-              <p>Servizi &middot; Italia</p>
+              <p>App di servizi &middot; Italia</p>
               <ul class="credits"><li>App iOS e Android</li><li>Sito</li></ul>
             </div>
           </article>
@@ -320,7 +355,7 @@
             <div class="case-visual v4"><div class="parallax"><i></i><i></i><i></i></div><span>Anteprima del sito</span></div>
             <div class="case-body">
               <h3>Nome cliente</h3>
-              <p>Ristorazione &middot; Bologna</p>
+              <p>Sito per ristorante &middot; Bologna</p>
               <ul class="credits"><li>Sito WordPress</li><li>Foto</li><li>Video</li></ul>
             </div>
           </article>
@@ -328,32 +363,33 @@
       </div>
     </section>
 
-    <!-- ============ STUDIO ============ -->
-    <section class="studio" id="studio">
+    <!-- ============ CHI SIAMO ============ -->
+    <section class="studio" id="studio" aria-labelledby="titolo-studio">
       <div class="wrap studio-grid">
-        <div class="big-number" aria-label="30 anni">
-          <span class="count" data-count="30">0</span>
+        <div class="big-number">
+          <span class="count" data-count="30" aria-hidden="true">30</span>
           <span class="big-caption">anni di siti web<br>a Bologna</span>
         </div>
         <div class="studio-text">
-          <p class="kicker" data-reveal>04 &mdash; Lo studio</p>
-          <h2 class="split">
-            <span class="line"><span>Un laboratorio multimediale</span></span>
-            <span class="line"><span>a Bologna, dal 1996.</span></span>
+          <p class="kicker" data-reveal>Chi siamo</p>
+          <h2 class="split" id="titolo-studio">
+            <span class="line"><span>Web agency a Bologna</span></span>
+            <span class="line"><span>dal 1996.</span></span>
           </h2>
           <p data-reveal>
-            Archimedia Lab nasce a Bologna nel 1996, quando il web in Italia muoveva i primi passi.
-            Da allora abbiamo realizzato siti per professionisti, aziende e realtà del territorio,
-            seguendo ogni evoluzione: dalle prime pagine statiche ai CMS, dal responsive alle app.
+            Archimedia Lab nasce a Bologna nel 1996 come laboratorio multimediale, quando il web in Italia muoveva i primi passi.
+            Da allora realizziamo siti internet per professionisti, aziende e realtà del territorio, seguendo ogni evoluzione:
+            dalle prime pagine statiche ai CMS, dal responsive alle app.
           </p>
           <p data-reveal>
-            Lavoriamo in un gruppo piccolo, e questo per te significa un interlocutore unico,
-            tempi chiari e la possibilità di passare in studio, in Via Turchese, per parlare del progetto di persona.
+            Il nome viene da Archimede: &laquo;Datemi un punto d'appoggio e solleverò il mondo&raquo;. Per un'azienda quel punto d'appoggio
+            oggi è il sito web. Lavoriamo in un gruppo piccolo: per te significa un unico referente, tempi chiari e la possibilità
+            di passare in studio, in Via Turchese, per parlare del progetto di persona.
           </p>
         </div>
         <ul class="facts">
           <li data-reveal><strong>1996</strong><span>anno di fondazione</span></li>
-          <li data-reveal><strong>WP + codice</strong><span>WordPress o sviluppo da zero</span></li>
+          <li data-reveal><strong>WP + codice</strong><span>WordPress o sviluppo su misura</span></li>
           <li data-reveal><strong>1 referente</strong><span>dal preventivo all'assistenza</span></li>
           <li data-reveal><strong>Bologna</strong><span>studio in Via Turchese 12</span></li>
         </ul>
@@ -361,80 +397,90 @@
     </section>
 
     <!-- ============ FAQ ============ -->
-    <section class="faq" id="faq">
+    <section class="faq" id="faq" aria-labelledby="titolo-faq">
       <div class="wrap faq-grid">
         <header class="section-head">
-          <p class="kicker" data-reveal>05 &mdash; Domande frequenti</p>
-          <h2 class="split">
-            <span class="line"><span>Prima di iniziare</span></span>
-            <span class="line"><span>un sito web.</span></span>
+          <p class="kicker" data-reveal>Domande frequenti</p>
+          <h2 class="split" id="titolo-faq">
+            <span class="line"><span>Domande sulla</span></span>
+            <span class="line"><span>realizzazione</span></span>
+            <span class="line"><span>di un sito web.</span></span>
           </h2>
         </header>
         <div class="faq-list">
           <details data-reveal>
-            <summary>Quanto costa realizzare un sito web?</summary>
-            <div class="answer"><p>Dipende da numero di pagine, funzioni e contenuti. Dopo un primo incontro gratuito prepariamo un preventivo dettagliato voce per voce, senza costi nascosti.</p></div>
+            <summary><h3>Quanto costa realizzare un sito web a Bologna?</h3></summary>
+            <div class="answer"><p>Il prezzo di un sito web dipende dal numero di pagine, dalle funzioni richieste e dai contenuti da preparare. Dopo un primo incontro prepariamo un preventivo dettagliato voce per voce, senza costi nascosti.</p></div>
           </details>
           <details data-reveal>
-            <summary>Quanto tempo serve per avere il sito online?</summary>
-            <div class="answer"><p>Un sito vetrina in WordPress richiede in genere qualche settimana; progetti sviluppati da zero o con integrazioni richiedono più tempo. Il calendario lo fissiamo insieme all'avvio.</p></div>
+            <summary><h3>Quanto tempo serve per realizzare un sito web?</h3></summary>
+            <div class="answer"><p>Un sito vetrina in WordPress richiede in genere alcune settimane. Un sito sviluppato su misura o collegato a un gestionale richiede più tempo. Il calendario si fissa insieme all'avvio del progetto.</p></div>
           </details>
           <details data-reveal>
-            <summary>Potrò aggiornare il sito da solo?</summary>
+            <summary><h3>Meglio un sito WordPress o un sito sviluppato su misura?</h3></summary>
+            <div class="answer"><p>WordPress è ideale per siti vetrina, siti aziendali e blog che vuoi aggiornare in autonomia. Lo sviluppo su misura serve quando hai bisogno di funzioni specifiche, come aree riservate, configuratori o integrazioni. Ti consigliamo la soluzione più adatta dopo l'analisi iniziale.</p></div>
+          </details>
+          <details data-reveal>
+            <summary><h3>Il sito sarà ottimizzato per Google e per gli smartphone?</h3></summary>
+            <div class="answer"><p>Sì. Ogni sito è responsive, cioè si adatta a smartphone e tablet, ed è costruito secondo le buone pratiche SEO: struttura delle pagine, testi, dati strutturati, velocità di caricamento e Core Web Vitals.</p></div>
+          </details>
+          <details data-reveal>
+            <summary><h3>Potrò aggiornare il sito in autonomia?</h3></summary>
             <div class="answer"><p>Sì. Con WordPress modifichi testi, immagini e pagine da un pannello di gestione semplice, e ti mostriamo come usarlo.</p></div>
           </details>
           <details data-reveal>
-            <summary>Vi occupate anche di hosting e assistenza?</summary>
-            <div class="answer"><p>Sì. Offriamo hosting dimensionato su ogni sito, con backup, certificato SSL, aggiornamenti e assistenza diretta dal nostro laboratorio di Bologna.</p></div>
+            <summary><h3>Vi occupate anche di hosting e manutenzione del sito?</h3></summary>
+            <div class="answer"><p>Sì. Offriamo hosting dimensionato su ogni sito, con backup, certificato SSL, aggiornamenti di sicurezza e assistenza diretta dal nostro studio di Bologna.</p></div>
           </details>
           <details data-reveal>
-            <summary>Lavorate solo con aziende di Bologna?</summary>
-            <div class="answer"><p>No. Siamo a Bologna e seguiamo volentieri chi passa in studio, ma lavoriamo con clienti in tutta Italia anche a distanza.</p></div>
+            <summary><h3>Lavorate solo con aziende di Bologna?</h3></summary>
+            <div class="answer"><p>No. Il nostro studio è a Bologna e seguiamo volentieri chi passa a trovarci, ma realizziamo siti web per clienti in tutta l'Emilia-Romagna e in Italia, anche a distanza.</p></div>
           </details>
         </div>
       </div>
     </section>
 
     <!-- ============ CONTATTI ============ -->
-    <section class="contact" id="contatti">
+    <section class="contact" id="contatti" aria-labelledby="titolo-contatti">
       <div class="contact-marquee" aria-hidden="true">
-        <div class="marquee-track"><span>Preventivo per il tuo sito web</span><span>Preventivo per il tuo sito web</span><span>Preventivo per il tuo sito web</span><span>Preventivo per il tuo sito web</span></div>
+        <div class="marquee-track"><span>Preventivo sito web</span><span>Preventivo sito web</span><span>Preventivo sito web</span><span>Preventivo sito web</span></div>
       </div>
       <div class="wrap contact-grid">
         <div class="contact-text">
-          <p class="kicker">06 &mdash; Contatti</p>
-          <h2>Preventivo per il tuo sito web.</h2>
-          <p>Hai già il punto d'appoggio, cioè il tuo lavoro. Raccontaci il progetto: ti rispondiamo con una proposta e un preventivo voce per voce.</p>
+          <p class="kicker">Contatti</p>
+          <h2 id="titolo-contatti">Richiedi un preventivo per il tuo sito web.</h2>
+          <p>Raccontaci il tuo progetto: ti rispondiamo con una proposta e un preventivo voce per voce, senza impegno.</p>
           <address>
             <span>Archimedia srl</span>
-            <span>Via Turchese 12, 40138 Bologna</span>
+            <span>Via Turchese 12, 40138 Bologna (BO)</span>
             <a href="mailto:info@archimedialab.it">info@archimedialab.it</a>
           </address>
         </div>
 
-        <form class="contact-form" action="mailto:info@archimedialab.it" method="post" enctype="text/plain">
+        <form class="contact-form" id="form-preventivo" action="mailto:info@archimedialab.it" method="post" enctype="text/plain">
           <fieldset class="chips">
             <legend>Di cosa hai bisogno?</legend>
-            <label><input type="checkbox" name="servizio" value="Nuovo sito"> Nuovo sito</label>
-            <label><input type="checkbox" name="servizio" value="Rifacimento"> Rifacimento</label>
-            <label><input type="checkbox" name="servizio" value="SEO"> SEO</label>
-            <label><input type="checkbox" name="servizio" value="App"> App</label>
-            <label><input type="checkbox" name="servizio" value="Hosting"> Hosting</label>
-            <label><input type="checkbox" name="servizio" value="Foto / video"> Foto / video</label>
+            <label><input type="checkbox" id="s-nuovo" name="servizio" value="Nuovo sito"> Nuovo sito</label>
+            <label><input type="checkbox" id="s-rifacimento" name="servizio" value="Rifacimento sito"> Rifacimento sito</label>
+            <label><input type="checkbox" id="s-seo" name="servizio" value="SEO"> SEO</label>
+            <label><input type="checkbox" id="s-app" name="servizio" value="App"> App</label>
+            <label><input type="checkbox" id="s-hosting" name="servizio" value="Hosting"> Hosting</label>
+            <label><input type="checkbox" id="s-foto" name="servizio" value="Foto / video"> Foto e video</label>
           </fieldset>
-          <label class="field">
+          <label class="field" for="f-nome">
             <span>Nome e azienda</span>
-            <input type="text" name="nome" autocomplete="organization" required>
+            <input type="text" id="f-nome" name="nome" autocomplete="organization" required>
           </label>
-          <label class="field">
+          <label class="field" for="f-email">
             <span>Email</span>
-            <input type="email" name="email" autocomplete="email" required>
+            <input type="email" id="f-email" name="email" autocomplete="email" required>
           </label>
-          <label class="field">
+          <label class="field" for="f-messaggio">
             <span>Il progetto in poche righe</span>
-            <textarea name="messaggio" rows="4"></textarea>
+            <textarea id="f-messaggio" name="messaggio" rows="4"></textarea>
           </label>
           <button type="submit" class="btn btn-light"><span>Invia la richiesta</span></button>
+          <p class="form-note" id="form-note" hidden></p>
         </form>
       </div>
     </section>
@@ -442,8 +488,19 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p><strong>Archimedia Lab</strong> &middot; Realizzazione siti web a Bologna dal 1996</p>
-      <p>Archimedia srl &middot; Via Turchese 12, 40138 Bologna &middot; <a href="https://www.iubenda.com/privacy-policy/723833">Privacy policy</a></p>
+      <div>
+        <p><strong>Archimedia Lab</strong> &middot; Web agency a Bologna dal 1996</p>
+        <p>Archimedia srl &middot; Via Turchese 12, 40138 Bologna &middot; <a href="mailto:info@archimedialab.it">info@archimedialab.it</a></p>
+      </div>
+      <nav aria-label="Servizi">
+        <ul class="footer-links">
+          <li><a href="#servizi">Realizzazione siti web</a></li>
+          <li><a href="#servizi">Siti WordPress</a></li>
+          <li><a href="#servizi">SEO</a></li>
+          <li><a href="#servizi">Hosting</a></li>
+          <li><a href="https://www.iubenda.com/privacy-policy/723833">Privacy policy</a></li>
+        </ul>
+      </nav>
     </div>
   </footer>
 
