@@ -174,6 +174,12 @@ export const SETTINGS_FIELDS = [
   { name: "footerLinks", label: "Link nel piè di pagina", type: "list", itemLabel: "Link", fields: [
     { name: "label", label: "Testo", type: "text" }, { name: "link", label: "Link", type: "link" }] },
   { name: "ogImage", label: "Immagine per i social (1200x630)", type: "image", help: "Usata quando una pagina non ne ha una sua." },
+  { name: "redirects", label: "Reindirizzamenti 301", type: "list", itemLabel: "Reindirizzamento",
+    help: "Per i vecchi indirizzi del sito: chi arriva da Google o da un link salvato viene portato alla pagina nuova, e Google trasferisce il posizionamento.",
+    fields: [
+      { name: "from", label: "Vecchio indirizzo (es. /web-agency/)", type: "text" },
+      { name: "to", label: "Nuovo indirizzo (es. / oppure /siti-wordpress/)", type: "link" },
+    ] },
 ];
 
 export const PAGE_FIELDS = [

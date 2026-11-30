@@ -3,3 +3,4 @@ data/
 public/
 public.tmp/
 public.old/
+.env

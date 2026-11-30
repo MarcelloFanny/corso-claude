@@ -2,11 +2,14 @@
   "name": "archimedialab-cms",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
-    "start": "node --disable-warning=ExperimentalWarning server.js",
-    "crea-utente": "node --disable-warning=ExperimentalWarning scripts/crea-utente.js",
-    "pubblica": "node --disable-warning=ExperimentalWarning scripts/pubblica.js"
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning server.js",
+    "crea-utente": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/crea-utente.js",
+    "pubblica": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/pubblica.js",
+    "backup": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/backup.js"
   },
   "dependencies": {
     "compression": "1.8.0",

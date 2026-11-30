@@ -24,6 +24,8 @@ export function seedIfEmpty() {
       { label: "SEO", link: "/#servizi" }, { label: "Hosting", link: "/#servizi" },
     ],
     ogImage: null,
+    // indirizzi del sito precedente: da completare con l'elenco di Google Search Console
+    redirects: [{ from: "/web-agency/", to: "/" }],
   });
 
   const page = db.prepare(`INSERT INTO pages(title, slug, meta_title, meta_description, status, position) VALUES(?, '', ?, ?, 'published', 0)`)

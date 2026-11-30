@@ -1,0 +1,7 @@
+node_modules
+data
+public
+public.tmp
+public.old
+.env
+.git

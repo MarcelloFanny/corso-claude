@@ -1,0 +1,2 @@
+# Backup notturno alle 3:17 (crontab -e e incolla la riga, adattando il percorso)
+17 3 * * * cd /var/www/archimedialab && /usr/bin/npm run -s backup >> /var/log/archimedialab-backup.log 2>&1

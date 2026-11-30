@@ -10,6 +10,7 @@ import { currentUser, userCount, upsertUser } from "./src/auth.js";
 import { PUBLIC_DIR, ASSETS_DIR, ADMIN_DIR, UPLOADS_DIR } from "./src/paths.js";
 import { seedIfEmpty } from "./src/seed.js";
 import { publish } from "./src/build.js";
+import { findRedirect } from "./src/redirects.js";
 
 seedIfEmpty();
 // primo avvio: utente creato dalle variabili d'ambiente (in alternativa: npm run crea-utente)
@@ -67,6 +68,16 @@ app.get("/anteprima/:id", (req, res) => {
 // in anteprima immagini e risorse arrivano dalle cartelle di lavoro
 app.use("/assets", express.static(ASSETS_DIR, { maxAge: "365d", immutable: true }));
 app.use("/media", express.static(UPLOADS_DIR, { maxAge: "365d", immutable: true }));
+
+// ---------- controllo di funzionamento (per il monitoraggio del server) ----------
+app.get("/salute", (req, res) => res.json({ ok: true }));
+
+// ---------- reindirizzamenti 301 dai vecchi indirizzi ----------
+app.use((req, res, next) => {
+  if (req.method !== "GET" && req.method !== "HEAD") return next();
+  const to = findRedirect(req.path);
+  to ? res.redirect(301, to) : next();
+});
 
 // ---------- sito pubblicato ----------
 app.use(express.static(PUBLIC_DIR, {

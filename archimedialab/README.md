@@ -75,16 +75,14 @@ public/            sito generato (creato da "Pubblica", non va nel repository)
 
 ## Messa online
 
-**Consigliata**: un server o servizio che esegue Node.js (VPS, Render, Railway, Fly.io…), dietro HTTPS.
+Guida completa per www.archimedialab.it: **[deploy/MESSA-ONLINE.md](deploy/MESSA-ONLINE.md)**
+(salvataggio del sito attuale, installazione, prova, reindirizzamenti 301, cambio DNS/HTTPS, Search Console).
 
-- avviare con `npm start` (variabile `PORT` per la porta)
-- impostare `TRUST_PROXY=1` se davanti c'è un proxy o un bilanciatore (serve per il limite dei tentativi e i cookie sicuri)
-- `DATA_DIR` può puntare a un disco persistente (database e immagini)
-- **backup**: basta copiare la cartella `data/`
+File pronti in `deploy/`: configurazione nginx e Apache con HTTPS, PM2, Docker/docker-compose, `.env.example`, backup notturno.
 
-**Alternativa**: pannello sul proprio computer o su un server interno, e solo il sito su un hosting Apache.
-Dopo "Pubblica" si carica il contenuto di `public/` (con il file `.htaccess` già pronto).
-In questo caso il modulo contatti va collegato a un servizio di invio esterno, perché l'hosting statico non riceve i messaggi.
+- `npm run backup`: copia coerente di database e immagini in `DATA_DIR/backup/` (tiene gli ultimi 14)
+- `/salute`: risponde `{"ok":true}`, per il monitoraggio
+- Pannello → Impostazioni → **Reindirizzamenti 301** per i vecchi indirizzi del sito (inclusi anche nel `.htaccess` generato)
 
 ## Sicurezza
 

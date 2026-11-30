@@ -1,0 +1,11 @@
+# Avvio: docker compose -f deploy/docker-compose.yml up -d --build   (dalla cartella archimedialab)
+services:
+  archimedialab:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    restart: unless-stopped
+    env_file: ../.env
+    environment: { DATA_DIR: /data, PORT: "3000", TRUST_PROXY: "1" }
+    ports: ["127.0.0.1:3000:3000"]   # raggiungibile solo dal proxy HTTPS sullo stesso server
+    volumes: ["archimedialab-data:/data"]
+volumes:
+  archimedialab-data:

@@ -7,6 +7,7 @@ import path from "node:path";
 import { listPages, getBlocks, getSettings, setMeta } from "./db.js";
 import { renderPage, pagePath, siteCss } from "./render.js";
 import { ASSETS_DIR, PUBLIC_DIR, UPLOADS_DIR } from "./paths.js";
+import { redirectList } from "./redirects.js";
 
 let building = false;
 
@@ -53,7 +54,7 @@ ${indexable.map((p) => `  <url><loc>${siteUrl}${pagePath(p)}</loc><lastmod>${(p.
       blocks: [{ id: 0, type: "intro", visible: true, data: { kicker: "Errore 404", title: "Questa pagina\n*non esiste*.", lead: "Forse è stata spostata. Torna alla home page o scrivici." } },
         { id: 1, type: "cta", visible: true, data: { title: "Torna alla *home*", buttonLabel: "Home page", buttonLink: "/", background: "chiaro" } }],
       settings, pages, css, scriptSrc: `/assets/${jsName}` }));
-    writeFileSync(path.join(tmp, ".htaccess"), htaccess(siteUrl));
+    writeFileSync(path.join(tmp, ".htaccess"), htaccess(siteUrl, redirectList()));
 
     const old = `${PUBLIC_DIR}.old`;
     rmSync(old, { recursive: true, force: true });
@@ -70,7 +71,7 @@ ${indexable.map((p) => `  <url><loc>${siteUrl}${pagePath(p)}</loc><lastmod>${(p.
 }
 
 // Per chi carica public/ su un hosting Apache invece di usare il server Node
-function htaccess(siteUrl) {
+function htaccess(siteUrl, redirects = []) {
   const host = siteUrl.replace(/^https?:\/\//, "");
   return `# Generato da ArchimediaLAB CMS
 RewriteEngine On
@@ -78,6 +79,7 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} !^${host.replace(/\./g, "\\.")}$ [NC]
 RewriteRule ^ ${siteUrl}%{REQUEST_URI} [L,R=301]
 ErrorDocument 404 /404.html
+${redirects.map((r) => `RewriteRule ^${r.from.slice(1).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/?$ ${r.to} [R=301,L,NC]`).join("\n")}
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/manifest+json text/plain application/xml
 </IfModule>
