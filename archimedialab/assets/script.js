@@ -18,18 +18,33 @@ if (toggle && menu) {
 }
 
 /* ---------- ingressi allo scroll (la prima schermata si anima in CSS) ---------- */
+const waiting = new Set();
+const reveal = (el) => { el.classList.add("is-in"); waiting.delete(el); revealIO.unobserve(el); };
 const revealIO = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) { entry.target.classList.add("is-in"); revealIO.unobserve(entry.target); }
-  });
+  entries.forEach((entry) => { if (entry.isIntersecting) reveal(entry.target); });
 }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
-$$("[data-reveal], .split, .case, .reveal-clip").forEach((el) => { if (!el.closest(".hero")) revealIO.observe(el); });
+$$("[data-reveal], .split, .case, .reveal-clip").forEach((el) => {
+  if (el.closest(".hero")) return;
+  waiting.add(el); revealIO.observe(el);
+});
+// riserva: se l'osservatore non risponde (es. sito mostrato dentro un riquadro), si controllano le posizioni allo scroll
+function revealCheck() {
+  if (!waiting.size) return;
+  const h = innerHeight;
+  for (const el of waiting) {
+    if (el.closest("[hidden]")) continue; // pagina non visibile
+    const r = el.getBoundingClientRect();
+    if (r.top < h * 0.92 && r.bottom > 0) reveal(el);
+  }
+}
+addEventListener("load", () => setTimeout(revealCheck, 600));
 
-/* utilità: lavora solo mentre l'elemento è sullo schermo */
+/* utilità: lavora solo mentre l'elemento è sullo schermo.
+   Se il browser non dà informazioni, l'animazione resta attiva: meglio in movimento che ferma. */
 const visible = new WeakMap();
 const visIO = new IntersectionObserver((entries) => entries.forEach((e) => visible.set(e.target, e.isIntersecting)));
-const watch = (el) => { visible.set(el, false); visIO.observe(el); };
-const onScreen = (el) => visible.get(el) && !document.hidden;
+const watch = (el) => { visIO.observe(el); };
+const onScreen = (el) => visible.get(el) !== false;
 
 /* ---------- parole che ruotano ---------- */
 $$(".rotator").forEach((rot) => {
@@ -116,8 +131,9 @@ function update() {
   header?.classList.toggle("is-hidden", y > lastY && y > 400 && !menu?.classList.contains("is-open"));
   boost = Math.min(Math.abs(y - lastY) * 0.6, 30);
   lastY = y;
+  revealCheck();
   methods.forEach((m) => {
-    if (!visible.get(m.el)) return;
+    if (visible.get(m.el) === false) return;
     const r = m.el.getBoundingClientRect();
     m.el.style.setProperty("--mp", Math.min(Math.max((viewH * 0.55 - r.top) / (r.height - viewH * 0.4), 0), 1).toFixed(3));
     let active = 0;
@@ -126,7 +142,7 @@ function update() {
     if (m.now) m.now.textContent = active + 1;
   });
   visuals.forEach((v) => {
-    if (!visible.get(v) || !v.firstElementChild) return;
+    if (visible.get(v) === false || !v.firstElementChild) return;
     const b = v.getBoundingClientRect();
     v.firstElementChild.style.setProperty("--py", Math.max(-40, Math.min(40, (b.top + b.height / 2 - viewH / 2) * -0.08)).toFixed(1) + "px");
   });
