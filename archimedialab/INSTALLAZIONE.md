@@ -125,6 +125,8 @@ Servono per non perdere il posizionamento su Google.
 | `/portfolio_page/acqua-degli-dei/` e gli altri progetti | `/portfolio/acqua-degli-dei/` … (301) |
 | `/portfolio/lookbook-sharu/`, `/comunicazione-multimediale/` | pagine vere, stesso indirizzo |
 | `/web-agency/` | home (301) |
+| `/hosting/` | pagina Hosting e manutenzione (stesso indirizzo) |
+| `/app/`, `/seo/`, `/siti-web/` | pagine dei servizi: Sviluppo app, Posizionamento SEO, Siti WordPress (301) |
 | `/category/*`, `/tag/*`, `/wp-content/*`, `?p=123` … | pagina più adatta (301) |
 
 3. Con la casella **Prova un indirizzo** controllate ogni indirizzo dell'elenco esportato: se risulta
@@ -136,6 +138,9 @@ Nel pannello:
 
 - **Impostazioni**: P.IVA, telefono (già inserito 051 4070493: verificare), email, social, link del menu.
 - **Pagine → Portfolio** e le pagine dei 4 progetti: i testi sono brevi, completateli e aggiungete le immagini.
+- **Pagine dei servizi** (Siti WordPress, Siti su misura, Posizionamento SEO, Sviluppo app, Hosting): rileggete testi e
+  domande frequenti e adattateli a ciò che offrite davvero (es. se non sviluppate app, mettete la pagina in bozza
+  e togliete il servizio dalla home).
 - **Immagini**: per ogni foto scrivete il *testo alternativo* (serve a Google e all'accessibilità).
 - Controllate tutte le pagine con l'**anteprima** (Computer / Telefono) a destra dell'editor.
 

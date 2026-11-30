@@ -546,3 +546,6 @@ address a { color: var(--ocra); text-decoration: none; border-bottom: 1px solid 
 @media (prefers-reduced-motion: reduce) {
   .js .reveal-clip::after { display: none; }
 }
+
+.also-link { grid-column: 2; font-size: .9rem; }
+@media (max-width: 640px) { .also-link { grid-column: 1; } }

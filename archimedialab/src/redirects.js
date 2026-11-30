@@ -1,7 +1,7 @@
 // Reindirizzamenti 301 dai vecchi indirizzi del sito (gestiti dal pannello, sezione Reindirizzamenti).
 // "Da" può essere un indirizzo preciso (/web-agency/) oppure un'intera sezione con * finale (/category/*).
-import { getSettings } from "./db.js";
-import { safeUrl } from "./render.js";
+import { getSettings, listPages } from "./db.js";
+import { safeUrl, pagePath } from "./render.js";
 
 // "/web-agency", "web-agency/", "/web-agency/index.php" -> "/web-agency"
 export const normPath = (p) => {
@@ -18,8 +18,11 @@ export function redirectList() {
     const wildcard = /\*$/.test(raw);
     return { from: normPath(raw.replace(/\*+$/, "")), wildcard, to: safeUrl(r.to) };
   }).filter((r) => r.to && (r.wildcard || (r.from !== "/" && normPath(r.to) !== r.from)));
-  // prima gli indirizzi precisi, poi le sezioni (dalla più specifica alla più generica)
-  return list.sort((a, b) => (a.wildcard - b.wildcard) || (b.from.length - a.from.length));
+  // una pagina pubblicata ha sempre la precedenza su un reindirizzamento con lo stesso indirizzo
+  const live = new Set(listPages().filter((p) => p.status === "published").map((p) => normPath(pagePath(p))));
+  return list.filter((r) => r.wildcard || !live.has(r.from))
+    // prima gli indirizzi precisi, poi le sezioni (dalla più specifica alla più generica)
+    .sort((a, b) => (a.wildcard - b.wildcard) || (b.from.length - a.from.length));
 }
 
 export function findRedirect(reqPath, list = redirectList()) {

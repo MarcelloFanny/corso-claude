@@ -109,9 +109,9 @@ ${d.lead ? `<p class="lead" data-reveal>${inline(d.lead, { highlight: false })}<
 <ol class="service-list">${(d.items || []).map((it, i) => {
       const href = safeUrl(it.link);
       const name = href ? `<a href="${esc(href)}">${esc(it.title)}</a>` : esc(it.title);
-      return `<li class="service" data-reveal><span class="s-num">${String(i + 1).padStart(2, "0")}</span><h3>${name}</h3><p>${inline(it.text || "", { highlight: false })}</p><span class="s-arrow" aria-hidden="true"></span></li>`;
+      return `<li class="service" data-reveal><span class="s-num">${String(i + 1).padStart(2, "0")}</span><h3>${name}</h3><p>${inline(it.text || "", { highlight: false })}</p>${href ? '<span class="s-arrow" aria-hidden="true"></span>' : ""}</li>`;
     }).join("")}</ol>
-${extra.length ? `<aside class="also" data-reveal><p class="also-title">${esc(d.extraTitle || "")}</p><ul class="also-list">${extra.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></aside>` : ""}
+${extra.length ? `<aside class="also" data-reveal><p class="also-title">${esc(d.extraTitle || "")}</p><ul class="also-list">${extra.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>${safeUrl(d.extraLink) ? `<a class="link-arrow also-link" href="${esc(safeUrl(d.extraLink))}">Scopri di più <i aria-hidden="true"></i></a>` : ""}</aside>` : ""}
 </div></section>`;
   },
 

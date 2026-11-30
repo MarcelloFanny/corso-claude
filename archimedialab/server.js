@@ -10,11 +10,13 @@ import { currentUser, userCount, upsertUser } from "./src/auth.js";
 import { PUBLIC_DIR, ASSETS_DIR, ADMIN_DIR, UPLOADS_DIR } from "./src/paths.js";
 import { seedIfEmpty } from "./src/seed.js";
 import { migrateLegacy } from "./src/legacy.js";
+import { migrateServices } from "./src/service-pages.js";
 import { publish } from "./src/build.js";
 import { findRedirect } from "./src/redirects.js";
 
 seedIfEmpty();
 migrateLegacy();
+migrateServices();
 // primo avvio: utente creato dalle variabili d'ambiente (in alternativa: npm run crea-utente)
 if (userCount() === 0 && process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
   upsertUser(process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD);

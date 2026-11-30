@@ -79,6 +79,7 @@ src/ftp.js         caricamento incrementale su FTP e lettura dei messaggi dall'h
 src/contatto-php.js script PHP del modulo contatti per hosting PHP
 src/redirects.js   reindirizzamenti 301 (anche con *)
 src/legacy.js      migrazione dal vecchio sito WordPress: pagine portfolio e servizi ricreate, reindirizzamenti
+src/service-pages.js pagine dedicate ai servizi (WordPress, su misura, SEO, app, hosting)
 admin/             il pannello (HTML, CSS, JS senza framework)
 assets/            CSS, JS, font, logo e icone del sito
 logo/              file del marchio ArchimediaLAB in alta risoluzione
@@ -123,3 +124,21 @@ Al primo avvio (`src/legacy.js`) vengono create le pagine che sul vecchio sito a
 `/portfolio/lookbook-sharu/`, `/comunicazione-multimediale/`, e 30 reindirizzamenti 301 per gli altri vecchi indirizzi.
 Gli indirizzi non previsti vengono registrati (pannello → Reindirizzamenti) per essere sistemati in un clic.
 I testi delle pagine dei progetti sono brevi: vanno completati con dettagli e immagini dal pannello.
+
+## Pagine dei servizi
+
+Al primo avvio (`src/service-pages.js`) vengono create cinque pagine dedicate, ognuna pensata per le ricerche su Google
+del proprio servizio, con elenco di ciò che comprende, approfondimento, domande frequenti (con dati strutturati FAQ),
+link agli altri servizi e invito al preventivo:
+
+| Pagina | Ricerca principale |
+|---|---|
+| `/siti-wordpress/` | siti WordPress Bologna |
+| `/siti-web-su-misura/` | sviluppo siti web su misura Bologna |
+| `/posizionamento-seo/` | posizionamento SEO Bologna |
+| `/sviluppo-app/` | sviluppo app iOS Android Bologna |
+| `/hosting/` | hosting e manutenzione siti Bologna |
+
+Nella home ogni servizio porta alla sua pagina; il piè di pagina le collega tutte. I vecchi indirizzi
+`/app/`, `/seo/`, `/siti-web/`, `/realizzazione-siti-web/` reindirizzano alle pagine nuove.
+Una pagina pubblicata ha sempre la precedenza su un reindirizzamento con lo stesso indirizzo.

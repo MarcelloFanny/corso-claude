@@ -47,6 +47,7 @@ export const BLOCKS = {
       ] },
       { name: "extraTitle", label: "Servizi secondari: titolo", type: "text" },
       { name: "extraItems", label: "Servizi secondari", type: "lines" },
+      { name: "extraLink", label: "Servizi secondari: link \"Scopri di più\"", type: "link" },
     ],
     defaults: { kicker: "Servizi", title: "I nostri servizi", items: [{ title: "Nuovo servizio", text: "" }] },
   },
