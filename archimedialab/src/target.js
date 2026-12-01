@@ -13,5 +13,7 @@ export const ftpConfig = () => (process.env.FTP_HOST ? {
   password: process.env.FTP_PASSWORD,
   // Aruba supporta FTP con TLS esplicito: è il valore predefinito. FTP_SECURE=false solo se il server non lo accetta.
   secure: process.env.FTP_SECURE === "false" ? false : true,
+  // nome atteso nel certificato TLS del server (su Aruba Business è "arubabusiness.it", non il vostro dominio)
+  tlsName: process.env.FTP_TLS_NAME || process.env.FTP_HOST,
   dir: (process.env.FTP_DIR || "/").replace(/\/+$/, "") || "/",
 } : null);

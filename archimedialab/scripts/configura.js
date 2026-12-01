@@ -66,25 +66,41 @@ console.log(`\n✔ Configurazione salvata in ${ENV}`);
 if (mode === "aruba" && env.FTP_USER && env.FTP_PASSWORD) {
   console.log("\nProvo la connessione FTP con l'hosting…");
   const { Client } = await import("basic-ftp");
-  const tryConnect = async (secure) => {
+  const tryConnect = async (secure, tlsName = env.FTP_HOST) => {
     const c = new Client(20_000);
     try {
-      await c.access({ host: env.FTP_HOST, port: Number(env.FTP_PORT), user: env.FTP_USER, password: env.FTP_PASSWORD, secure, secureOptions: { servername: env.FTP_HOST } });
+      await c.access({ host: env.FTP_HOST, port: Number(env.FTP_PORT), user: env.FTP_USER, password: env.FTP_PASSWORD, secure, secureOptions: { servername: tlsName } });
       const list = await c.list(env.FTP_DIR);
       return { ok: true, list };
-    } catch (e) { return { ok: false, error: e.message }; } finally { c.close(); }
+    } catch (e) { return { ok: false, error: e.message, root: await c.list("/").catch(() => null) }; } finally { c.close(); }
   };
+  const save = () => {
+    writeFileSync(ENV, `# Configurazione di ArchimediaLAB, creata da "npm run configura".\n# Contiene dati riservati (password FTP): non inviarlo per email e non metterlo nel repository.\n${Object.entries(env).map(([k, v]) => `${k}=${v}`).join("\n")}\n`);
+    try { chmodSync(ENV, 0o600); } catch {}
+  };
+  delete env.FTP_TLS_NAME;
   let r = await tryConnect(true);
-  if (!r.ok && !/530|login|password|auth/i.test(r.error)) {
+  // certificato intestato all'hosting (es. Aruba Business: arubabusiness.it): si verifica con quel nome
+  const certName = !r.ok && (/altnames.*?DNS:\*?\.?([a-z0-9.-]+)/i.exec(r.error) || [])[1];
+  if (certName) {
+    const r2 = await tryConnect(true, certName);
+    if (r2.ok || !/altnames/i.test(r2.error)) { r = r2; env.FTP_TLS_NAME = certName; env.FTP_SECURE = "true"; save(); console.log(`  (connessione cifrata verificata con il certificato dell'hosting: ${certName})`); }
+  }
+  if (!r.ok && !env.FTP_TLS_NAME && !/530|login|password|auth/i.test(r.error)) {
     const r2 = await tryConnect(false);
-    if (r2.ok) { r = r2; env.FTP_SECURE = "false"; writeFileSync(ENV, body.replace("FTP_SECURE=true", "FTP_SECURE=false")); console.log("  (il server non accetta FTP cifrato: uso FTP semplice)"); }
+    if (r2.ok) { r = r2; env.FTP_SECURE = "false"; save(); console.log("  (il server non accetta FTP cifrato: uso FTP semplice, la password viaggia in chiaro)"); }
     else r = r2;
+  }
+  // cartella del sito inesistente: suggerisce quelle trovate nella radice (es. httpdocs su Plesk)
+  if (!r.ok && /550|450|ENOENT|no such|non esistente/i.test(r.error) && r.root) {
+    const dirs = r.root.filter((f) => f.isDirectory && !f.name.startsWith(".")).map((f) => `/${f.name}`);
+    console.log(dirs.length ? `  Cartelle presenti sull'hosting: ${dirs.join(", ")}` : "  Sull'hosting non c'è ancora nessuna cartella del sito: verrà creata alla prima pubblicazione.");
   }
   const spiega = (e) =>
     /530|login|password|auth/i.test(e) ? "utente o password FTP non corretti"
     : /ENOTFOUND|EAI_AGAIN/i.test(e) ? `il server "${env.FTP_HOST}" non esiste o non è raggiungibile`
     : /ECONNREFUSED|ETIMEDOUT|timeout/i.test(e) ? "il server non risponde (controlla l'indirizzo o la connessione a internet)"
-    : /550|ENOENT|no such/i.test(e) ? `la cartella "${env.FTP_DIR}" non esiste sull'hosting`
+    : /550|450|ENOENT|no such|non esistente/i.test(e) ? `la cartella "${env.FTP_DIR}" non esiste sull'hosting`
     : e;
   if (!r.ok) r.error = spiega(r.error);
   if (r.ok) {

@@ -24,7 +24,7 @@ const sha = (file) => createHash("sha1").update(readFileSync(file)).digest("hex"
 async function connect(cfg) {
   const client = new Client(60_000);
   await client.access({ host: cfg.host, port: cfg.port, user: cfg.user, password: cfg.password, secure: cfg.secure,
-    secureOptions: { servername: cfg.host } });
+    secureOptions: { servername: cfg.tlsName } });
   return client;
 }
 

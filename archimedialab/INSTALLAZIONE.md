@@ -81,7 +81,7 @@ Al primo avvio:
 | Dove verrà pubblicato il sito? | `1` (Aruba) |
 | Server FTP | di solito `ftp.archimedialab.it` |
 | Utente FTP / Password FTP | dal pannello di controllo Aruba → *Hosting Linux* → *Gestione FTP* (o dall'email di attivazione del servizio) |
-| Cartella del sito sull'hosting | di solito `/www.archimedialab.it` (con FileZilla si vede la cartella esatta) |
+| Cartella del sito sull'hosting | **Aruba Business (Plesk)**: `/httpdocs`; Aruba Hosting Linux: `/www.archimedialab.it` (la "Radice documento" indicata nel pannello Aruba) |
 | Casella mittente | una casella email **esistente** sul vostro dominio, es. `info@archimedialab.it` |
 | Porta del pannello | lasciare `3000` |
 | Email e password del pannello | quelle con cui entrerete nel pannello (password di almeno 10 caratteri) |
