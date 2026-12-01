@@ -85,7 +85,7 @@ function renderLogin(setup) {
   el("img", { src: "/assets/img/archimedialab-60.png", alt: "ArchimediaLAB" }),
   el("h1", {}, "Accedi al pannello"),
   setup ? el("p", { class: "small muted" }, "Non c'è ancora nessun utente. Crealo dal server con: npm run crea-utente -- tua@email.it") : null,
-  el("div", { class: "field" }, el("label", { for: "email" }, "Email"), el("input", { id: "email", name: "email", type: "email", autocomplete: "username", required: true })),
+  el("div", { class: "field" }, el("label", { for: "email" }, "Email o nome utente"), el("input", { id: "email", name: "email", type: "text", autocomplete: "username", autocapitalize: "off", spellcheck: "false", required: true })),
   el("div", { class: "field" }, el("label", { for: "password" }, "Password"), el("input", { id: "password", name: "password", type: "password", autocomplete: "current-password", required: true })),
   err,
   el("button", { class: "btn btn-primary", type: "submit" }, "Accedi"));

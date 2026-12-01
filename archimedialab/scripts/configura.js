@@ -103,7 +103,8 @@ const { userCount, upsertUser } = await import("../src/auth.js");
 if (userCount() === 0 || yes(await ask("\nVuoi creare un altro utente o cambiare una password? (s/n)", "n"))) {
   console.log("\nUtente per entrare nel pannello:");
   for (;;) {
-    const email = await ask("Email");
+    const email = await ask("Email (es. nome@archimedialab.it)");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { console.log("✘ Scrivi un indirizzo email completo, con @."); continue; }
     const pw = await ask("Password (almeno 10 caratteri)", "", { secret: true });
     try { upsertUser(email, pw); console.log(`✔ Utente pronto: ${email}`); break; } catch (e) { console.log(`✘ ${e.message}`); }
   }
