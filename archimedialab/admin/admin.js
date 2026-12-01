@@ -110,6 +110,7 @@ function paintStatus(node) {
 const doPublish = guard(async (btn) => {
   btn.disabled = true; btn.textContent = "Pubblicazione…";
   try {
+    if (state.pendingSave) await state.pendingSave(); // prima si salvano le modifiche ancora in sospeso
     const r = await api("/pubblica", { method: "POST" });
     toast(r.online
       ? `Sito pubblicato online: ${r.pages} ${r.pages === 1 ? "pagina" : "pagine"}, ${r.uploaded} file caricati.`
@@ -137,6 +138,8 @@ function shell(active, title, actions, content) {
 
 function route() {
   closeModal();
+  // uscendo dalle Impostazioni, le modifiche in sospeso vengono salvate
+  if (state.pendingSave) { const p = state.pendingSave; state.pendingSave = null; p().catch((e) => toast(e.message, true)); }
   const [, section = "pagine", id] = (location.hash || "#/pagine").split("/");
   ({ pagine: () => (id ? viewEditor(+id) : viewPages()), immagini: viewMedia, messaggi: viewMessages, reindirizzamenti: viewRedirects, impostazioni: viewSettings, account: viewAccount }[section] || viewPages)();
 }
@@ -598,12 +601,32 @@ async function viewRedirects() {
 async function viewSettings() {
   const data = await api("/impostazioni");
   state.pages = await api("/pagine");
+  // salvataggio automatico, come per i blocchi: nessuna modifica va persa se si preme subito "Pubblica"
+  const saved = el("span", { class: "saved" });
+  let timer = null, dirty = false;
+  const saveNow = async () => {
+    clearTimeout(timer);
+    if (!dirty) return;
+    dirty = false;
+    await api("/impostazioni", { method: "PUT", body: data });
+    saved.textContent = "Salvato"; saved.className = "saved ok";
+    await refreshStatus();
+  };
+  state.pendingSave = saveNow;
+  const schedule = () => { dirty = true; saved.textContent = "Modifiche…"; saved.className = "saved"; clearTimeout(timer); timer = setTimeout(guard(saveNow), 800); };
   const form = el("div", { class: "card", style: "padding:6px 20px 20px; max-width:860px" },
     linkOptions(),
-    state.schema.settings.map((f) => renderField(f, data[f.name], (v) => (data[f.name] = v))),
+    state.schema.settings.map((f) => renderField(f, data[f.name], (v) => {
+      data[f.name] = v;
+      if (f.name !== "maintenance") return schedule();
+      dirty = true;
+      guard(saveNow)().then(() => toast(v
+        ? "Manutenzione attivata: premi Pubblica per mostrarla sul sito."
+        : "Manutenzione disattivata: premi Pubblica per rimettere online il sito."));
+    })),
     el("div", { class: "row", style: "margin-top:20px" }, el("button", { class: "btn btn-primary", onclick: guard(async () => {
-      await api("/impostazioni", { method: "PUT", body: data }); toast("Impostazioni salvate. Pubblica per aggiornare il sito."); refreshStatus();
-    }) }, "Salva impostazioni")));
+      dirty = true; await saveNow(); toast("Impostazioni salvate. Pubblica per aggiornare il sito.");
+    }) }, "Salva impostazioni"), saved));
   shell("impostazioni", "Impostazioni del sito", null, form);
 }
 
