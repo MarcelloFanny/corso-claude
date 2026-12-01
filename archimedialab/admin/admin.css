@@ -211,3 +211,6 @@ table.list.redirects td { padding: 6px 8px; }
 table.list.redirects input { width: 100%; padding: 7px 9px; border: 1px solid var(--linea-forte); background: var(--bianco); }
 table.list.redirects input:focus { outline: 0; border-color: var(--blu); }
 #prova-url { width: 100%; padding: 9px 11px; border: 1px solid var(--linea-forte); }
+.mnt-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: var(--rosso); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; }
+.mnt-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: mntblink 1.6s steps(1) infinite; }
+@keyframes mntblink { 50% { opacity: .2; } }

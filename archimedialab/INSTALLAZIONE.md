@@ -203,6 +203,7 @@ li mandate alla pagina giusta, poi **Pubblica**.
 | Parole in rosso nei titoli | scriverle `*tra asterischi*` |
 | Grassetto, link, elenchi nei testi | pulsanti sopra il campo di testo |
 | Rendere visibili le modifiche | **Pubblica** (in alto a destra compare "Modifiche da pubblicare") |
+| Mettere il sito in manutenzione | Impostazioni → spunta **Sito in manutenzione** (titolo e messaggio facoltativi) → Salva → **Pubblica**. Tutte le pagine mostrano la pagina di manutenzione con codice 503, così Google non le toglie dai risultati; in alto nel pannello compare il bollino rosso. Per tornare online: togli la spunta → Salva → Pubblica |
 
 ### Backup
 

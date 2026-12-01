@@ -9,6 +9,10 @@ import { ftpConfig, SITE_MODE } from "./target.js";
 import { uploadSite, downloadMessages, downloadNotFound } from "./ftp.js";
 import { normPath, findRedirect, redirectList } from "./redirects.js";
 import { pagePath } from "./render.js";
+import { MAINTENANCE_FILE } from "./maintenance.js";
+import { PUBLIC_DIR } from "./paths.js";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { login, logout, currentUser, requireUser, userCount, upsertUser, verifyPassword } from "./auth.js";
 
 export const api = express.Router();
@@ -43,7 +47,9 @@ api.get("/schema", (req, res) => res.json({ blocks: BLOCKS, settings: SETTINGS_F
 api.get("/stato", (req, res) => {
   const changed = Number(getMeta("changed_at") || 0), published = Number(getMeta("published_at") || 0);
   res.json({ changed, published, pending: changed > published, unread: db.prepare("SELECT COUNT(*) n FROM messages WHERE read = 0").get().n,
-    mode: SITE_MODE, ftp: !!ftpConfig() });
+    mode: SITE_MODE, ftp: !!ftpConfig(),
+    // manutenzione: "online" = pubblicata ora; "impostata" = interruttore nelle Impostazioni
+    maintenanceOnline: existsSync(path.join(PUBLIC_DIR, MAINTENANCE_FILE)), maintenanceSet: !!getSettings().maintenance });
 });
 
 // ---------- pagine ----------

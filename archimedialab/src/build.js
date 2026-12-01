@@ -10,6 +10,7 @@ import { ASSETS_DIR, PUBLIC_DIR, UPLOADS_DIR } from "./paths.js";
 import { redirectList, htaccessRules } from "./redirects.js";
 import { isStatic } from "./target.js";
 import { contactPhp, notFoundPhp } from "./contatto-php.js";
+import { isMaintenance, renderMaintenance, maintenanceHtaccess, MAINTENANCE_FILE } from "./maintenance.js";
 
 let building = false;
 
@@ -56,7 +57,10 @@ ${indexable.map((p) => `  <url><loc>${siteUrl}${pagePath(p)}</loc><lastmod>${(p.
       blocks: [{ id: 0, type: "intro", visible: true, data: { kicker: "Errore 404", title: "Questa pagina\n*non esiste*.", lead: "Forse è stata spostata. Torna alla home page o scrivici." } },
         { id: 1, type: "cta", visible: true, data: { title: "Torna alla *home*", buttonLabel: "Home page", buttonLink: "/", background: "chiaro" } }],
       settings, pages, css, scriptSrc: `/assets/${jsName}` }));
-    writeFileSync(path.join(tmp, ".htaccess"), htaccess(siteUrl, redirectList(), settings.privateFolders ?? ["OLD Site", "_vecchio-sito"]));
+    // modalità manutenzione: la pagina viene pubblicata solo quando è attiva (la sua presenza è l'interruttore)
+    const maintenance = isMaintenance(settings);
+    if (maintenance) writeFileSync(path.join(tmp, MAINTENANCE_FILE), renderMaintenance(settings, css));
+    writeFileSync(path.join(tmp, ".htaccess"), htaccess(siteUrl, redirectList(), settings.privateFolders ?? ["OLD Site", "_vecchio-sito"], maintenance));
     if (isStatic) {
       writeFileSync(path.join(tmp, "contatto.php"), contactPhp(settings));
       writeFileSync(path.join(tmp, "404.php"), notFoundPhp());
@@ -72,14 +76,14 @@ ${indexable.map((p) => `  <url><loc>${siteUrl}${pagePath(p)}</loc><lastmod>${(p.
 
     const at = Date.now();
     setMeta("published_at", at);
-    return { pages: pages.length, at };
+    return { pages: pages.length, at, maintenance };
   } finally {
     building = false;
   }
 }
 
 // Per chi carica public/ su un hosting Apache invece di usare il server Node
-function htaccess(siteUrl, redirects = [], privateFolders = []) {
+function htaccess(siteUrl, redirects = [], privateFolders = [], maintenance = false) {
   const host = siteUrl.replace(/^https?:\/\//, "");
   // cartelle lasciate sull'hosting (es. il vecchio sito) che non devono essere raggiungibili dal web
   // Si usa "Require all denied": a differenza delle regole di riscrittura, vale anche se la cartella
@@ -94,7 +98,7 @@ RewriteEngine On
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} !^${host.replace(/\./g, "\\.")}$ [NC]
 RewriteRule ^ ${siteUrl}%{REQUEST_URI} [L,R=301]
-${blocked ? `# cartelle private (non raggiungibili dal web)\n${blocked}\n` : ""}ErrorDocument 404 ${isStatic ? "/404.php" : "/404.html"}
+${blocked ? `# cartelle private (non raggiungibili dal web)\n${blocked}\n` : ""}${maintenance ? maintenanceHtaccess() : ""}ErrorDocument 404 ${isStatic ? "/404.php" : "/404.html"}
 DirectoryIndex index.html index.php
 Options -Indexes
 # vecchi indirizzi di WordPress con parametri (?p=123, ?page_id=45, ?cat=…)

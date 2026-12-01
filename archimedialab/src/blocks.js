@@ -154,6 +154,11 @@ export const BLOCKS = {
 };
 
 export const SETTINGS_FIELDS = [
+  { name: "maintenance", label: "Sito in manutenzione", type: "checkbox" },
+  { name: "maintenanceTitle", label: "Manutenzione: titolo", type: "textarea", rows: 2,
+    help: "Vale solo con il sito in manutenzione. Parole *tra asterischi* in rosso. Se vuoto: \"Stiamo aggiornando il sito.\"" },
+  { name: "maintenanceMessage", label: "Manutenzione: messaggio", type: "textarea", rows: 2,
+    help: "Es. \"Torniamo online entro le 18. Nel frattempo puoi contattarci:\". Sotto compaiono telefono ed email. Attiva o disattiva la manutenzione e premi Pubblica." },
   { name: "siteName", label: "Nome del sito (marchio)", type: "text" },
   { name: "legalName", label: "Ragione sociale", type: "text" },
   { name: "siteUrl", label: "Indirizzo del sito", type: "text", help: "Es. https://www.archimedialab.it (senza barra finale)." },

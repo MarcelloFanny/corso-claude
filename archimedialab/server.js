@@ -13,6 +13,7 @@ import { migrateLegacy } from "./src/legacy.js";
 import { migrateServices } from "./src/service-pages.js";
 import { publish } from "./src/build.js";
 import { findRedirect } from "./src/redirects.js";
+import { MAINTENANCE_FILE } from "./src/maintenance.js";
 
 seedIfEmpty();
 migrateLegacy();
@@ -76,6 +77,13 @@ app.use("/media", express.static(UPLOADS_DIR, { maxAge: "365d", immutable: true 
 
 // ---------- controllo di funzionamento (per il monitoraggio del server) ----------
 app.get("/salute", (req, res) => res.json({ ok: true }));
+
+// ---------- modalità manutenzione (attiva se l'ultima pubblicazione contiene la pagina di manutenzione) ----------
+app.use((req, res, next) => {
+  const page = path.join(PUBLIC_DIR, MAINTENANCE_FILE);
+  if (!existsSync(page) || /^\/(robots\.txt|favicon)/.test(req.path)) return next();
+  res.status(503).set({ "Retry-After": "3600", "Cache-Control": "no-store" }).sendFile(page);
+});
 
 // ---------- reindirizzamenti 301 dai vecchi indirizzi ----------
 app.use((req, res, next) => {

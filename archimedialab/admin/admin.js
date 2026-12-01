@@ -101,9 +101,11 @@ async function refreshStatus() {
   if (b) { b.textContent = state.status.unread; b.hidden = !state.status.unread; }
 }
 function paintStatus(node) {
-  const { pending, published } = state.status;
+  const { pending, published, maintenanceOnline } = state.status;
   node.className = `pub-state${pending ? " pending" : ""}`;
   node.textContent = pending ? "Modifiche da pubblicare" : published ? `Pubblicato ${new Date(published).toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" })}` : "Mai pubblicato";
+  const pill = document.querySelector(".mnt-pill");
+  if (pill) pill.hidden = !maintenanceOnline;
 }
 const doPublish = guard(async (btn) => {
   btn.disabled = true; btn.textContent = "Pubblicazione…";
@@ -127,7 +129,9 @@ function shell(active, title, actions, content) {
   const pubBtn = el("button", { class: "btn btn-primary", onclick: (e) => doPublish(e.currentTarget) }, "Pubblica");
   const top = el("header", { class: "topbar" },
     el("div", { class: "row" }, el("button", { class: "icon-btn menu-toggle", "aria-label": "Menu", onclick: () => side.classList.toggle("open") }, "☰"), el("h1", {}, title)),
-    el("div", { class: "actions" }, actions, status, el("a", { class: "btn", href: "/", target: "_blank", rel: "noopener" }, "Vedi sito"), pubBtn));
+    el("div", { class: "actions" }, actions,
+      el("a", { class: "mnt-pill", href: "#/impostazioni", title: "Il sito online mostra la pagina di manutenzione", hidden: !state.status.maintenanceOnline }, "Sito in manutenzione"),
+      status, el("a", { class: "btn", href: "/", target: "_blank", rel: "noopener" }, "Vedi sito"), pubBtn));
   app.replaceChildren(el("div", { class: "shell" }, side, el("div", { class: "main" }, top, el("div", { class: "content" }, content))));
 }
 

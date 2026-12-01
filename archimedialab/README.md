@@ -142,3 +142,10 @@ link agli altri servizi e invito al preventivo:
 Nella home ogni servizio porta alla sua pagina; il piè di pagina le collega tutte. I vecchi indirizzi
 `/app/`, `/seo/`, `/siti-web/`, `/realizzazione-siti-web/` reindirizzano alle pagine nuove.
 Una pagina pubblicata ha sempre la precedenza su un reindirizzamento con lo stesso indirizzo.
+
+## Modalità manutenzione
+
+Impostazioni → **Sito in manutenzione** (con titolo e messaggio facoltativi) → Pubblica.
+Ogni pagina risponde **503** con `Retry-After: 3600` e mostra `manutenzione.html` (logo, messaggio, telefono, email):
+Google non toglie le pagine dai risultati. Restano raggiungibili risorse grafiche, `robots.txt` e il modulo contatti.
+Su Aruba lo fa il `.htaccess` generato, sul server Node un middleware. Si spegne togliendo la spunta e ripubblicando.
