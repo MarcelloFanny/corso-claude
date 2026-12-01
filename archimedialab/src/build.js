@@ -56,7 +56,7 @@ ${indexable.map((p) => `  <url><loc>${siteUrl}${pagePath(p)}</loc><lastmod>${(p.
       blocks: [{ id: 0, type: "intro", visible: true, data: { kicker: "Errore 404", title: "Questa pagina\n*non esiste*.", lead: "Forse è stata spostata. Torna alla home page o scrivici." } },
         { id: 1, type: "cta", visible: true, data: { title: "Torna alla *home*", buttonLabel: "Home page", buttonLink: "/", background: "chiaro" } }],
       settings, pages, css, scriptSrc: `/assets/${jsName}` }));
-    writeFileSync(path.join(tmp, ".htaccess"), htaccess(siteUrl, redirectList()));
+    writeFileSync(path.join(tmp, ".htaccess"), htaccess(siteUrl, redirectList(), settings.privateFolders ?? ["OLD Site", "_vecchio-sito"]));
     if (isStatic) {
       writeFileSync(path.join(tmp, "contatto.php"), contactPhp(settings));
       writeFileSync(path.join(tmp, "404.php"), notFoundPhp());
@@ -79,14 +79,18 @@ ${indexable.map((p) => `  <url><loc>${siteUrl}${pagePath(p)}</loc><lastmod>${(p.
 }
 
 // Per chi carica public/ su un hosting Apache invece di usare il server Node
-function htaccess(siteUrl, redirects = []) {
+function htaccess(siteUrl, redirects = [], privateFolders = []) {
   const host = siteUrl.replace(/^https?:\/\//, "");
+  // cartelle lasciate sull'hosting (es. il vecchio sito) che non devono essere raggiungibili dal web
+  const rx = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\ ");
+  const blocked = privateFolders.map((f) => String(f).trim().replace(/^\/+|\/+$/g, "")).filter((f) => f && !f.includes(".."))
+    .map((f) => `RewriteRule ^${rx(f)}(/|$) - [F,L,NC]`).join("\n");
   return `# Generato da ArchimediaLAB CMS
 RewriteEngine On
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} !^${host.replace(/\./g, "\\.")}$ [NC]
 RewriteRule ^ ${siteUrl}%{REQUEST_URI} [L,R=301]
-ErrorDocument 404 ${isStatic ? "/404.php" : "/404.html"}
+${blocked ? `# cartelle private (non raggiungibili dal web)\n${blocked}\n` : ""}ErrorDocument 404 ${isStatic ? "/404.php" : "/404.html"}
 DirectoryIndex index.html index.php
 Options -Indexes
 # vecchi indirizzi di WordPress con parametri (?p=123, ?page_id=45, ?cat=…)

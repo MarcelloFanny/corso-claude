@@ -175,6 +175,8 @@ export const SETTINGS_FIELDS = [
   { name: "footerLinks", label: "Link nel piè di pagina", type: "list", itemLabel: "Link", fields: [
     { name: "label", label: "Testo", type: "text" }, { name: "link", label: "Link", type: "link" }] },
   { name: "ogImage", label: "Immagine per i social (1200x630)", type: "image", help: "Usata quando una pagina non ne ha una sua." },
+  { name: "privateFolders", label: "Cartelle sull'hosting non accessibili dal web", type: "lines",
+    help: "Una per riga, es. OLD Site. Restano sull'hosting (scaricabili via FTP) ma dal web rispondono \"accesso negato\". Finché non lo modifichi valgono OLD Site e _vecchio-sito." },
 ];
 
 export const PAGE_FIELDS = [
