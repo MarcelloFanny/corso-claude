@@ -191,21 +191,29 @@ $$(".work").forEach((work) => {
   }));
 });
 
-/* ---------- modulo contatti ---------- */
-$$(".contact-form").forEach((form) => {
+/* ---------- modulo contatti e moduli personalizzati ---------- */
+$$(".contact-form, .cms-form").forEach((form) => {
   const note = $(".form-note", form);
-  const show = (msg, error) => { note.textContent = msg; note.hidden = false; note.classList.toggle("is-error", !!error); };
+  const custom = form.classList.contains("cms-form");
+  const okMsg = form.dataset.success || "Grazie! Abbiamo ricevuto la richiesta e ti risponderemo a breve.";
+  const show = (msg, error) => { note.textContent = msg; note.hidden = false; note.classList.toggle("is-error", !!error); if (custom) note.scrollIntoView({ block: "center", behavior: "smooth" }); };
   const params = new URLSearchParams(location.search);
-  if (params.has("inviato")) show("Grazie! Abbiamo ricevuto la richiesta e ti risponderemo a breve.");
-  if (params.has("errore")) show("Invio non riuscito: controlla nome ed email e riprova.", true);
+  const mine = !custom || params.get("modulo") === form.id.replace("modulo-", "");
+  if (mine && params.has("inviato")) show(okMsg);
+  if (mine && params.has("errore")) show(custom ? "Invio non riuscito: controlla i campi obbligatori e riprova." : "Invio non riuscito: controlla nome ed email e riprova.", true);
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    // scelte multiple obbligatorie: almeno una casella
+    for (const first of $$("[data-one-required]", form)) {
+      const group = $$(`input[name="${first.name}"]`, form);
+      if (!group.some((x) => x.checked)) { show(`Seleziona almeno una voce in "${first.closest("fieldset").querySelector("legend").textContent.replace("*", "").trim()}".`, true); first.focus(); return; }
+    }
     const btn = $("button[type=submit]", form);
     btn.disabled = true;
     try {
       const res = await fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new URLSearchParams(new FormData(form)) });
       const data = await res.json();
-      show(data.message, !data.ok);
+      show(data.ok && custom ? okMsg : data.message, !data.ok);
       if (data.ok) form.reset();
     } catch {
       show("Invio non riuscito. Riprova o scrivici via email.", true);

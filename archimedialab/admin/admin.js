@@ -120,7 +120,7 @@ const doPublish = guard(async (btn) => {
 });
 
 function shell(active, title, actions, content) {
-  const nav = [["pagine", "Pagine"], ["immagini", "Immagini"], ["messaggi", "Messaggi"], ["reindirizzamenti", "Reindirizzamenti"], ["impostazioni", "Impostazioni"], ["account", "Account"]];
+  const nav = [["pagine", "Pagine"], ["immagini", "Immagini"], ["documenti", "Documenti"], ["messaggi", "Messaggi"], ["reindirizzamenti", "Reindirizzamenti"], ["impostazioni", "Impostazioni"], ["account", "Account"]];
   const side = el("aside", { class: "side" },
     el("div", { class: "brand" }, el("img", { src: "/assets/img/archimedialab-bianco-72.png", alt: "ArchimediaLAB" }), el("span", {}, "Pannello del sito")),
     el("nav", { "aria-label": "Sezioni del pannello" }, nav.map(([k, label]) => el("a", { href: `#/${k}`, class: active === k ? "on" : "" }, label,
@@ -141,7 +141,7 @@ function route() {
   // uscendo dalle Impostazioni, le modifiche in sospeso vengono salvate
   if (state.pendingSave) { const p = state.pendingSave; state.pendingSave = null; p().catch((e) => toast(e.message, true)); }
   const [, section = "pagine", id] = (location.hash || "#/pagine").split("/");
-  ({ pagine: () => (id ? viewEditor(+id) : viewPages()), immagini: viewMedia, messaggi: viewMessages, reindirizzamenti: viewRedirects, impostazioni: viewSettings, account: viewAccount }[section] || viewPages)();
+  ({ pagine: () => (id ? viewEditor(+id) : viewPages()), immagini: viewMedia, documenti: viewDocs, messaggi: viewMessages, reindirizzamenti: viewRedirects, impostazioni: viewSettings, account: viewAccount }[section] || viewPages)();
 }
 
 // ---------------- campi dei moduli ----------------
@@ -492,16 +492,53 @@ async function viewMedia(selectedId) {
   shell("immagini", "Immagini", null, el("div", {}, uploadZone(() => viewMedia()), layout));
 }
 
+// ---------------- documenti (PDF) ----------------
+async function viewDocs() {
+  const docs = await api("/documenti");
+  const input = el("input", { type: "file", accept: "application/pdf,.pdf", multiple: true, hidden: true });
+  const label = "Trascina qui i PDF oppure ";
+  const zone = el("div", { class: "dropzone" }, label, el("button", { type: "button", class: "link-btn", onclick: () => input.click() }, "sceglili dal computer"),
+    el("div", { class: "small", style: "margin-top:6px" }, "Solo PDF, fino a 20 MB. Un file con lo stesso nome sostituisce quello già caricato (il link resta uguale)."), input);
+  const send = guard(async (files) => {
+    if (!files.length) return;
+    const form = new FormData();
+    [...files].forEach((f) => form.append("file", f));
+    zone.firstChild.textContent = "Caricamento… ";
+    try {
+      const r = await api("/documenti", { method: "POST", form });
+      if (r.errors?.length) toast(r.errors.join(" "), true); else toast(r.docs.length === 1 ? `Caricato: ${r.docs[0].url}` : `${r.docs.length} documenti caricati.`);
+      refreshStatus(); viewDocs();
+    } finally { zone.firstChild.textContent = label; }
+  });
+  input.addEventListener("change", () => send(input.files));
+  zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("over"); });
+  zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+  zone.addEventListener("drop", (e) => { e.preventDefault(); zone.classList.remove("over"); send(e.dataTransfer.files); });
+  const kb = (n) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+  const list = docs.length ? el("div", { class: "card" }, docs.map((d) => el("div", { class: "msg" },
+    el("div", { class: "h" }, el("strong", {}, d.name), el("span", { class: "small muted" }, kb(d.size)), el("span", { class: "spacer" }),
+      el("button", { class: "btn btn-sm", onclick: guard(async () => { await navigator.clipboard.writeText(d.url); toast(`Link copiato: ${d.url}`); }) }, "Copia link"),
+      el("a", { class: "btn btn-sm", href: d.url, target: "_blank", rel: "noopener" }, "Apri"),
+      el("button", { class: "btn btn-sm btn-danger", onclick: guard(async () => {
+        if (!(await confirmBox("Eliminare il documento?", d.usedIn.length ? `È collegato in: ${d.usedIn.join(", ")}. Il link smetterà di funzionare.` : d.name))) return;
+        await api(`/documenti/${encodeURIComponent(d.name)}`, { method: "DELETE" }); toast("Documento eliminato."); refreshStatus(); viewDocs();
+      }) }, "Elimina")),
+    el("p", { class: "small" }, "Link da usare nei blocchi: ", el("code", {}, d.url)),
+    d.usedIn.length ? el("p", { class: "small muted" }, `Collegato in: ${d.usedIn.join(", ")}`) : el("p", { class: "small muted" }, "Non ancora collegato in nessuna pagina."))))
+    : el("div", { class: "empty" }, "Nessun documento. Carica qui i PDF da far scaricare dal sito (contratti, informative, listini).");
+  shell("documenti", "Documenti", null, el("div", {}, zone, el("div", { style: "height:16px" }), list));
+}
+
 // ---------------- messaggi ----------------
 async function viewMessages() {
   const msgs = await api("/messaggi");
   const list = msgs.length ? el("div", { class: "card" }, msgs.map((m) => el("div", { class: `msg${m.read ? "" : " unread"}` },
-    el("div", { class: "h" }, el("strong", {}, m.name), el("a", { href: `mailto:${m.email}` }, m.email),
+    el("div", { class: "h" }, el("strong", {}, m.name), m.email ? el("a", { href: `mailto:${m.email}` }, m.email) : null,
       el("span", { class: "small muted" }, new Date(m.created_at.replace(" ", "T") + "Z").toLocaleString("it-IT")), el("span", { class: "spacer" }),
       el("button", { class: "btn btn-sm", onclick: guard(async () => { await api(`/messaggi/${m.id}`, { method: "PUT", body: { read: !m.read } }); await refreshStatus(); viewMessages(); }) }, m.read ? "Segna da leggere" : "Segna come letto"),
       el("button", { class: "btn btn-sm btn-danger", onclick: guard(async () => { if (!(await confirmBox("Eliminare il messaggio?", `Messaggio di ${m.name}.`))) return; await api(`/messaggi/${m.id}`, { method: "DELETE" }); await refreshStatus(); viewMessages(); }) }, "Elimina")),
-    m.services ? el("p", { class: "small" }, `Interessato a: ${m.services}`) : null,
-    el("p", {}, m.body || "(nessun testo)"),
+    m.services ? el("p", { class: "small" }, m.services.startsWith("Modulo: ") ? m.services : `Interessato a: ${m.services}`) : null,
+    el("p", { style: "white-space:pre-wrap" }, m.body || "(nessun testo)"),
     m.page ? el("p", { class: "small muted" }, `Inviato dalla pagina ${m.page}`) : null)))
     : el("div", { class: "empty" }, "Ancora nessun messaggio. Le richieste inviate dal modulo contatti del sito arrivano qui.");
   const importBtn = state.status.ftp ? el("button", { class: "btn", onclick: guard(async (e) => {

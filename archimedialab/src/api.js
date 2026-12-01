@@ -10,8 +10,8 @@ import { uploadSite, downloadMessages, downloadNotFound } from "./ftp.js";
 import { normPath, findRedirect, redirectList } from "./redirects.js";
 import { pagePath } from "./render.js";
 import { MAINTENANCE_FILE } from "./maintenance.js";
-import { PUBLIC_DIR } from "./paths.js";
-import { existsSync } from "node:fs";
+import { PUBLIC_DIR, DOCS_DIR } from "./paths.js";
+import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync, unlinkSync } from "node:fs";
 import path from "node:path";
 import { login, logout, currentUser, requireUser, userCount, upsertUser, verifyPassword } from "./auth.js";
 
@@ -21,7 +21,7 @@ const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 
 
 const slugify = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
   .replace(/[^a-z0-9/]+/g, "-").replace(/\/+/g, "/").replace(/^[-/]+|[-/]+$/g, "").slice(0, 120);
-const RESERVED = new Set(["admin", "api", "assets", "media", "404"]);
+const RESERVED = new Set(["admin", "api", "assets", "media", "documenti", "404"]);
 const touchPage = (id) => { db.prepare("UPDATE pages SET updated_at = datetime('now') WHERE id = ?").run(id); markChanged(); };
 const bad = (res, msg, code = 400) => res.status(code).json({ error: msg });
 
@@ -199,6 +199,42 @@ api.put("/immagini/:id", (req, res) => {
 api.get("/immagini/:id/uso", (req, res) => res.json({ pages: mediaUsage(+req.params.id) }));
 api.delete("/immagini/:id", (req, res) => {
   deleteMedia(+req.params.id) ? (markChanged(), res.json({ ok: true })) : bad(res, "Immagine non trovata.", 404);
+});
+
+// ---------- documenti (PDF da scaricare, es. contratto hosting) ----------
+const docName = (n) => {
+  const base = String(n || "").replace(/\.pdf$/i, "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
+  return base ? `${base}.pdf` : "";
+};
+const docUsage = (url) => db.prepare("SELECT DISTINCT p.title FROM blocks b JOIN pages p ON p.id = b.page_id WHERE b.data LIKE ?").all(`%${url}%`).map((r) => r.title);
+api.get("/documenti", (req, res) => {
+  if (!existsSync(DOCS_DIR)) return res.json([]);
+  res.json(readdirSync(DOCS_DIR).filter((f) => f.endsWith(".pdf")).map((f) => {
+    const st = statSync(path.join(DOCS_DIR, f));
+    const url = `/documenti/${f}`;
+    return { name: f, url, size: st.size, updated: st.mtime.toISOString(), usedIn: docUsage(url) };
+  }).sort((a, b) => a.name.localeCompare(b.name)));
+});
+api.post("/documenti", upload.array("file", 20), (req, res) => {
+  const done = [], errors = [];
+  mkdirSync(DOCS_DIR, { recursive: true });
+  for (const f of req.files || []) {
+    const name = docName(f.originalname);
+    if (!name || f.buffer.subarray(0, 5).toString("latin1") !== "%PDF-") { errors.push(`${f.originalname}: si possono caricare solo file PDF.`); continue; }
+    writeFileSync(path.join(DOCS_DIR, name), f.buffer);
+    done.push({ name, url: `/documenti/${name}` });
+  }
+  if (done.length) markChanged();
+  res.status(done.length ? 200 : 400).json({ docs: done, errors, error: done.length ? undefined : errors.join(" ") || "Nessun file ricevuto." });
+});
+api.delete("/documenti/:name", (req, res) => {
+  const name = docName(req.params.name);
+  const file = path.join(DOCS_DIR, name);
+  if (!name || !existsSync(file)) return bad(res, "Documento non trovato.", 404);
+  unlinkSync(file);
+  markChanged();
+  res.json({ ok: true });
 });
 
 // ---------- impostazioni ----------

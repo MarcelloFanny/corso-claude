@@ -3,6 +3,7 @@
 import { seedIfEmpty } from "../src/seed.js";
 import { migrateLegacy } from "../src/legacy.js";
 import { migrateServices } from "../src/service-pages.js";
+import { migrateForms } from "../src/form-pages.js";
 import { publish } from "../src/build.js";
 import { PUBLIC_DIR } from "../src/paths.js";
 import { ftpConfig } from "../src/target.js";
@@ -11,6 +12,7 @@ import { setMeta } from "../src/db.js";
 seedIfEmpty();
 migrateLegacy();
 migrateServices();
+migrateForms();
 const r = await publish();
 console.log(`Pubblicate ${r.pages} pagine in ${PUBLIC_DIR}`);
 if (ftpConfig() && !process.argv.includes("--solo-locale")) {

@@ -6,6 +6,13 @@ const kicker = { name: "kicker", label: "Etichetta sopra il titolo", type: "text
 const title = { name: "title", label: "Titolo", type: "textarea", rows: 3, help: "Ogni riga va a capo. Metti *tra asterischi* le parole da evidenziare in rosso." };
 const bg = { name: "background", label: "Sfondo", type: "select", options: [["chiaro", "Chiaro"], ["grigio", "Grigio caldo"], ["blu", "Blu"], ["nero", "Nero"]] };
 
+// tipi di campo del blocco "Modulo personalizzato"
+export const FIELD_TYPES = [
+  ["testo", "Testo breve"], ["email", "Email"], ["telefono", "Telefono"], ["testo-lungo", "Testo lungo"],
+  ["menu", "Menu a tendina"], ["scelta", "Scelte multiple (caselle)"], ["casella", "Casella singola (sì/no)"],
+  ["sezione", "Titolo di sezione"], ["nota", "Nota informativa"],
+];
+
 export const BLOCKS = {
   hero: {
     label: "Apertura (hero)",
@@ -111,6 +118,27 @@ export const BLOCKS = {
       { name: "options", label: "Opzioni \"Di cosa hai bisogno?\"", type: "lines" },
     ],
     defaults: { kicker: "Contatti", title: "Scrivici", showForm: true, options: ["Nuovo sito", "SEO"] },
+  },
+  form: {
+    label: "Modulo personalizzato",
+    description: "Modulo con campi a scelta (es. dati per registrare un dominio). Le richieste arrivano per email e in Messaggi.",
+    fields: [anchor, kicker, title, { name: "intro", label: "Testo introduttivo", type: "richtext" },
+      { name: "items", label: "Campi del modulo", type: "list", itemLabel: "Campo", fields: [
+        { name: "label", label: "Etichetta (o titolo della sezione)", type: "text" },
+        { name: "type", label: "Tipo", type: "select", options: FIELD_TYPES },
+        { name: "required", label: "Obbligatorio", type: "checkbox" },
+        { name: "width", label: "Larghezza", type: "select", options: [["intera", "Intera riga"], ["meta", "Metà riga"]] },
+        { name: "options", label: "Opzioni (una per riga, per menu e scelte multiple)", type: "lines" },
+        { name: "help", label: "Spiegazione sotto il campo (o testo della nota)", type: "textarea", rows: 2 },
+      ] },
+      { name: "consentText", label: "Testo del consenso finale (obbligatorio da spuntare)", type: "textarea", rows: 3, help: "Vuoto = nessuna casella di consenso. Accetta [testo](link)." },
+      { name: "documents", label: "Documenti da scaricare (sotto il consenso)", type: "list", itemLabel: "Documento", fields: [
+        { name: "label", label: "Testo del link", type: "text" }, { name: "link", label: "Link (es. /documenti/contratto.pdf)", type: "link" }] },
+      { name: "submitLabel", label: "Testo del pulsante", type: "text" },
+      { name: "successMessage", label: "Messaggio dopo l'invio", type: "textarea", rows: 2 },
+      { name: "emailSubject", label: "Oggetto dell'email che ricevi", type: "text" }, bg],
+    defaults: { kicker: "Modulo", title: "Richiesta *dati*", submitLabel: "Invia", background: "chiaro",
+      items: [{ label: "Nome e cognome", type: "testo", required: true, width: "meta" }, { label: "Email", type: "email", required: true, width: "meta" }] },
   },
   text: {
     label: "Testo",

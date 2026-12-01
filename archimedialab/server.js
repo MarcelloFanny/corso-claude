@@ -7,7 +7,9 @@ import { api } from "./src/api.js";
 import { db, getPage, getBlocks, getSettings, listPages } from "./src/db.js";
 import { renderPage } from "./src/render.js";
 import { currentUser, userCount, upsertUser } from "./src/auth.js";
-import { PUBLIC_DIR, ASSETS_DIR, ADMIN_DIR, UPLOADS_DIR } from "./src/paths.js";
+import { PUBLIC_DIR, ASSETS_DIR, ADMIN_DIR, UPLOADS_DIR, DOCS_DIR } from "./src/paths.js";
+import { findForm, validateSubmission } from "./src/forms.js";
+import { migrateForms } from "./src/form-pages.js";
 import { seedIfEmpty } from "./src/seed.js";
 import { migrateLegacy } from "./src/legacy.js";
 import { migrateServices } from "./src/service-pages.js";
@@ -18,6 +20,7 @@ import { MAINTENANCE_FILE } from "./src/maintenance.js";
 seedIfEmpty();
 migrateLegacy();
 migrateServices();
+migrateForms();
 // primo avvio: utente creato dalle variabili d'ambiente (in alternativa: npm run crea-utente)
 if (userCount() === 0 && process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
   upsertUser(process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD);
@@ -61,6 +64,28 @@ app.post(["/api/contatto", "/contatto.php"], express.urlencoded({ extended: fals
   reply(true, "Grazie! Abbiamo ricevuto la richiesta e ti risponderemo a breve.");
 });
 
+// ---------- moduli personalizzati (blocco "Modulo") ----------
+// in modalità "aruba" online risponde modulo.php; in locale lo stesso indirizzo arriva qui
+const formHits = new Map();
+app.post(["/api/modulo", "/modulo.php"], express.urlencoded({ extended: false, limit: "100kb" }), (req, res) => {
+  const b = req.body || {};
+  const fid = String(b.modulo || "").replace(/\D/g, "");
+  const wantsJson = (req.headers.accept || "").includes("application/json");
+  const reply = (ok, msg) => wantsJson ? res.status(ok ? 200 : 400).json({ ok, message: msg })
+    : res.redirect(303, `${backTo(b.pagina)}?${ok ? "inviato=1" : "errore=1"}&modulo=${fid}#modulo-${fid}`);
+  const def = fid && findForm(fid);
+  if (!def) return reply(false, "Modulo non trovato: ricarica la pagina e riprova.");
+  if (b.sito_web) return reply(true, def.success);
+  const now = Date.now(), recent = (formHits.get(req.ip) || []).filter((t) => now - t < 3600e3);
+  if (recent.length >= 10) return reply(false, "Hai inviato troppe richieste. Riprova più tardi o scrivici via email.");
+  const r = validateSubmission(def, b);
+  if (!r.ok) return reply(false, r.error);
+  db.prepare("INSERT INTO messages(name, email, services, body, page) VALUES(?,?,?,?,?)")
+    .run(r.name.slice(0, 200), r.email, `Modulo: ${def.title}`.slice(0, 500), r.text, String(b.pagina || "").slice(0, 200));
+  formHits.set(req.ip, [...recent, now]);
+  reply(true, def.success);
+});
+
 // ---------- pannello ----------
 app.use("/admin", express.static(ADMIN_DIR, { index: "index.html", setHeaders: (res) => res.setHeader("Cache-Control", "no-cache") }));
 // anteprima di una pagina con le modifiche non ancora pubblicate (solo per utenti collegati)
@@ -74,6 +99,7 @@ app.get("/anteprima/:id", (req, res) => {
 // in anteprima immagini e risorse arrivano dalle cartelle di lavoro
 app.use("/assets", express.static(ASSETS_DIR, { maxAge: "365d", immutable: true }));
 app.use("/media", express.static(UPLOADS_DIR, { maxAge: "365d", immutable: true }));
+app.use("/documenti", express.static(DOCS_DIR, { maxAge: "1h" }));
 
 // ---------- controllo di funzionamento (per il monitoraggio del server) ----------
 app.get("/salute", (req, res) => res.json({ ok: true }));

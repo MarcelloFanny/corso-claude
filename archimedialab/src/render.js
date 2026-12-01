@@ -1,10 +1,11 @@
 // Trasforma pagine e blocchi in HTML. Tutto il testo inserito nel pannello viene "escapato":
 // nessun HTML arbitrario arriva sul sito pubblicato.
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
-import { ASSETS_DIR } from "./paths.js";
+import { ASSETS_DIR, DOCS_DIR } from "./paths.js";
 import { getMedia } from "./db.js";
-import { CONTACT_ACTION } from "./target.js";
+import { CONTACT_ACTION, FORM_ACTION } from "./target.js";
+import { formDefinition } from "./forms.js";
 
 // ---------- utilità di testo ----------
 export const esc = (s = "") => String(s ?? "")
@@ -181,6 +182,63 @@ ${opts.length ? `<fieldset class="chips"><legend>Di cosa hai bisogno?</legend>${
 <input type="hidden" name="pagina" value="${esc(ctx.path)}">
 <button type="submit" class="btn btn-light"><span>Invia la richiesta</span></button>
 <p class="form-note" role="status" hidden></p></form>` : ""}
+</div></section>`;
+  },
+
+  form(d, ctx, b) {
+    const id = `t-${b.id}`;
+    const def = formDefinition(b);
+    const fid = (f) => `m${b.id}-${f.name}`;
+    const req = (f) => (f.required ? ' <span class="req" aria-hidden="true">*</span>' : "");
+    const help = (f) => (f.help ? `<small id="${fid(f)}-h">${inline(f.help, { highlight: false })}</small>` : "");
+    const desc = (f) => (f.help ? ` aria-describedby="${fid(f)}-h"` : "");
+    const auto = (f) => {
+      const l = f.label.toLowerCase();
+      if (f.type === "email") return "email";
+      if (f.type === "telefono") return "tel";
+      if (/^cap\b/.test(l)) return "postal-code";
+      return "off";
+    };
+    let open = false, html = "";
+    for (const f of def.fields) {
+      if (f.type === "sezione") {
+        html += `${open ? "</fieldset>" : ""}<fieldset class="form-section"><legend>${esc(f.label)}</legend>${f.help ? `<p class="form-section-help">${inline(f.help, { highlight: false })}</p>` : ""}`;
+        open = true; continue;
+      }
+      if (f.type === "nota") { html += `<p class="form-note-text">${inline(f.help || f.label, { highlight: false })}</p>`; continue; }
+      const cls = `field${f.half ? " half" : ""}`;
+      const rq = f.required ? " required" : "";
+      if (f.type === "casella") {
+        html += `<div class="${cls} check"><label for="${fid(f)}"><input type="checkbox" id="${fid(f)}" name="${f.name}" value="1"${rq}${desc(f)}> <span>${esc(f.label)}${req(f)}</span></label>${help(f)}</div>`;
+      } else if (f.type === "scelta") {
+        html += `<fieldset class="${cls} choices"${desc(f)}><legend>${esc(f.label)}${req(f)}</legend>${f.options.map((o, i) => `<label><input type="checkbox" name="${f.name}" value="${esc(o)}"${i === 0 && f.required ? ' data-one-required="1"' : ""}> ${esc(o)}</label>`).join("")}${help(f)}</fieldset>`;
+      } else {
+        let input;
+        if (f.type === "menu") input = `<select id="${fid(f)}" name="${f.name}"${rq}${desc(f)}><option value="">Seleziona…</option>${f.options.map((o) => `<option>${esc(o)}</option>`).join("")}</select>`;
+        else if (f.type === "testo-lungo") input = `<textarea id="${fid(f)}" name="${f.name}" rows="4" maxlength="5000"${rq}${desc(f)}></textarea>`;
+        else input = `<input type="${f.type === "email" ? "email" : f.type === "telefono" ? "tel" : "text"}" id="${fid(f)}" name="${f.name}" maxlength="300" autocomplete="${auto(f)}"${rq}${desc(f)}>`;
+        html += `<div class="${cls}"><label for="${fid(f)}">${esc(f.label)}${req(f)}</label>${input}${help(f)}</div>`;
+      }
+    }
+    if (open) html += "</fieldset>";
+    // un documento caricato nel pannello compare solo quando il file c'è davvero (niente link rotti)
+    const docs = (d.documents || []).filter((x) => x.label && safeUrl(x.link)
+      && (!/^\/documenti\//.test(x.link) || existsSync(path.join(DOCS_DIR, path.basename(x.link)))));
+    const consent = def.consent ? `<div class="field check consent"><label for="m${b.id}-consenso"><input type="checkbox" id="m${b.id}-consenso" name="consenso" value="1" required> <span>${inline(def.consent, { highlight: false })} <span class="req" aria-hidden="true">*</span></span></label></div>` : "";
+    const docList = docs.length ? `<ul class="form-docs">${docs.map((x) => `<li><a href="${esc(safeUrl(x.link))}"${/^https?:/i.test(x.link) ? ' rel="noopener" target="_blank"' : ""}>${esc(x.label)}</a></li>`).join("")}</ul>` : "";
+    const hasReq = def.fields.some((f) => f.required) || def.consent;
+    return `<section class="block-form bg-${esc(d.background || "chiaro")}"${anchorAttr(d, "modulo")}${d.title ? ` aria-labelledby="${id}"` : ""}><div class="wrap narrow">
+${d.title || d.kicker ? `<header class="section-head">${kickerHtml(d.kicker)}${d.title ? heading(ctx, d.title, { id }) : ""}</header>` : ""}
+${d.intro ? `<div class="prose form-intro">${rich(d.intro)}</div>` : ""}
+<form id="modulo-${b.id}" class="cms-form" action="${FORM_ACTION}" method="post" data-success="${esc(def.success)}">
+${hasReq ? '<p class="form-required-note">I campi con <span class="req">*</span> sono obbligatori.</p>' : ""}
+<div class="form-grid">${html}</div>
+${consent}${docList}
+<label class="hp" aria-hidden="true">Lascia vuoto <input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label>
+<input type="hidden" name="modulo" value="${b.id}">
+<input type="hidden" name="pagina" value="${esc(ctx.path)}">
+<button type="submit" class="btn btn-primary"><span>${esc(d.submitLabel || "Invia")}</span></button>
+<p class="form-note" role="status" hidden></p></form>
 </div></section>`;
   },
 

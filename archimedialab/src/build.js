@@ -6,10 +6,11 @@ import { mkdirSync, rmSync, writeFileSync, cpSync, readFileSync, existsSync, ren
 import path from "node:path";
 import { listPages, getBlocks, getSettings, setMeta } from "./db.js";
 import { renderPage, pagePath, siteCss } from "./render.js";
-import { ASSETS_DIR, PUBLIC_DIR, UPLOADS_DIR } from "./paths.js";
+import { ASSETS_DIR, PUBLIC_DIR, UPLOADS_DIR, DOCS_DIR } from "./paths.js";
 import { redirectList, htaccessRules } from "./redirects.js";
 import { isStatic } from "./target.js";
-import { contactPhp, notFoundPhp } from "./contatto-php.js";
+import { contactPhp, notFoundPhp, formPhp } from "./contatto-php.js";
+import { publishedForms } from "./forms.js";
 import { isMaintenance, renderMaintenance, maintenanceHtaccess, MAINTENANCE_FILE } from "./maintenance.js";
 
 let building = false;
@@ -35,6 +36,7 @@ export async function publish() {
     cpSync(ASSETS_DIR, path.join(tmp, "assets"), { recursive: true, filter: (src) => !/style\.css$|script\.js$/.test(src) });
     writeFileSync(path.join(tmp, "assets", jsName), js);
     if (existsSync(UPLOADS_DIR)) cpSync(UPLOADS_DIR, path.join(tmp, "media"), { recursive: true });
+    if (existsSync(DOCS_DIR)) cpSync(DOCS_DIR, path.join(tmp, "documenti"), { recursive: true });
 
     for (const page of pages) {
       const html = renderPage({ page, blocks: getBlocks(page.id), settings, pages, css, scriptSrc: `/assets/${jsName}` })
@@ -64,6 +66,7 @@ ${indexable.map((p) => `  <url><loc>${siteUrl}${pagePath(p)}</loc><lastmod>${(p.
     if (isStatic) {
       writeFileSync(path.join(tmp, "contatto.php"), contactPhp(settings));
       writeFileSync(path.join(tmp, "404.php"), notFoundPhp());
+      writeFileSync(path.join(tmp, "modulo.php"), formPhp(settings, publishedForms()));
       mkdirSync(path.join(tmp, "_dati"), { recursive: true });
       writeFileSync(path.join(tmp, "_dati", ".htaccess"), "Require all denied\nDeny from all\n");
     }
@@ -113,6 +116,9 @@ AddType application/manifest+json .webmanifest
 <IfModule mod_headers.c>
   <FilesMatch "\\.(html)$">
     Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\\.(pdf)$">
+    Header set Cache-Control "public, max-age=3600"
   </FilesMatch>
   <FilesMatch "\\.(woff2|js|png|jpg|webp|ico)$">
     Header set Cache-Control "public, max-age=31536000, immutable"

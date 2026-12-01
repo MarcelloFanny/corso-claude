@@ -549,3 +549,56 @@ address a { color: var(--ocra); text-decoration: none; border-bottom: 1px solid 
 
 .also-link { grid-column: 2; font-size: .9rem; }
 @media (max-width: 640px) { .also-link { grid-column: 1; } }
+
+/* ---------- modulo personalizzato (blocco "Modulo") ---------- */
+.block-form { padding: clamp(72px, 10vw, 130px) 0; }
+.intro + .block-form { padding-top: clamp(24px, 4vw, 48px); }
+.block-form .section-head { margin-bottom: 1.6rem; }
+.form-intro { margin-bottom: 2.4rem; }
+.cms-form { max-width: 820px; }
+.form-required-note { font-size: .9rem; color: var(--grigio); margin: 0 0 1.4rem; }
+.cms-form .req { color: var(--rosso); font-weight: 600; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.form-grid > * { grid-column: 1 / -1; }
+.form-grid > .half { grid-column: auto; }
+.form-section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0 0 2.6rem; padding: 0; border: 0; min-width: 0; }
+.form-section > * { grid-column: 1 / -1; }
+.form-section > .half { grid-column: auto; }
+.form-section > legend { float: left; width: 100%; padding: 0 0 12px; margin-bottom: 26px; font-size: 1.25rem; font-weight: 600; color: var(--nero); border-bottom: 1px solid var(--nero); }
+.form-section-help, .form-note-text { margin: 0 0 22px; font-size: .95rem; color: var(--grigio); }
+.cms-form .field { margin-bottom: 24px; min-width: 0; }
+.cms-form .field span { display: inline; margin: 0; font-size: inherit; font-weight: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+.cms-form .field .req { color: var(--rosso); font-weight: 600; }
+.cms-form .field > label, .cms-form .choices > legend { display: block; font-size: .78rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--grigio); margin-bottom: 4px; }
+.cms-form .field input:not([type=checkbox]), .cms-form .field textarea, .cms-form .field select {
+  width: 100%; font: inherit; font-size: 1.05rem; padding: 10px 0; color: var(--nero); background: transparent; border: 0; border-bottom: 1px solid #8a8a85; border-radius: 0; }
+.cms-form .field select { appearance: none; cursor: pointer; padding-right: 26px;
+  background: linear-gradient(45deg, transparent 50%, var(--nero) 50%) right 8px center / 6px 6px no-repeat, linear-gradient(-45deg, transparent 50%, var(--nero) 50%) right 2px center / 6px 6px no-repeat; }
+.cms-form .field select:focus, .cms-form .field input:focus, .cms-form .field textarea:focus { outline: 0; }
+.cms-form .field::after { background: var(--blu); }
+.cms-form .field small { display: block; margin-top: 6px; font-size: .85rem; color: var(--grigio); }
+.cms-form .check::after, .cms-form .choices::after { display: none; }
+.cms-form .check label, .cms-form .choices label { display: flex; gap: 12px; align-items: flex-start; font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--nero); cursor: pointer; }
+.cms-form .choices { border: 0; padding: 0; }
+.cms-form .choices label + label { margin-top: 8px; }
+.cms-form input[type=checkbox] { appearance: none; flex: none; width: 20px; height: 20px; margin: 2px 0 0; border: 1.5px solid var(--nero); background: #fff; display: grid; place-content: center; cursor: pointer; }
+.cms-form input[type=checkbox]::before { content: ""; width: 10px; height: 10px; background: var(--rosso); transform: scale(0); transition: transform .2s var(--ease); }
+.cms-form input[type=checkbox]:checked::before { transform: scale(1); }
+.cms-form input[type=checkbox]:focus-visible { outline: 2px solid var(--blu); outline-offset: 2px; }
+.cms-form .consent { margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--carta-2); }
+.cms-form .consent a, .form-note-text a, .form-section-help a { color: var(--blu); text-underline-offset: 3px; }
+.form-docs { list-style: none; margin: 0 0 28px 32px; padding: 0; }
+.form-docs li + li { margin-top: 6px; }
+.form-docs a { color: var(--blu); font-weight: 500; text-underline-offset: 3px; }
+.form-docs a[href$=".pdf"]::before { content: "PDF"; display: inline-block; margin-right: 10px; padding: 1px 6px; font-size: .68rem; font-weight: 600; letter-spacing: .08em; color: #fff; background: var(--rosso); vertical-align: 2px; }
+.cms-form button[type=submit] { margin-top: 12px; }
+.cms-form .form-note { color: var(--blu-profondo); font-weight: 500; font-size: 1rem; }
+.cms-form .form-note.is-error { color: var(--rosso); }
+.bg-blu .cms-form .field input:not([type=checkbox]), .bg-nero .cms-form .field input:not([type=checkbox]),
+.bg-blu .cms-form .field textarea, .bg-nero .cms-form .field textarea, .bg-blu .cms-form select, .bg-nero .cms-form select,
+.bg-blu .cms-form label, .bg-nero .cms-form label, .bg-blu .form-section > legend, .bg-nero .form-section > legend { color: #fff; border-color: rgba(255,255,255,.5); }
+.bg-blu .cms-form .field > label, .bg-nero .cms-form .field > label, .bg-blu .cms-form small, .bg-nero .cms-form small { color: rgba(255,255,255,.7); }
+@media (max-width: 640px) {
+  .form-grid > .half, .form-section > .half { grid-column: 1 / -1; }
+  .form-docs { margin-left: 0; }
+}

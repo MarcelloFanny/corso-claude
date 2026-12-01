@@ -5,6 +5,7 @@
 export const SITE_MODE = (process.env.SITE_MODE || "node").toLowerCase() === "aruba" ? "aruba" : "node";
 export const isStatic = SITE_MODE === "aruba";
 export const CONTACT_ACTION = isStatic ? "/contatto.php" : "/api/contatto";
+export const FORM_ACTION = isStatic ? "/modulo.php" : "/api/modulo";
 
 export const ftpConfig = () => (process.env.FTP_HOST ? {
   host: process.env.FTP_HOST,

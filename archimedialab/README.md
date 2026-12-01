@@ -39,7 +39,8 @@ Al primo avvio il database viene riempito con la home page attuale, già divisa 
 | **Pagine** | creare, duplicare, riordinare ed eliminare pagine; indirizzo, titolo e descrizione per Google, immagine social, bozza/pubblicata, esclusione dai motori di ricerca |
 | **Editor di pagina** | aggiungere blocchi in qualunque punto, modificarli (salvataggio automatico), trascinarli o spostarli con le frecce, nasconderli, duplicarli, eliminarli; anteprima dal vivo su computer e telefono; anteprima del risultato su Google con conteggio caratteri |
 | **Immagini** | caricamento multiplo con trascinamento; ogni foto diventa WebP in più larghezze (480–2400 px); testo alternativo; avviso se l'immagine è usata prima di eliminarla |
-| **Messaggi** | le richieste inviate dal modulo contatti del sito |
+| **Documenti** | PDF da far scaricare dal sito (contratto hosting, informative): pubblicati in `/documenti/` |
+| **Messaggi** | le richieste inviate dal modulo contatti e dai moduli personalizzati |
 | **Reindirizzamenti** | vecchi indirizzi → nuovi (301), anche per intere sezioni con `*`; elenco degli indirizzi non trovati (404) con reindirizzamento in un clic; prova di un indirizzo |
 | **Impostazioni** | nome, ragione sociale, indirizzo, telefono, email, P.IVA, social, menu principale, link del piè di pagina, immagine social predefinita |
 | **Account** | cambio password |
@@ -50,7 +51,7 @@ Le modifiche restano in bozza finché non si preme **Pubblica** (in alto a destr
 
 Apertura (hero) · Intestazione pagina · Nastro scorrevole · Elenco servizi · Metodo/passaggi · Lavori/portfolio
 · Chi siamo con numero grande · Domande frequenti · Contatti e modulo · Testo · Testo e immagine · Immagine
-· Galleria · Invito all'azione.
+· Galleria · Invito all'azione · Modulo personalizzato.
 
 Nei titoli, le parole `*tra asterischi*` diventano rosse. Nei testi: riga vuota tra i paragrafi, `**grassetto**`,
 `[testo](link)`, righe che iniziano con `- ` per gli elenchi e `## ` per i sottotitoli.
@@ -149,3 +150,16 @@ Impostazioni → **Sito in manutenzione** (con titolo e messaggio facoltativi) �
 Ogni pagina risponde **503** con `Retry-After: 3600` e mostra `manutenzione.html` (logo, messaggio, telefono, email):
 Google non toglie le pagine dai risultati. Restano raggiungibili risorse grafiche, `robots.txt` e il modulo contatti.
 Su Aruba lo fa il `.htaccess` generato, sul server Node un middleware. Si spegne togliendo la spunta e ripubblicando.
+
+## Moduli personalizzati
+
+Il blocco **Modulo personalizzato** crea moduli con i campi che servono: testo, email, telefono, testo lungo,
+menu a tendina, scelte multiple, casella sì/no, titoli di sezione e note, obbligatori o facoltativi, a riga intera
+o a metà riga, più una casella di consenso con i documenti da scaricare (sezione **Documenti**).
+Le richieste arrivano per email (solo i campi compilati, ordinati per sezione, con "Rispondi" all'email del cliente)
+e in **Messaggi**. Su Aruba le gestisce `modulo.php`, generato a ogni pubblicazione; sul server Node `/api/modulo`.
+
+Al primo avvio (`src/form-pages.js`) viene ricreato il vecchio modulo **dati per la registrazione e il trasferimento
+dei domini** allo stesso indirizzo `/modulo-di-richiesta-dati-registrazione-sito/` (esclusa da Google), collegato dalla
+pagina Hosting. Il link al contratto compare quando si carica `contratto-hosting.pdf` in Documenti;
+il vecchio `/PRIVACY.pdf` reindirizza all'informativa privacy attuale.
