@@ -82,9 +82,13 @@ ${indexable.map((p) => `  <url><loc>${siteUrl}${pagePath(p)}</loc><lastmod>${(p.
 function htaccess(siteUrl, redirects = [], privateFolders = []) {
   const host = siteUrl.replace(/^https?:\/\//, "");
   // cartelle lasciate sull'hosting (es. il vecchio sito) che non devono essere raggiungibili dal web
-  const rx = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\ ");
-  const blocked = privateFolders.map((f) => String(f).trim().replace(/^\/+|\/+$/g, "")).filter((f) => f && !f.includes(".."))
-    .map((f) => `RewriteRule ^${rx(f)}(/|$) - [F,L,NC]`).join("\n");
+  // Si usa "Require all denied": a differenza delle regole di riscrittura, vale anche se la cartella
+  // ha un suo .htaccess (es. un vecchio WordPress con "RewriteEngine On", che annullerebbe quelle del sito).
+  const rx = (s) => s.replace(/[.*+?^${}()|[\]\\#"]/g, "\\$&").replace(/ /g, "(\\s|%20)");
+  const folders = privateFolders.map((f) => String(f).trim().replace(/^\/+|\/+$/g, "")).filter((f) => f && !f.includes(".."));
+  const blocked = folders.length
+    ? `<If "%{REQUEST_URI} =~ m#^/(${folders.map(rx).join("|")})(/|$)#i">\n  Require all denied\n</If>`
+    : "";
   return `# Generato da ArchimediaLAB CMS
 RewriteEngine On
 RewriteCond %{HTTPS} off [OR]
