@@ -2,6 +2,8 @@
 rem Avvio del pannello ArchimediaLAB su Windows: doppio clic su questo file.
 cd /d "%~dp0"
 title ArchimediaLAB - pannello
+rem Node.js "portatile" dentro la cartella del sito (se presente)
+if exist "%~dp0.node\node.exe" set "PATH=%~dp0.node;%PATH%"
 where node >nul 2>nul
 if errorlevel 1 (
   echo.

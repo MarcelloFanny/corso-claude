@@ -4,3 +4,5 @@ public/
 public.tmp/
 public.old/
 .env
+.node/
+.installazione/
